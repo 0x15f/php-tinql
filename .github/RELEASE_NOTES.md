@@ -1,7 +1,11 @@
-An independent MIT PHP TinQL parser and in-process matcher targeting production PlanetScale TIN 1.0.6.
+Performance and compatibility update for the independent PHP TinQL engine.
 
-Includes the full operator family, immutable AST and canonical output, minimal spans with original offsets, Unicode 16.0 tokenization, all 18 bundled Snowball stemmers, Rust-dialect regex translation, and document-expanded term weights. No Lead implementation, grammar, or test fixtures were ported.
+- Bounded per-document tokenizer memoization speeds up repeated ASCII/Unicode analysis and stemming while preserving original offsets.
+- Dense span output avoids redundant normalization without changing operation/span limits.
+- Relative position filters now match production TIN 1.0.6 when discarded tokens leave preserved gaps, backed by 56 new production cases.
+- Optional OPcache-backed Unicode tables reduce warm-request work and request-local memory; JSON remains the fallback for unsuitable caches. Cold compilation is slower, especially in fresh CLI processes.
+- The corrected, expanded benchmark retains raw samples, configuration, checksums, and tradeoffs in `benchmarks/README.md`. Complete public outputs agree over 23,526 profiling comparisons, including limit exceptions.
 
-Validation includes 2,614 matching cases checked against hosted TIN and a pinned disposable reference image, additional production tokenizer/stemmer/offset regressions, official Unicode conformance, 5,280 Rust regex comparisons, and 6,259 optimized-versus-full-evaluator checks. See the repository compatibility notes for production documentation differences and explicit regex resource limits.
+All changes were tracked in separate issues and PRs. PHP 8.2–8.5 CI includes production regressions, Unicode and regex checks, strict disposable SQL comparisons, generated-resource checks, optional cache selection, and source-archive installation.
 
-Requires PHP 8.2+, intl, and mbstring. Until Packagist registration, install through the VCS repository as described in the README. The attached ZIP contains the runtime source and licensed generated resources; SHA256SUMS covers that ZIP.
+Install or update through Packagist with `composer require 0x15f/php-tinql` or `composer update 0x15f/php-tinql`. The attached source ZIP includes licensed generated resources; SHA256SUMS covers the ZIP.
