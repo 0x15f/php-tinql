@@ -11,3 +11,14 @@ same(['beer' => 4.0, 'craft' => 4.0], TinQL::parse('"craft beer"^3 OR (craft THE
 same(['run' => 3.0], TinQL::parse('running^2 OR runs')->weights(new TokenizerOptions(stemmer: 'en')));
 same(['e' => 1.0], TinQL::parse('e-mail*')->weights());
 echo "Expanded, repeated, negative-branch, and stemmed term weights passed.\n";
+
+$process = proc_open([PHP_BINARY, '-d', 'serialize_precision=2', __DIR__.'/fixtures/boost-precision.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+if (!is_resource($process)) {
+    throw new RuntimeException('Unable to start precision probe.');
+}
+$output = stream_get_contents($pipes[1]);
+$errors = stream_get_contents($pipes[2]);
+fclose($pipes[1]);
+fclose($pipes[2]);
+same(0, proc_close($process), $errors);
+same('precise', $output);
