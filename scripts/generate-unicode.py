@@ -104,8 +104,17 @@ groups=defaultdict(list)
 for cp in parents:groups[find(cp)].append(cp)
 folds=[sorted(g) for g in groups.values() if len(g)>1]
 
+def php(value):
+ if isinstance(value,dict):return '['+','.join(php(k)+'=>'+php(v) for k,v in value.items())+']'
+ if isinstance(value,list):return '['+','.join(php(v) for v in value)+']'
+ if isinstance(value,str):return "'"+value.replace('\\','\\\\').replace("'","\\'")+"'"
+ if isinstance(value,int):return str(value)
+ raise TypeError(type(value))
 def write(name,value):
  (args.output/name).write_text(json.dumps(value,ensure_ascii=False,separators=(',',':'))+'\n')
+ if name!='manifest.json':
+  header="<?php\n\n// Generated from official Unicode 16.0.0 UCD data; see LICENSE and manifest.json.\n// Rebuild with scripts/generate-unicode.py. Do not edit.\nreturn "
+  (args.output/Path(name).with_suffix('.php')).write_text(header+php(value)+';\n')
 for f in lines('SpecialCasing.txt'):
  if len(f)>4 and not f[4]:lowercase[str(int(f[0],16))]=''.join(chr(int(c,16)) for c in f[1].split())
 def decompose(cp):
@@ -135,5 +144,5 @@ fixture=args.output.parent.parent/'tests/fixtures'
 fixture.mkdir(parents=True,exist_ok=True)
 for name,filename in [('graphemes','auxiliary/GraphemeBreakTest.txt'),('word-breaks','auxiliary/WordBreakTest.txt')]:
  (fixture/(name+'.json')).write_text(json.dumps({'unicode':VERSION,'source':filename,'cases':segmentation_tests(filename)},ensure_ascii=False,separators=(',',':'))+'\n')
-write('manifest.json',{'version':VERSION,'ucdSha256':hashlib.sha256(args.ucd.read_bytes()).hexdigest(),'files':{name:hashlib.sha256((args.output/name).read_bytes()).hexdigest() for name in ['properties.json','case-folding.json','analysis.json','normalization.json']}})
+write('manifest.json',{'version':VERSION,'ucdSha256':hashlib.sha256(args.ucd.read_bytes()).hexdigest(),'files':{name:hashlib.sha256((args.output/name).read_bytes()).hexdigest() for name in [stem+suffix for stem in ['properties','case-folding','analysis','normalization'] for suffix in ['.json','.php']]}})
 print(f'Generated {len(sets)} sets, {len(folds)} simple-fold groups from Unicode {VERSION}.')
