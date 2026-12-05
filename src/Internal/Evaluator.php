@@ -164,7 +164,7 @@ final class Evaluator
                 $this->tick();
                 $term = (string) $term;
                 $match = match ($n->kind) {
-                    Kind::Regex => Regex::matches($d['pattern'], $term),
+                    Kind::Regex => Regex::matches($d['pattern'], $term, $this->budget),
                     Kind::Fuzzy => Fuzzy::matches($d['text'], $term, $d['prefix'], $d['distance'], $this->budget),
                     Kind::Range => ($d['lower'] === null || strcmp($term, $d['lower']) >= 0) && ($d['upper'] === null || strcmp($term, $d['upper']) <= 0),
                     default => throw new \LogicException('Unexpected compiled node ' . $n->kind->value),

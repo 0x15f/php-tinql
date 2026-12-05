@@ -66,7 +66,7 @@ final class BooleanEvaluator
                     $this->budget->charge();
                     $term = (string) $term;
                     if (match ($node->kind) {
-                        Kind::Regex => Regex::matches($data['pattern'], $term),
+                        Kind::Regex => Regex::matches($data['pattern'], $term, $this->budget),
                         Kind::Fuzzy => Fuzzy::matches($data['text'], $term, $data['prefix'], $data['distance'], $this->budget),
                         Kind::Range => ($data['lower'] === null || strcmp($term, $data['lower']) >= 0) && ($data['upper'] === null || strcmp($term, $data['upper']) <= 0),
                     }) {
