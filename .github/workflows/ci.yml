@@ -40,6 +40,7 @@ jobs:
           php -d opcache.enable_cli=1 -d disable_functions=opcache_compile_file tests/opcache.php json
           printf '%s\n' "$PWD/resources/unicode/*.php" > /tmp/tinql-opcache-blacklist.txt
           php -d opcache.enable_cli=1 -d opcache.blacklist_filename=/tmp/tinql-opcache-blacklist.txt tests/opcache.php json
+          php -d opcache.enable_cli=1 -d opcache.memory_consumption=8 -d opcache.interned_strings_buffer=2 tests/opcache.php limited
           php -d opcache.enable_cli=1 -d opcache.max_file_size=1 tests/opcache.php json
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=86400 tests/opcache.php json
       - run: bash scripts/package-smoke.sh
