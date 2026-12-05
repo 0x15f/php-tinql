@@ -117,7 +117,9 @@ final class Regex
         if ($budget !== null) {
             $setting = ini_get('pcre.backtrack_limit');
             if (is_string($setting)) {
-                $ceiling = max(1, min(100000, ini_parse_quantity($setting)));
+                // PHP has already reported malformed INI quantities at startup;
+                // retain its fallback without warning again during a query.
+                $ceiling = max(1, min(100000, @ini_parse_quantity($setting)));
             }
         }
         $minimum = 128;

@@ -121,10 +121,10 @@ echo "$checks budgeted Rust-regex cases and deterministic cache/admission bounda
 // Native PHP accepts quantity suffixes in this INI setting. Compare isolated
 // interpreter configurations; never mutate the application's global INI state.
 foreach (['0', '1'] as $jit) {
-    foreach ([['1M', '1048576'], ['1K', '1024']] as [$quantity, $numeric]) {
+    foreach ([['1M', '1048576'], ['1K', '1024'], ['1000000B', '1000000']] as [$quantity, $numeric]) {
         $results = [];
         foreach ([$quantity, $numeric] as $limit) {
-            $process = proc_open([PHP_BINARY, '-d', 'pcre.jit='.$jit, '-d', 'pcre.backtrack_limit='.$limit, __DIR__.'/fixtures/regex-ini.php'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            $process = proc_open([PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'pcre.jit='.$jit, '-d', 'pcre.backtrack_limit='.$limit, __DIR__.'/fixtures/regex-ini.php'], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             if ($process === false) {
                 throw new RuntimeException('Could not start isolated regex INI probe.');
             }
@@ -140,7 +140,7 @@ foreach (['0', '1'] as $jit) {
         foreach (['MATCHES [a-z]+', 'a*'] as $source) {
             same(['matches' => true, 'spans' => 1, 'weights' => 1], $results[0][$source]);
         }
-        same($quantity === '1M' ? ['matches' => false, 'spans' => 0, 'weights' => 0] : array_fill_keys(['matches', 'spans', 'weights'], LimitException::class), $results[0]['MATCHES (a|aa)+']);
+        same($quantity === '1K' ? array_fill_keys(['matches', 'spans', 'weights'], LimitException::class) : ['matches' => false, 'spans' => 0, 'weights' => 0], $results[0]['MATCHES (a|aa)+']);
     }
 }
-echo "Quantity-suffixed host regex limits preserve native PHP semantics in isolated JIT modes.\n";
+echo "Native host regex quantities and fallback values agree in isolated JIT modes.\n";
