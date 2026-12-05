@@ -252,7 +252,12 @@ final class Evaluator
                 $end = $span->endPos;
             }
         }
-        return $this->unique($out);
+        if (count($out) > $this->options->maxSpans) {
+            throw new LimitException('Span expansion limit exceeded.');
+        }
+        // Starts and ends are strictly decreasing after containment removal.
+        // Reversing restores document order without another hash table and sort.
+        return array_reverse($out);
     }
     private function combine(array $left, array $right, bool $independent): array
     {
@@ -326,7 +331,7 @@ final class Evaluator
             throw new LimitException('Span expansion limit exceeded.');
         }
         $result = array_values($result);
-        usort($result, static fn (Span $a, Span $b): int => [$a->startPos, $a->endPos] <=> [$b->startPos, $b->endPos]);
+        usort($result, static fn (Span $a, Span $b): int => $a->startPos <=> $b->startPos ?: $a->endPos <=> $b->endPos);
         return $result;
     }
 }
