@@ -5,3 +5,6 @@
 
 /tools/regex-oracle/target/
 /.phpstan-cache/
+
+/node_modules/
+/dist/
