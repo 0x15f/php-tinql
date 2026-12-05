@@ -15,6 +15,8 @@ The compatibility target is **PlanetScale TIN 1.0.6**. This is an independent im
 composer require 0x15f/php-tinql
 ```
 
+OPcache is optional. When available, generated Unicode tables use cached PHP arrays so requests can share immutable data. The first cache fill compiles these tables; configurations that cannot cache the tables use the equivalent JSON data. Automatic compilation is conservatively skipped when any OPcache blacklist entries are configured. Both formats are generated from the same pinned official Unicode archive and retain its license.
+
 ## Match a document
 
 ```php

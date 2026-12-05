@@ -24,3 +24,13 @@ foreach ($fixture['cases'] as $case) {
     same($expected, array_column($analyzer->analyze($case['text'])['tokens'], 'term'), 'Unicode word boundary ' . json_encode($case['text']));
 }
 echo count($fixture['cases']), " official Unicode word-boundary cases passed.\n";
+
+$directory = dirname(__DIR__).'/resources/unicode/';
+$manifest = json_decode(file_get_contents($directory.'manifest.json'), true, flags: JSON_THROW_ON_ERROR);
+foreach ($manifest['files'] as $file => $checksum) {
+    same($checksum, hash_file('sha256', $directory.$file), $file.' generated checksum');
+    if (str_ends_with($file, '.php')) {
+        same(json_decode(file_get_contents($directory.substr($file, 0, -4).'.json'), true, flags: JSON_THROW_ON_ERROR), require $directory.$file, $file.' PHP/JSON parity');
+    }
+}
+echo "Generated PHP/JSON Unicode tables and manifest checksums agree.\n";
