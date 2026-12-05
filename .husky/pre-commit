@@ -1,2 +1,2 @@
-npx --no -- lint-staged
+npx --no -- lint-staged --hide-unstaged
 npm run check
