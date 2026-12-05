@@ -1,6 +1,9 @@
 # PHP TinQL
 
 [![CI](https://github.com/0x15f/php-tinql/actions/workflows/ci.yml/badge.svg)](https://github.com/0x15f/php-tinql/actions/workflows/ci.yml)
+[![Latest stable version](https://img.shields.io/packagist/v/0x15f/php-tinql)](https://packagist.org/packages/0x15f/php-tinql)
+[![Total downloads](https://img.shields.io/packagist/dt/0x15f/php-tinql)](https://packagist.org/packages/0x15f/php-tinql)
+[![License](https://img.shields.io/packagist/l/0x15f/php-tinql)](LICENSE)
 
 Parse TinQL queries and match text in PHP, without a database or search service. By Jake Casto. PHP 8.2+, `ext-intl`, and `ext-mbstring`; original code is MIT licensed.
 
@@ -8,11 +11,8 @@ The compatibility target is **PlanetScale TIN 1.0.6**. This is an independent im
 
 ## Install
 
-Until the package is listed on Packagist, add its public Composer repository:
-
 ```sh
-composer config repositories.php-tinql vcs https://github.com/0x15f/php-tinql
-composer require '0x15f/php-tinql:^1.0'
+composer require 0x15f/php-tinql
 ```
 
 ## Match a document
