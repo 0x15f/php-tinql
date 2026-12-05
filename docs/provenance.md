@@ -25,3 +25,7 @@ Snowball code is generated from official **Snowball 2.0.0 algorithms** using the
 `scripts/generate-stemmers.py --check` downloads checksum-pinned official inputs, rebuilds the compiler, and verifies every bundled generated file. Full input URLs, revisions, adaptations, and output hashes are in `resources/snowball/manifest.json`. The code retains its BSD license; it is not relicensed as original MIT code. Sampled official Snowball vocabularies were used locally for additional comparison, but those vocabulary files are not distributed.
 
 See [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) for retained licenses. This project claims no PlanetScale affiliation or endorsement.
+
+## Fluent query API
+
+`TinQuery`, `TinQueryCompiler`, and `TinQueryMode` adapt the author’s existing MIT-licensed Laravel integration API. The core version has no Laravel dependency, validates generated syntax with this package’s parser, and fixes literal escaping and boost precision. Its license notice is retained in `THIRD_PARTY_NOTICES.md`. This API work uses no Lead source.

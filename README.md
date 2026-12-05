@@ -135,3 +135,27 @@ composer benchmark
 CI runs PHP 8.2–8.5, production TIN snapshots, Unicode conformance, an independent Rust regex oracle, generated-data checks, and strict SQL comparisons against a pinned disposable Lead image. Hosted TIN snapshots record their version and capture date; they are not a claim about every future server release.
 
 Read [compatibility](docs/compatibility.md), [validation](docs/validation.md), [performance](docs/performance.md), [provenance](docs/provenance.md), and [contributing](CONTRIBUTING.md).
+
+## Build queries in PHP
+
+`TinQuery` is an immutable fluent builder. Call `toTin()` for a query string or
+`toQuery()` to run it in process:
+
+```php
+use TinQL\TinQuery;
+
+$query = TinQuery::term('security')
+    ->near(5, TinQuery::anyOf([
+        TinQuery::term('threat'),
+        TinQuery::term('risk'),
+    ]))
+    ->inFirstWords(200);
+
+$query->toQuery()->matches('A security threat was reported.'); // true
+```
+
+Use `term()` or `phrase()` for user input. String operands passed to combinators
+such as `and()` or `anyOf()` are **raw TinQL**, as in the original Laravel builder;
+`raw()` makes that choice explicit. Every generated expression is parsed before
+it is returned. See the [builder guide](docs/query-builder.md) for the full API,
+search-text compilation, and migration details.
