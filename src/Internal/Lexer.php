@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TinQL\Internal;
+use TinQL\Exception\{ParseException, ErrorKind};
+final class Lexer
+{
+    private int $i = 0;
+    private int $brackets = 0;
+    private int $parens = 0;
+    public function __construct(private readonly string $input, private readonly int $base = 0) {}
+    public function next(): Lexeme
+    {
+        $n = strlen($this->input);
+        while ($this->i < $n && preg_match('/\s/u', $this->input[$this->i])) { ++$this->i; }
+        // Consume Unicode whitespace without treating UTF-8 bytes as characters.
+        if (preg_match('/\G\s+/u', $this->input, $ws, 0, $this->i)) { $this->i += strlen($ws[0]); }
+        $start = $this->i;
+        if ($start === $n) { return $this->token('EOF', '', $start); }
+        $c = $this->input[$this->i];
+        if (str_contains('()[]~^', $c)) {
+            ++$this->i;
+            if ($c === '[') { ++$this->brackets; }
+            if ($c === ']') { --$this->brackets; }
+            if ($c === '(') { ++$this->parens; }
+            if ($c === ')') { --$this->parens; }
+            return $this->token($c, $c, $start);
+        }
+        if ($c === ',' && $this->brackets > 0) { ++$this->i; return $this->token(',', ',', $start); }
+        if ($c === '"') {
+            ++$this->i;
+            while ($this->i < $n) {
+                $c = $this->input[$this->i++];
+                if ($c === '\\' && $this->i < $n) { ++$this->i; continue; }
+                if ($c === '"') { return $this->token('PHRASE', substr($this->input, $start + 1, $this->i - $start - 2), $start); }
+            }
+            throw new ParseException(ErrorKind::Expected, $this->base + $n, 'closing quote');
+        }
+        if (preg_match('/\G(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)\b/u', $this->input, $m, 0, $start)) {
+            $this->i += strlen($m[0]);
+            return $this->token($m[0], $m[0], $start);
+        }
+        while ($this->i < $n) {
+            $c = $this->input[$this->i];
+            if (str_contains('()[]"~^', $c) || preg_match('/\G\s/u', $this->input, $m, 0, $this->i)) { break; }
+            if ($c === ',' && $this->brackets > 0 && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) { break; }
+            ++$this->i;
+        }
+        if ($this->i === $start) { throw new ParseException(ErrorKind::Expected, $this->base + $start, 'term'); }
+        return $this->token('TERM', substr($this->input, $start, $this->i - $start), $start);
+    }
+    /** Called immediately after consuming the MATCHES keyword, before lexing its pattern. */
+    public function regex(): Lexeme
+    {
+        if (preg_match('/\G\s+/u', $this->input, $m, 0, $this->i)) { $this->i += strlen($m[0]); }
+        $start = $this->i;
+        $parens = 0; $class = false; $n = strlen($this->input);
+        while ($this->i < $n) {
+            $c = $this->input[$this->i];
+            if ($c === '\\') { $this->i += min(2, $n - $this->i); continue; }
+            if (preg_match('/\G\s/u', $this->input, $m, 0, $this->i)) { break; }
+            if (!$class && $c === '[') { $class = true; }
+            elseif ($class && $c === ']') { $class = false; }
+            elseif (!$class && $c === ']' && $this->brackets > 0) { break; }
+            elseif (!$class && $c === '(') { ++$parens; }
+            elseif (!$class && $c === ')') { if ($parens === 0 && $this->parens > 0) { break; } --$parens; }
+            ++$this->i;
+        }
+        return $this->token('REGEX', substr($this->input, $start, $this->i - $start), $start);
+    }
+    private function token(string $type, string $value, int $start): Lexeme
+    {
+        return new Lexeme($type, $value, $this->base + $start, $this->base + $this->i);
+    }
+}

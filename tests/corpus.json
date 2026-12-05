@@ -1,0 +1,572 @@
+[
+  {
+    "query": "tea",
+    "text": "Green TEA today",
+    "expected": true
+  },
+  {
+    "query": "tea",
+    "text": "teapot",
+    "expected": false
+  },
+  {
+    "query": "café",
+    "text": "CAFE",
+    "expected": true
+  },
+  {
+    "query": "wi-fi",
+    "text": "wi fi",
+    "expected": true
+  },
+  {
+    "query": "wi-fi",
+    "text": "wi fast fi",
+    "expected": false
+  },
+  {
+    "query": "C++",
+    "text": "C programming",
+    "expected": true
+  },
+  {
+    "query": "*",
+    "text": "",
+    "expected": true
+  },
+  {
+    "query": "* AND NOT spam",
+    "text": "a valid message",
+    "expected": true
+  },
+  {
+    "query": "* AND NOT spam",
+    "text": "spam",
+    "expected": false
+  },
+  {
+    "query": "CONTAINS tea",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "brew*",
+    "text": "brewing",
+    "expected": true
+  },
+  {
+    "query": "b?er",
+    "text": "beer",
+    "expected": true
+  },
+  {
+    "query": "b?er",
+    "text": "brewer",
+    "expected": false
+  },
+  {
+    "query": "*house",
+    "text": "warehouse",
+    "expected": true
+  },
+  {
+    "query": "@*",
+    "text": "anything",
+    "expected": false
+  },
+  {
+    "query": ".*",
+    "text": "anything",
+    "expected": false
+  },
+  {
+    "query": "e-mail*",
+    "text": "e mails",
+    "expected": true
+  },
+  {
+    "query": "?wi-fi",
+    "text": "xwi fi",
+    "expected": true
+  },
+  {
+    "query": "e-mail*tail",
+    "text": "e mailretail",
+    "expected": true
+  },
+  {
+    "query": "beer~1",
+    "text": "bear",
+    "expected": true
+  },
+  {
+    "query": "beer~1",
+    "text": "peer",
+    "expected": false
+  },
+  {
+    "query": "beer~0:1",
+    "text": "peer",
+    "expected": true
+  },
+  {
+    "query": "abcd~0:1",
+    "text": "abdc",
+    "expected": false
+  },
+  {
+    "query": "abcd~0:2",
+    "text": "abdc",
+    "expected": true
+  },
+  {
+    "query": "e-mail~1",
+    "text": "e mails",
+    "expected": true
+  },
+  {
+    "query": "café~0:1",
+    "text": "cafe",
+    "expected": true
+  },
+  {
+    "query": "MATCHES t[a-z]+",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "MATCHES tea",
+    "text": "teapot",
+    "expected": false
+  },
+  {
+    "query": "MATCHES TEA",
+    "text": "tea",
+    "expected": false
+  },
+  {
+    "query": "MATCHES \\d{2}",
+    "text": "42",
+    "expected": true
+  },
+  {
+    "query": "(MATCHES te(a)?)",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "[MATCHES tea coffee]",
+    "text": "coffee",
+    "expected": true
+  },
+  {
+    "query": "apple TO carrot",
+    "text": "banana",
+    "expected": true
+  },
+  {
+    "query": "apple TO carrot",
+    "text": "zucchini",
+    "expected": false
+  },
+  {
+    "query": "* TO carrot",
+    "text": "banana",
+    "expected": true
+  },
+  {
+    "query": "carrot TO *",
+    "text": "zucchini",
+    "expected": true
+  },
+  {
+    "query": "\"red fox\"",
+    "text": "red fox",
+    "expected": true
+  },
+  {
+    "query": "\"red fox\"",
+    "text": "red swift fox",
+    "expected": false
+  },
+  {
+    "query": "\"red _ fox\"",
+    "text": "red swift fox",
+    "expected": true
+  },
+  {
+    "query": "\"red __ fox\"",
+    "text": "red very swift fox",
+    "expected": true
+  },
+  {
+    "query": "\"_ fox _\"",
+    "text": "fox",
+    "expected": true
+  },
+  {
+    "query": "\"___\"",
+    "text": "anything",
+    "expected": false
+  },
+  {
+    "query": "\"red fox\"~2",
+    "text": "red very swift fox",
+    "expected": true
+  },
+  {
+    "query": "\"red _ fox\"~1",
+    "text": "red very swift fox",
+    "expected": true
+  },
+  {
+    "query": "\"[red orange] fox\"",
+    "text": "orange fox",
+    "expected": true
+  },
+  {
+    "query": "\"[wi-fi wired] router\"",
+    "text": "wi fi router",
+    "expected": true
+  },
+  {
+    "query": "\"[red THEN/0 orange blue] fox\"",
+    "text": "red orange fox",
+    "expected": true
+  },
+  {
+    "query": "\"a~1\"",
+    "text": "a 1",
+    "expected": true
+  },
+  {
+    "query": "tea AND cake",
+    "text": "cake tea",
+    "expected": true
+  },
+  {
+    "query": "tea cake",
+    "text": "tea",
+    "expected": false
+  },
+  {
+    "query": "tea OR cake",
+    "text": "cake",
+    "expected": true
+  },
+  {
+    "query": "tea AND NOT cake",
+    "text": "tea biscuit",
+    "expected": true
+  },
+  {
+    "query": "tea AND NOT cake",
+    "text": "tea cake",
+    "expected": false
+  },
+  {
+    "query": "[tea,coffee,cocoa]",
+    "text": "coffee",
+    "expected": true
+  },
+  {
+    "query": "[47,000 48,000]",
+    "text": "47,000",
+    "expected": true
+  },
+  {
+    "query": "[red AND fox blue OR jay]",
+    "text": "red fox",
+    "expected": true
+  },
+  {
+    "query": "AT LEAST 2 OF [tea cake jam]",
+    "text": "tea jam",
+    "expected": true
+  },
+  {
+    "query": "AT LEAST 50% OF [a b c]",
+    "text": "a",
+    "expected": false
+  },
+  {
+    "query": "AT LEAST 50% OF [a b c]",
+    "text": "a b",
+    "expected": true
+  },
+  {
+    "query": "AT LEAST 2 OF [tea tea cake]",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "AT LEAST 0 OF [tea cake]",
+    "text": "",
+    "expected": true
+  },
+  {
+    "query": "AT LEAST 4 OF [tea cake jam]",
+    "text": "tea cake jam",
+    "expected": false
+  },
+  {
+    "query": "ALL OF [tea cake]",
+    "text": "cake tea",
+    "expected": true
+  },
+  {
+    "query": "red THEN/0 fox",
+    "text": "red fox",
+    "expected": true
+  },
+  {
+    "query": "red THEN/0 fox",
+    "text": "fox red",
+    "expected": false
+  },
+  {
+    "query": "red THEN/2 fox",
+    "text": "red very swift fox",
+    "expected": true
+  },
+  {
+    "query": "red NEAR/0 fox",
+    "text": "fox red",
+    "expected": true
+  },
+  {
+    "query": "red NEAR/3 red",
+    "text": "red",
+    "expected": false
+  },
+  {
+    "query": "red NEAR/0 [red fox]",
+    "text": "red fox",
+    "expected": true
+  },
+  {
+    "query": "red THEN/0 fox THEN/1 jumps",
+    "text": "red fox now jumps",
+    "expected": true
+  },
+  {
+    "query": "\"red fox\" THEN/0 jumps",
+    "text": "red fox jumps",
+    "expected": true
+  },
+  {
+    "query": "(red NEAR/10 fox) WITHIN 3",
+    "text": "red very swift fox",
+    "expected": false
+  },
+  {
+    "query": "(red THEN/2 fox) ENCLOSES swift",
+    "text": "red swift fox",
+    "expected": true
+  },
+  {
+    "query": "swift ENCLOSED BY (red THEN/2 fox)",
+    "text": "red swift fox",
+    "expected": true
+  },
+  {
+    "query": "(red THEN/2 fox) NOT ENCLOSES swift",
+    "text": "red fast fox",
+    "expected": true
+  },
+  {
+    "query": "swift NOT ENCLOSED BY (red THEN/2 fox)",
+    "text": "swift red fast fox",
+    "expected": true
+  },
+  {
+    "query": "(red THEN/2 fox) OVERLAPPING fox",
+    "text": "red swift fox",
+    "expected": true
+  },
+  {
+    "query": "(red THEN/2 fox) NOT OVERLAPPING swift",
+    "text": "red fast fox",
+    "expected": true
+  },
+  {
+    "query": "red BEFORE fox",
+    "text": "red swift fox",
+    "expected": true
+  },
+  {
+    "query": "red AFTER fox",
+    "text": "fox red",
+    "expected": true
+  },
+  {
+    "query": "fox IN FIRST 2 WORDS",
+    "text": "red fox jumps",
+    "expected": true
+  },
+  {
+    "query": "fox IN FIRST 1 WORDS",
+    "text": "red fox jumps",
+    "expected": false
+  },
+  {
+    "query": "fox IN LAST 1 WORDS",
+    "text": "red fox",
+    "expected": true
+  },
+  {
+    "query": "fox IN FIRST 50%",
+    "text": "fox red blue green",
+    "expected": true
+  },
+  {
+    "query": "fox IN LAST 50%",
+    "text": "red blue fox green",
+    "expected": true
+  },
+  {
+    "query": "fox IN MIDDLE 50%",
+    "text": "red fox blue green",
+    "expected": true
+  },
+  {
+    "query": "fox IN WORDS 2 TO 3",
+    "text": "red fox jumps",
+    "expected": true
+  },
+  {
+    "query": "(tea AND cake) IN FIRST 2 WORDS",
+    "text": "tea jam cake",
+    "expected": false
+  },
+  {
+    "query": "tea^0",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "tea^1e3",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "then",
+    "text": "THEN",
+    "expected": true
+  },
+  {
+    "query": "THENSOME",
+    "text": "thensome",
+    "expected": true
+  },
+  {
+    "query": "BY",
+    "text": "by",
+    "expected": true
+  },
+  {
+    "query": "\"AND\"",
+    "text": "and",
+    "expected": true
+  },
+  {
+    "query": "(a AND b) WITHIN 1",
+    "text": "a b",
+    "expected": false
+  },
+  {
+    "query": "(a AND b) WITHIN 2",
+    "text": "a b",
+    "expected": true
+  },
+  {
+    "query": "(a AND b) WITHIN 2",
+    "text": "a x b",
+    "expected": false
+  },
+  {
+    "query": "(a AND b) THEN/0 c",
+    "text": "a c b",
+    "expected": false
+  },
+  {
+    "query": "(a AND b) ENCLOSES x",
+    "text": "a x b",
+    "expected": true
+  },
+  {
+    "query": "ALL OF [a b] WITHIN 1",
+    "text": "a b",
+    "expected": false
+  },
+  {
+    "query": "AT LEAST 2 OF [a a b] WITHIN 1",
+    "text": "a",
+    "expected": true
+  },
+  {
+    "query": "a IN MIDDLE 50%",
+    "text": "a b c",
+    "expected": false
+  },
+  {
+    "query": "b IN MIDDLE 50%",
+    "text": "a b c",
+    "expected": true
+  },
+  {
+    "query": "a IN MIDDLE 50%",
+    "text": "a",
+    "expected": false
+  },
+  {
+    "query": "MATCHES \\w+",
+    "text": "café",
+    "expected": true
+  },
+  {
+    "query": "MATCHES \\btea\\b",
+    "text": "tea",
+    "expected": true
+  },
+  {
+    "query": "MATCHES \\p{L}+",
+    "text": "日本語",
+    "expected": true
+  },
+  {
+    "query": "🍺",
+    "text": "drink 🍺",
+    "expected": true
+  },
+  {
+    "query": "日本語",
+    "text": "日本語",
+    "expected": true
+  },
+  {
+    "query": "straße",
+    "text": "STRASSE",
+    "expected": false
+  },
+  {
+    "query": "\"red _ fox\"",
+    "text": "red red fox red",
+    "expected": true
+  },
+  {
+    "query": "\"cake _ cake\"",
+    "text": "fox fox cake tea tea cake cake cake",
+    "expected": true
+  },
+  {
+    "query": "\"red _ fox\"",
+    "text": "red cake cake red fox fox",
+    "expected": true
+  },
+  {
+    "query": "\"tea _ cake\"",
+    "text": "fox red fox tea cake cake cake tea red",
+    "expected": true
+  }
+]

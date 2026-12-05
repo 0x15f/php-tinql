@@ -1,0 +1,36 @@
+name: Strict Lead compatibility
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    services:
+      lead:
+        image: planetscale/lead:pg18@sha256:ebb795acccd7f7bdabc009ca9490b73c4dbb216f61bc4ebcc4d95e284cc96b76
+        env:
+          POSTGRES_PASSWORD: tinql-local-test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      TINQL_REFERENCE_DSN: pgsql:host=127.0.0.1;port=5432;dbname=postgres
+      TINQL_REFERENCE_USER: postgres
+      TINQL_REFERENCE_PASSWORD: tinql-local-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pdo_pgsql
+          coverage: none
+      - run: composer update --prefer-dist --no-interaction
+      - name: Enable extension in isolated service
+        run: php -r '$p = new PDO(getenv("TINQL_REFERENCE_DSN"), getenv("TINQL_REFERENCE_USER"), getenv("TINQL_REFERENCE_PASSWORD")); $p->exec("CREATE EXTENSION IF NOT EXISTS tin");'
+      - run: composer tokenizer-reference
+      - run: composer differential

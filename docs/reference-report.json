@@ -1,0 +1,80 @@
+{
+    "comparisons": 614,
+    "disagreements": 11,
+    "distinctDisagreements": 7,
+    "failures": [
+        {
+            "query": "*",
+            "text": "",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "AT LEAST 0 OF [tea cake]",
+            "text": "",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "AT LEAST 2 OF [a a b] WITHIN 1",
+            "text": "a",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"red _ fox\"",
+            "text": "red red fox red",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"cake _ cake\"",
+            "text": "fox fox cake tea tea cake cake cake",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"red _ fox\"",
+            "text": "red cake cake red fox fox",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"tea _ cake\"",
+            "text": "fox red fox tea cake cake cake tea red",
+            "expected": true,
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"cake _ cake\"",
+            "text": "fox fox cake tea tea cake cake cake",
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"red _ fox\"",
+            "text": "red red fox red",
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"red _ fox\"",
+            "text": "red cake cake red fox fox",
+            "reference": false,
+            "actual": true
+        },
+        {
+            "query": "\"tea _ cake\"",
+            "text": "fox red fox tea cake cake cake tea red",
+            "reference": false,
+            "actual": true
+        }
+    ]
+}
