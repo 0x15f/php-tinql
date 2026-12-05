@@ -19,6 +19,12 @@ The v1 candidate was checked locally on December 5, 2026 with PHP 8.4.7, then su
 
 The hosted snapshots contain only authored literal inputs and metadata. No production application tables were queried. The committed [reference report](reference-report.json) records the latest disposable matching comparison; hosted expected results are versioned under `tests/fixtures/`.
 
+## 1.0.1 follow-up
+
+The performance and parity changes are tracked in issues #3–#6 and #9, merged through separate PRs #7, #8, #10–#12. All six integrated CI jobs passed on main. Added checks cover 90 repeated-piece tokenizer configurations, dense span ordering and exact resource boundaries, 56 production position-gap cases, and nine optional-cache selection modes. Unicode JSON/PHP twins regenerate from the same pinned official inputs and compare exactly.
+
+The [intensive profiling report](https://github.com/0x15f/php-tinql/blob/main/benchmarks/README.md) retains fourteen warm samples per workload, fresh request/process measurements, memory, cold-cache costs, and complete public-output checksums. Its 23,526-operation comparison includes 5,478 limit exceptions. These comparisons establish unchanged behavior for the performance patches; the position-gap correction has its own versioned production fixtures.
+
 ## Documentation coverage ledger
 
 The public production guide and all chapters of the pinned Lead language guide were reviewed. `tests/fixtures/documentation.json` exercises the production operator examples, introduction queries, and every fenced query in the recipes chapter, including the final compound security query. Other language and parser examples are covered by the authored corpus and API suite. This ledger maps the documented behavior families to executable checks; it does not import upstream test fixtures.

@@ -1,5 +1,7 @@
 # Performance
 
+For the later OPcache and document-analysis work, see the [intensive profiling report](https://github.com/0x15f/php-tinql/blob/main/benchmarks/README.md). The figures below preserve the original v1.0.0 diagnostic; its width workload was corrected in the later report, so those absolute timings are not directly comparable.
+
 On December 5, 2026, the warm matching benchmark ran on macOS arm64 with PHP 8.4.7 and CLI OPcache disabled. Each workload used one preanalyzed 13-token document and cached query plans, with seven rounds of 30,000 checks. The table reports medians; the committed JSON in `benchmarks/results/` also records the range, checksum, and peak memory.
 
 The baseline is the production-compatible full span evaluator before the Boolean and fuzzy optimizations. Both versions run the same queries and document. All match checksums are identical.

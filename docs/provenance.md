@@ -2,7 +2,7 @@
 
 Original implementation: Jake Casto, `0x15f/php-tinql`, MIT license.
 
-The parser, AST, analysis rules, query compiler, regex translator, evaluators, and project-specific tests were independently authored from public behavioral documentation and black-box observations. Lead implementation files, parser grammar, and upstream test fixtures were not read, translated, or incorporated. The public container was accessed through SQL interfaces and startup metadata only.
+The parser, AST, analysis rules, query compiler, regex translator, evaluators, and project-specific tests were independently authored from public behavioral documentation and black-box observations. During the original PHP implementation, Lead implementation files, parser grammar, and upstream test fixtures were not read, translated, or incorporated. Later Lead contributions are developed separately in an upstream fork; no Lead source or fixtures are imported into this package. PHP compatibility corrections continue to use public documentation and independently authored SQL probes. The public container was accessed through SQL interfaces and startup metadata only.
 
 ## Public specifications
 
