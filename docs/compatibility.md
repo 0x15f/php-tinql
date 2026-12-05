@@ -36,15 +36,6 @@ Backreferences, user-authored lookaround, recursion, atomic groups, and PCRE ver
 
 Resource differences are explicit: regex nesting is limited to 64, expanded output to 200,000 bytes, and a repetition bound to 65,535. PCRE execution uses a match limit of at most 100,000 and depth limit 1,000. Public evaluations reserve an initially smaller per-call match allowance from their shared operation budget as described below. These restrictions can reject large otherwise-valid Rust patterns. PCRE is bounded here but does not inherit Rust regex's linear-time guarantee. Execution failures raise a limit exception.
 
-## Analysis and scope
-
-Unicode properties and boundary rules are pinned to 16.0.0. The package passes the official 1,093 grapheme and 1,826 word-boundary cases. This avoids relying on the host PCRE Unicode version or ICU locale dictionaries. ICU remains a required runtime dependency for executing the explicit word rules and canonical normalization.
-
-Snowball algorithms are pinned to the production-compatible versions described in [provenance](provenance.md). French and Russian use earlier official revisions for behavior that differs from newer Snowball releases. Stemming occurs before accent folding; pattern literals skip stemming.
-
-The API returns minimal spans and original offsets. It does not reproduce `tin.highlight`'s rendered output or its query-term witness selection. It does not implement indexes, SQL planning, BM25, or storage.
-
-
 ### Aggregate regex and wildcard work
 
 `matches()`, `spans()` and `weights()` debit the same evaluation budget for regex work, including compiled wildcards and Boolean evaluation delegated to the span evaluator. Existing node, dictionary and span charges still apply. Before a regex call, the budget also reserves:
@@ -59,3 +50,11 @@ The prepared pattern encodes exactly the counter allowance already debited. Only
 These are conservative admission units, not observed CPU instructions or elapsed time. PHP exposes no consumed-PCRE-counter API. [PCRE2 documents](https://www.pcre.org/current/doc/html/pcre2api.html) an internal matching counter, counted differently under JIT; it does not account for every operation inside a character-class lookup or optimized loop. Package patterns are outer-anchored, avoiding the counter's unanchored per-position restart. Host PCRE settings can impose stricter limits. No global INI setting is changed.
 
 Intentional resource-limit changes: very small budgets can now reject even a successful short regex/wildcard; repeated cheap clauses share the aggregate allowance; and backtracking-heavy scans pay for each failed attempt and can exhaust the aggregate budget far sooner. Raising `maxOperations` permits more attempts and candidates, while retaining the original 100,000 per-attempt ceiling and any stricter host limit. Limit failures always throw `LimitException`, never become silent nonmatches. Ordinary 1,500-term regex, wildcard and Unicode-property dictionary scans are regression-tested with defaults. Parse/compile limits remain separate from evaluation budgets; this accounting is not a wall-clock deadline or Rust's linear-time guarantee.
+
+## Analysis and scope
+
+Unicode properties and boundary rules are pinned to 16.0.0. The package passes the official 1,093 grapheme and 1,826 word-boundary cases. This avoids relying on the host PCRE Unicode version or ICU locale dictionaries. ICU remains a required runtime dependency for executing the explicit word rules and canonical normalization.
+
+Snowball algorithms are pinned to the production-compatible versions described in [provenance](provenance.md). French and Russian use earlier official revisions for behavior that differs from newer Snowball releases. Stemming occurs before accent folding; pattern literals skip stemming.
+
+The API returns minimal spans and original offsets. It does not reproduce `tin.highlight`'s rendered output or its query-term witness selection. It does not implement indexes, SQL planning, BM25, or storage.

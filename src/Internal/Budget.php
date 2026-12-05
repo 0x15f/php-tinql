@@ -26,8 +26,10 @@ final class Budget
         $this->remaining -= $operations;
     }
 
-    /** Reserve work before executing PCRE; its internal counter is not CPU time. */
-    /** @return array{string, int} */
+    /**
+     * Reserve work before executing PCRE; its internal counter is not CPU time.
+     * @return array{string, int}
+     */
     public function regex(string $compiled, int $subjectBytes, int $minimum = 128, int $ceiling = 100000): array
     {
         $ceiling = max(1, min(100000, $ceiling));
