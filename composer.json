@@ -1,91 +1,100 @@
 {
-    "name": "0x15f/php-tinql",
-    "description": "An independent, in-process TinQL parser and text matcher for PHP.",
-    "type": "library",
-    "license": "MIT",
-    "authors": [
-        {
-            "name": "Jake Casto",
-            "homepage": "https://github.com/0x15f"
-        }
-    ],
-    "require": {
-        "php": "^8.2",
-        "ext-mbstring": "*",
-        "ext-intl": "*"
-    },
-    "autoload": {
-        "psr-4": {
-            "TinQL\\": "src/",
-            "TinQL\\Vendor\\Snowball\\": "resources/snowball/"
-        }
-    },
-    "scripts": {
-        "test": [
-            "@php tests/run.php",
-            "@php tests/production.php",
-            "@php tests/tokenizers.php",
-            "@php tests/stemmers.php",
-            "@php tests/offsets.php",
-            "@php tests/weights.php",
-            "@php tests/unicode.php",
-            "@php tests/opcache.php",
-            "@php tests/regex.php",
-            "@php tests/regex-budget.php",
-            "@php tests/optimization.php",
-            "@php tests/examples.php",
-            "@php tests/positions.php"
-        ],
-        "fuzz": "@php tests/fuzz.php",
-        "differential": "@php tests/differential.php",
-        "lint": "find src tests resources/snowball resources/unicode benchmarks -name \"*.php\" -print0 | xargs -0 -n1 php -l",
-        "tokenizer-reference": "@php tests/tokenizer-reference.php",
-        "benchmark": "@php benchmarks/run.php",
-        "analyse": "phpstan analyse --no-progress",
-        "format": "pint",
-        "format:check": "pint --test",
-        "verify": [
-            "@test",
-            "@fuzz",
-            "@analyse",
-            "@format:check",
-            "@lint"
-        ]
-    },
-    "config": {
-        "sort-packages": true,
-        "platform": {
-            "php": "8.2.0"
-        },
-        "allow-plugins": {}
-    },
-    "require-dev": {
-        "laravel/pint": "^1.24",
-        "phpstan/phpstan": "^2.1"
-    },
-    "keywords": [
-        "tinql",
-        "parser",
-        "search",
-        "text-matching",
-        "planetscale"
-    ],
-    "homepage": "https://github.com/0x15f/php-tinql",
-    "support": {
-        "issues": "https://github.com/0x15f/php-tinql/issues",
-        "source": "https://github.com/0x15f/php-tinql"
-    },
-    "archive": {
-        "exclude": [
-            "/tests",
-            "/tools",
-            "/scripts",
-            "/benchmarks",
-            "/.github",
-            "/.phpstan-cache",
-            "/phpstan.neon",
-            "/pint.json",
-            "/composer.lock"
-        ]
+  "name": "0x15f/php-tinql",
+  "description": "An independent, in-process TinQL parser and text matcher for PHP.",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Jake Casto",
+      "homepage": "https://github.com/0x15f"
     }
+  ],
+  "require": {
+    "php": "^8.2",
+    "ext-mbstring": "*",
+    "ext-intl": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "TinQL\\": "src/",
+      "TinQL\\Vendor\\Snowball\\": "resources/snowball/"
+    }
+  },
+  "scripts": {
+    "test": [
+      "@php tests/run.php",
+      "@php tests/production.php",
+      "@php tests/tokenizers.php",
+      "@php tests/stemmers.php",
+      "@php tests/offsets.php",
+      "@php tests/weights.php",
+      "@php tests/unicode.php",
+      "@php tests/opcache.php",
+      "@php tests/regex.php",
+      "@php tests/regex-budget.php",
+      "@php tests/optimization.php",
+      "@php tests/examples.php",
+      "@php tests/positions.php"
+    ],
+    "fuzz": "@php tests/fuzz.php",
+    "differential": "@php tests/differential.php",
+    "lint": "find src tests resources/snowball resources/unicode benchmarks -name \"*.php\" -print0 | xargs -0 -n1 php -l",
+    "tokenizer-reference": "@php tests/tokenizer-reference.php",
+    "benchmark": "@php benchmarks/run.php",
+    "analyse": "phpstan analyse --no-progress",
+    "format": "pint",
+    "format:check": "pint --test",
+    "verify": [
+      "@test",
+      "@fuzz",
+      "@analyse",
+      "@format:check",
+      "@lint"
+    ]
+  },
+  "config": {
+    "sort-packages": true,
+    "platform": {
+      "php": "8.2.0"
+    },
+    "allow-plugins": {}
+  },
+  "require-dev": {
+    "laravel/pint": "^1.24",
+    "phpstan/phpstan": "^2.1"
+  },
+  "keywords": [
+    "tinql",
+    "parser",
+    "search",
+    "text-matching",
+    "planetscale"
+  ],
+  "homepage": "https://github.com/0x15f/php-tinql",
+  "support": {
+    "issues": "https://github.com/0x15f/php-tinql/issues",
+    "source": "https://github.com/0x15f/php-tinql"
+  },
+  "archive": {
+    "exclude": [
+      "/tests",
+      "/tools",
+      "/scripts",
+      "/benchmarks",
+      "/.github",
+      "/.phpstan-cache",
+      "/phpstan.neon",
+      "/pint.json",
+      "/composer.lock",
+      "/.husky",
+      "/package.json",
+      "/package-lock.json",
+      "/commitlint.config.cjs",
+      "/.lintstagedrc.json",
+      "/.prettierrc.json",
+      "/.prettierignore",
+      "/release-please-config.json",
+      "/.release-please-manifest.json"
+    ]
+  }
 }
