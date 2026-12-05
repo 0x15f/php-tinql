@@ -1,4 +1,12 @@
+* text=auto eol=lf
 /tests export-ignore
+/tools export-ignore
+/scripts export-ignore
+/benchmarks export-ignore
 /.github export-ignore
 /.gitignore export-ignore
+/.gitattributes export-ignore
 /CONTRIBUTING.md export-ignore
+/phpstan.neon export-ignore
+/pint.json export-ignore
+/composer.lock export-ignore

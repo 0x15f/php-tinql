@@ -1,12 +1,38 @@
-# Local validation — December 5, 2026
+# Validation
 
-- PHP 8.4.7, macOS; Composer metadata validates strictly.
-- Behavioral/API suite: 535 checks passed.
-- Fuzzing: 2,000 generated AST roundtrips/evaluations and 5,000 malformed-input probes passed.
-- Syntax checks: every source and test PHP file passed `php -l`.
-- Default tokenizer: 512 comparisons against the pinned Lead image, zero disagreements.
-- Query matching: 614 comparisons, 11 disagreements across seven distinct query/document pairs. Strict differential testing exits 1; see [reference report](reference-report.json) and [compatibility](compatibility.md).
-- Optional English Snowball stemming and stemmed wildcard checks passed with `wamania/php-stemmer` 3.x.
-- A small warm-query benchmark over one short shared document measured about 6.6 microseconds/check for 60,000 evaluations. This is a local diagnostic, not a performance guarantee.
+The v1 candidate was checked locally on December 5, 2026 with PHP 8.4.7, then submitted to the PHP 8.2–8.5 CI matrix. CI results are available in the repository's [Actions history](https://github.com/0x15f/php-tinql/actions/workflows/ci.yml).
 
-Other PHP versions are configured in CI but were not run locally. No hosted TIN database was queried. No repository or Composer release was published. The temporary local reference container was stopped after testing.
+| Check | Coverage |
+| --- | --- |
+| Behavioral/API regressions | 533 checks |
+| Production TIN 1.0.6 matching | 2,687 versioned regression cases, including the shared 2,614-case corpus |
+| Live disposable SQL reference | 2,614 matching and 512 default-tokenizer comparisons; zero disagreements |
+| Production analysis settings | 72 tokenizer configurations and samples for all 18 stemmers |
+| Offsets and weights | Original-source offsets, shared-source chunks, expansion, boosts, repeated/negative branches |
+| Unicode 16.0 | 1,093 official grapheme and 1,826 official word-boundary cases |
+| Rust regex oracle | 5,280 authored full-token pattern comparisons |
+| Optimized evaluator | 6,259 comparisons with the full span evaluator |
+| Documentation | 76 examples with independently authored documents, Boolean assertions, and AST roundtrips |
+| Generated fuzzing | 2,000 roundtrip/evaluation cases and 5,000 malformed-input probes |
+| Build quality | Strict Composer validation/audit, PHPStan level 5, PSR-12 formatting, source/resource syntax checks, source-archive consumer smoke test |
+| Generated resources | Checksum-pinned Snowball regeneration; Unicode data/fixture regeneration; locked Rust oracle fixture regeneration |
+
+The hosted snapshots contain only authored literal inputs and metadata. No production application tables were queried. The committed [reference report](reference-report.json) records the latest disposable matching comparison; hosted expected results are versioned under `tests/fixtures/`.
+
+## Documentation coverage ledger
+
+The public production guide and all chapters of the pinned Lead language guide were reviewed. `tests/fixtures/documentation.json` exercises the production operator examples, introduction queries, and every fenced query in the recipes chapter, including the final compound security query. Other language and parser examples are covered by the authored corpus and API suite. This ledger maps the documented behavior families to executable checks; it does not import upstream test fixtures.
+
+| Documentation family | Executable coverage |
+| --- | --- |
+| Terms, keywords, ranges, fuzzy, wildcard, regex | `run.php`, `examples.php`, `regex.php`, `production.php` |
+| Phrases, escapes, gaps, slop, alternatives | `run.php`, `production.php`, `optimization.php`, `examples.php` |
+| Boolean, quorum, boosts, precedence | `run.php`, `weights.php`, `production.php`, `fuzz.php` |
+| Proximity, relations, width, positions | `production.php`, `optimization.php`, `examples.php`, `run.php` |
+| Introduction and recipes | `examples.php` |
+| Parser internals and error categories | `run.php`, `fuzz.php` |
+| Index analysis options and stem order | `tokenizers.php`, `stemmers.php`, `offsets.php`, `unicode.php` |
+
+The regex oracle uses the public Rust API. The official Snowball vocabularies were additionally sampled locally at 2,000 words per language: 36,000 total comparisons against the public SQL tokenizer, with no remaining differences after pinning French/Russian revisions and normalization order. The production language snapshots are independent confirmation on hosted TIN. Full vocabulary files are not distributed.
+
+The release workflow reruns the complete CI before publishing a stable tag. Published source assets include a SHA-256 checksum. CI has no hosted database credentials and uses its own disposable SQL service plus the versioned hosted snapshots.

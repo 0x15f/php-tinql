@@ -1,0 +1,97 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "id": 0,
+      "document": "🍺",
+      "query": "*🍺*",
+      "expected": true
+    },
+    {
+      "id": 1,
+      "document": "🍺",
+      "query": "🍺*",
+      "expected": true
+    },
+    {
+      "id": 2,
+      "document": "e mails",
+      "query": "e-mail*",
+      "expected": true
+    },
+    {
+      "id": 3,
+      "document": "email",
+      "query": "e-*-mail",
+      "expected": true
+    },
+    {
+      "id": 4,
+      "document": "e mail",
+      "query": "e-*-mail",
+      "expected": false
+    },
+    {
+      "id": 5,
+      "document": "file?paths",
+      "query": "file\\?path*",
+      "expected": true
+    },
+    {
+      "id": 6,
+      "document": "email tailwind",
+      "query": "*mail-tail*",
+      "expected": true
+    },
+    {
+      "id": 7,
+      "document": "ab",
+      "query": "a~3:1",
+      "expected": true
+    },
+    {
+      "id": 8,
+      "document": "red",
+      "query": "MATCHES (?i)RED",
+      "expected": true
+    },
+    {
+      "id": 9,
+      "document": "b",
+      "query": "MATCHES [a-f--[aeiou]]",
+      "error": "Parse error at byte 21 (nested character-class delimiters)"
+    },
+    {
+      "id": 10,
+      "document": "β",
+      "query": "MATCHES (?<σωστό>β)",
+      "expected": true
+    },
+    {
+      "id": 11,
+      "document": "tea",
+      "query": "MATCHES (?-u:\\w+)",
+      "expected": true
+    },
+    {
+      "id": 12,
+      "document": "日",
+      "query": "MATCHES \\p{Letter}",
+      "expected": true
+    },
+    {
+      "id": 13,
+      "document": "a",
+      "query": "MATCHES a++a",
+      "expected": false
+    },
+    {
+      "id": 14,
+      "document": "aa",
+      "query": "MATCHES a++a",
+      "expected": true
+    }
+  ]
+}

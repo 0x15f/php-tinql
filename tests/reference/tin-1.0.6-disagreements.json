@@ -1,0 +1,73 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "id": 1,
+      "document": "",
+      "query": "*",
+      "matched": false
+    },
+    {
+      "id": 2,
+      "document": "",
+      "query": "AT LEAST 0 OF [tea cake]",
+      "matched": false
+    },
+    {
+      "id": 3,
+      "document": "fox fox cake tea tea cake cake cake",
+      "query": "\"cake _ cake\"",
+      "matched": false
+    },
+    {
+      "id": 4,
+      "document": "red red fox red",
+      "query": "\"red _ fox\"",
+      "matched": false
+    },
+    {
+      "id": 5,
+      "document": "red cake cake red fox fox",
+      "query": "\"red _ fox\"",
+      "matched": false
+    },
+    {
+      "id": 6,
+      "document": "fox red fox tea cake cake cake tea red",
+      "query": "\"tea _ cake\"",
+      "matched": false
+    },
+    {
+      "id": 7,
+      "document": "a",
+      "query": "AT LEAST 2 OF [a a b] WITHIN 1",
+      "matched": false
+    },
+    {
+      "id": 8,
+      "document": "a b",
+      "query": "a IN WORDS 0 TO 0",
+      "matched": false
+    },
+    {
+      "id": 9,
+      "document": "a b",
+      "query": "a IN WORDS 1 TO 1",
+      "matched": true
+    },
+    {
+      "id": 10,
+      "document": "a b",
+      "query": "b IN WORDS 1 TO 1",
+      "matched": false
+    },
+    {
+      "id": 11,
+      "document": "@ .",
+      "query": "*",
+      "matched": false
+    }
+  ]
+}

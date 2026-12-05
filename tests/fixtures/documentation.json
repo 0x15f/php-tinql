@@ -1,0 +1,462 @@
+{
+  "checkedAt": "2026-12-05",
+  "method": "Public documented queries with independently authored literal documents",
+  "cases": [
+    {
+      "query": "apple",
+      "document": "Apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "jalapeno",
+      "document": "Jalape\u00f1o",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "*",
+      "document": "fruit",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "appl*",
+      "document": "apples",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "p?ach",
+      "document": "peach",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "*house",
+      "document": "farmhouse",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple~2",
+      "document": "aple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple~0:2",
+      "document": "bpple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "aardvark TO cat",
+      "document": "banana",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "* TO cat",
+      "document": "banana",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "MATCHES peach.*",
+      "document": "peaches",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "CONTAINS apple",
+      "document": "apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple^2",
+      "document": "apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"x\"^1.5",
+      "document": "x",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"fuji apple\"",
+      "document": "fuji apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"big _ wolf\"",
+      "document": "big gray wolf",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"big [bad large] wolf\"",
+      "document": "big large wolf",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"fuji apple\"~2",
+      "document": "fuji ripe red apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "juicy AND apple",
+      "document": "juicy green apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple OR grape",
+      "document": "grape",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple AND NOT peel",
+      "document": "green apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple grape",
+      "document": "grape apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "[mango plum pear]",
+      "document": "plum",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "AT LEAST 2 OF [a b c d]",
+      "document": "a c",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "AT LEAST 50% OF [a b c d]",
+      "document": "a c",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "ALL OF [a b c]",
+      "document": "c b a",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "[\"big bad\" house NEAR/2 brick]",
+      "document": "house red brick",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "fuji THEN/0 apple",
+      "document": "fuji apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "peach NEAR/5 blossom",
+      "document": "blossom from peach",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "(citrus NEAR/5 melon) WITHIN 6",
+      "document": "citrus and melon",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "(security NEAR/10 threat) ENCLOSES critical",
+      "document": "security critical threat",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "critical ENCLOSED BY (security NEAR/10 threat)",
+      "document": "security critical threat",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "price NOT ENCLOSED BY (disclaimer NEAR/20 terms)",
+      "document": "price disclaimer terms",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "(apple NEAR/5 fuji) OVERLAPPING (kiwi NEAR/5 citrus)",
+      "document": "apple kiwi fuji citrus",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "title NOT OVERLAPPING disclaimer",
+      "document": "title disclaimer",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "abstract BEFORE conclusion",
+      "document": "abstract text conclusion",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "price AFTER discount",
+      "document": "discount price",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN FIRST 100 WORDS",
+      "document": "apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN FIRST 25%",
+      "document": "apple b c d",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN LAST 50 WORDS",
+      "document": "apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN LAST 25%",
+      "document": "a b c apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN MIDDLE 50%",
+      "document": "a apple c d",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple IN WORDS 500 TO 1000",
+      "document": "x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x apple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "apple~2^3",
+      "document": "aple",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "\"big bad\"~2^1.5",
+      "document": "big very bad",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "wi-fi~2",
+      "document": "wi fi",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "[mango,plum,pear]",
+      "document": "plum",
+      "expected": true,
+      "source": "production guide"
+    },
+    {
+      "query": "MATCHES Apple.*",
+      "document": "apple",
+      "expected": false,
+      "source": "production guide"
+    },
+    {
+      "query": "apple AND NOT peel",
+      "document": "apple peel",
+      "expected": false,
+      "source": "production guide"
+    },
+    {
+      "query": "\"fuji apple\"",
+      "document": "fuji red apple",
+      "expected": false,
+      "source": "production guide"
+    },
+    {
+      "query": "fuji THEN/0 apple",
+      "document": "apple fuji",
+      "expected": false,
+      "source": "production guide"
+    },
+    {
+      "query": "\"big _ wolf\"",
+      "document": "big wolf",
+      "expected": false,
+      "source": "production guide"
+    },
+    {
+      "query": "(craft THEN/5 beer) IN FIRST 200 WORDS",
+      "document": "craft local beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "beer",
+      "document": "beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "\"craft beer\"",
+      "document": "craft beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "craft NEAR/5 beer",
+      "document": "beer craft",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "craft THEN/0 beer",
+      "document": "craft beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "beer AND NOT bud",
+      "document": "beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "beer IN FIRST 100 WORDS",
+      "document": "beer",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "(hops NEAR/5 malt) WITHIN 6",
+      "document": "hops and malt",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "to be or not to be",
+      "document": "to be or not",
+      "expected": true,
+      "source": "Lead introduction"
+    },
+    {
+      "query": "\"machine learning\" IN FIRST 200 WORDS",
+      "document": "machine learning",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "security NEAR/5 [threat vulnerability risk exploit]",
+      "document": "security vulnerability",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "(security NEAR/5 [threat vulnerability risk])\nNOT ENCLOSES [buy purchase subscribe pricing discount]",
+      "document": "security threat",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "(\n    (security NEAR/5 [threat vulnerability risk])\n    NOT ENCLOSES [buy purchase subscribe pricing]\n) IN FIRST 200 WORDS\nAND compliance",
+      "document": "security threat compliance",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "results THEN/20 discussion",
+      "document": "results and discussion",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "(hops NEAR/10 malt NEAR/10 yeast) WITHIN 20",
+      "document": "hops malt yeast",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "methods BEFORE results",
+      "document": "methods text results",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "AT LEAST 3 OF [\n    \"machine learning\"\n    \"neural network\"\n    \"deep learning\"\n    \"training data\"\n    \"model accuracy\"\n]",
+      "document": "machine learning neural network deep learning",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "java AND NOT [island coffee indonesia sumatra]",
+      "document": "java class",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "java NEAR/10 [programming code class method object]",
+      "document": "java programming",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "\"big _ wolf\"",
+      "document": "big gray wolf",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "\"big __ wolf\"",
+      "document": "big very gray wolf",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "\"the [big large huge] wolf\"",
+      "document": "the huge wolf",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "\"machine learning\" AND research^3",
+      "document": "machine learning research",
+      "expected": true,
+      "source": "Lead recipes"
+    },
+    {
+      "query": "(\n    (\n        (security NEAR/5 [threat vulnerability risk])\n        ENCLOSES [CVE zero-day \"buffer overflow\" injection]\n    )\n    NOT ENCLOSES [buy purchase subscribe \"free trial\"]\n) IN FIRST 300 WORDS\nAND (compliance OR [NIST ISO SOC])\nAND critical^2",
+      "document": "security injection threat compliance critical",
+      "expected": true,
+      "source": "Lead recipes"
+    }
+  ]
+}

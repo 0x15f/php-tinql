@@ -1,0 +1,37 @@
+{
+  "php": "8.4.7",
+  "platform": "Darwin arm64",
+  "opcache_cli": "0",
+  "rounds": 7,
+  "workloads": {
+    "mixed": {
+      "checks_per_round": 30000,
+      "matched": 30000,
+      "median_us": 8.354758333333333,
+      "min_us": 8.111640266666667,
+      "max_us": 8.630934733333333
+    },
+    "exact": {
+      "checks_per_round": 30000,
+      "matched": 21428,
+      "median_us": 3.7854361,
+      "min_us": 3.7567597,
+      "max_us": 3.818670833333333
+    },
+    "patterns": {
+      "checks_per_round": 30000,
+      "matched": 30000,
+      "median_us": 10.566715266666666,
+      "min_us": 10.478720833333332,
+      "max_us": 13.186898600000001
+    },
+    "spans": {
+      "checks_per_round": 30000,
+      "matched": 22500,
+      "median_us": 12.82135,
+      "min_us": 12.473563866666668,
+      "max_us": 13.279806966666667
+    }
+  },
+  "peak_memory_bytes": 4194304
+}

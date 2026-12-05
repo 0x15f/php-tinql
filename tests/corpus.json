@@ -32,7 +32,7 @@
   {
     "query": "*",
     "text": "",
-    "expected": true
+    "expected": false
   },
   {
     "query": "* AND NOT spam",
@@ -302,7 +302,7 @@
   {
     "query": "AT LEAST 0 OF [tea cake]",
     "text": "",
-    "expected": true
+    "expected": false
   },
   {
     "query": "AT LEAST 4 OF [tea cake jam]",
@@ -502,7 +502,7 @@
   {
     "query": "AT LEAST 2 OF [a a b] WITHIN 1",
     "text": "a",
-    "expected": true
+    "expected": false
   },
   {
     "query": "a IN MIDDLE 50%",
@@ -552,21 +552,21 @@
   {
     "query": "\"red _ fox\"",
     "text": "red red fox red",
-    "expected": true
+    "expected": false
   },
   {
     "query": "\"cake _ cake\"",
     "text": "fox fox cake tea tea cake cake cake",
-    "expected": true
+    "expected": false
   },
   {
     "query": "\"red _ fox\"",
     "text": "red cake cake red fox fox",
-    "expected": true
+    "expected": false
   },
   {
     "query": "\"tea _ cake\"",
     "text": "fox red fox tea cake cake cake tea red",
-    "expected": true
+    "expected": false
   }
 ]

@@ -1,0 +1,212 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "document": "a",
+      "query": "ALL OF [a* a] WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [MATCHES a a] WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [a~0 a] WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [(a OR b) a] WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [a^2 a] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [\"a\" a] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "((a THEN/0 b) AND a) WITHIN 2",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "(a AND NOT b) WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "a AND NOT b",
+      "expected": false
+    },
+    {
+      "document": "a c b",
+      "query": "(a AND NOT b) THEN/0 c",
+      "expected": true
+    },
+    {
+      "document": "a c b",
+      "query": "((a THEN/2 b) AND NOT c) WITHIN 3",
+      "expected": false
+    },
+    {
+      "document": "a b c",
+      "query": "((a THEN/0 b) AND NOT (b THEN/0 c)) WITHIN 2",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [MATCHES a MATCHES a] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [(a OR b) (a OR b)] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [a* a*] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [a~0 a~0] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [(a THEN/0 b) (a THEN/0 b)] WITHIN 2",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [\"a b\" \"a b\"] WITHIN 2",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [a^2 a^3] WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [(a OR a) a] WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a c b",
+      "query": "((a THEN/2 b) AND c) WITHIN 3",
+      "expected": true
+    },
+    {
+      "document": "a c b",
+      "query": "(a THEN/2 b) NEAR/0 c",
+      "expected": false
+    },
+    {
+      "document": "a a b",
+      "query": "(a AND a) THEN/0 b",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "ALL OF [a a b] WITHIN 2",
+      "expected": false
+    },
+    {
+      "document": "a b",
+      "query": "AT LEAST 2 OF [a a b] WITHIN 2",
+      "expected": true
+    },
+    {
+      "document": "a c b",
+      "query": "(a THEN/2 b) ENCLOSES c",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "(a OR b) WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a b",
+      "query": "(a AND NOT c) IN FIRST 1 WORDS",
+      "expected": true
+    },
+    {
+      "document": "a b c",
+      "query": "(a AND NOT c) IN FIRST 1 WORDS",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "a AND a",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "ALL OF [a a]",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "AT LEAST 2 OF [a a]",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "a AND a WITHIN 1",
+      "expected": true
+    },
+    {
+      "document": "a",
+      "query": "(a AND a) WITHIN 1",
+      "expected": false
+    },
+    {
+      "document": "a a",
+      "query": "(a AND a) WITHIN 2",
+      "expected": true
+    },
+    {
+      "document": "a a b",
+      "query": "\"a _ b\"~1",
+      "expected": false
+    },
+    {
+      "document": "a b b",
+      "query": "\"a _ b\"~1",
+      "expected": false
+    },
+    {
+      "document": "a x b",
+      "query": "\"a _ b\"~1",
+      "expected": true
+    },
+    {
+      "document": "a x b b",
+      "query": "\"a _ b\"",
+      "expected": true
+    },
+    {
+      "document": "a b a b",
+      "query": "\"a _ b\"",
+      "expected": false
+    },
+    {
+      "document": "a b c b c",
+      "query": "\"a _ b c\"",
+      "expected": false
+    }
+  ]
+}

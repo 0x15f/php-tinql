@@ -1,0 +1,1215 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "🍺",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "👨‍👩‍👧‍👦",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcdefghij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeeeee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a",
+        "b.com",
+        "https",
+        "x.com"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "🍺",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "👨‍👩‍👧‍👦",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "+",
+        "+",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcdefghij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeeeee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a",
+        "b.com",
+        "https",
+        "x.com"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcdefghij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeeeee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "discard",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a",
+        "b.com",
+        "https",
+        "x.com"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "&",
+        "@",
+        ".",
+        "*",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a🍺b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "👨‍👩‍👧‍👦",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo-bar",
+        "c++",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcdefghij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeeeee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日本語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a@b.com",
+        "https://x.com"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "&",
+        "@",
+        ".",
+        "*",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a🍺b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "👨‍👩‍👧‍👦",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo-bar",
+        "C++",
+        "café"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcdefghij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "éééééé",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "́",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日本語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "whitespace",
+        "graphemes": "retain",
+        "long_tokens": "split",
+        "max_token_bytes": 256,
+        "position_gaps": "preserve",
+        "case_folding": "preserve",
+        "accent_folding": "preserve"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a@b.com",
+        "https://x.com"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "🍺",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "👨",
+        "‍",
+        "👩",
+        "‍",
+        "👧",
+        "‍",
+        "👦",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcd",
+        "efgh",
+        "ij",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeee",
+        "ee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "split",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a",
+        "b.co",
+        "m",
+        "http",
+        "s",
+        "x.co",
+        "m"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "🍺",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "abcd",
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "eeee",
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "truncate",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a",
+        "b.co",
+        "http",
+        "x.co"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a & @ . * b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a🍺b",
+      "tokens": [
+        "a",
+        "🍺",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a 👨‍👩‍👧‍👦 b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "foo-bar C++ café",
+      "tokens": [
+        "foo",
+        "bar",
+        "c",
+        "cafe"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "abcdefghij end",
+      "tokens": [
+        "end"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "éééééé fin",
+      "tokens": [
+        "fin"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a ́ b",
+      "tokens": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "日本語",
+      "tokens": [
+        "日",
+        "本",
+        "語"
+      ]
+    },
+    {
+      "config": {
+        "tokenizer": "unicode",
+        "graphemes": "emoji",
+        "long_tokens": "discard",
+        "max_token_bytes": 4,
+        "position_gaps": "preserve",
+        "case_folding": "fold",
+        "accent_folding": "fold"
+      },
+      "document": "a@b.com https://x.com",
+      "tokens": [
+        "a"
+      ]
+    }
+  ]
+}

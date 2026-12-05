@@ -1,23 +1,21 @@
 # PHP TinQL
 
-An independent TinQL parser and in-process text matcher by Jake Casto. Composer name: **`0x15f/php-tinql`**. MIT licensed. PHP 8.2+, `ext-intl`, and `ext-mbstring`.
+[![CI](https://github.com/0x15f/php-tinql/actions/workflows/ci.yml/badge.svg)](https://github.com/0x15f/php-tinql/actions/workflows/ci.yml)
 
-**Pre-release.** All documented operator families have implementations, but full TIN compatibility has not been established. The strict reference test currently reports disagreements with Lead. Read [compatibility](docs/compatibility.md) before adopting this package.
+Parse TinQL queries and match text in PHP, without a database or search service. By Jake Casto. PHP 8.2+, `ext-intl`, and `ext-mbstring`; original code is MIT licensed.
 
-This project uses PlanetScale's public [TinQL guide](https://github.com/planetscale/lead/tree/main/tinql/docs/src) as a behavioral specification. It is independently implemented and is not affiliated with or endorsed by PlanetScale. Lead's implementation, grammar, and test fixtures have not been ported or included.
+The compatibility target is **PlanetScale TIN 1.0.6**. This is an independent implementation built from public documentation and black-box SQL checks. No Lead implementation, grammar, or upstream test fixtures were ported. It is not affiliated with PlanetScale.
 
-## Try it locally
+## Install
 
-The package has not been published to Packagist yet. In this checkout:
+Until the package is listed on Packagist, add its public Composer repository:
 
 ```sh
-composer install
-composer test
-composer fuzz
-php tests/benchmark.php
+composer config repositories.php-tinql vcs https://github.com/0x15f/php-tinql
+composer require '0x15f/php-tinql:^1.0'
 ```
 
-After publication, installation will be `composer require 0x15f/php-tinql`.
+## Match a document
 
 ```php
 use TinQL\Document;
@@ -27,56 +25,67 @@ $query = TinQL::parse('(trail THEN/3 shoes) IN FIRST 20 WORDS');
 $document = Document::analyze('Red trail running shoes');
 
 $query->matches($document); // true
-$query->toString();        // trail THEN/3 shoes IN FIRST 20 WORDS
-$query->ast();             // immutable TinQL\Ast\Node tree
-$query->spans($document);  // list<TinQL\Span>
+$query->spans($document);   // list<TinQL\Span>
+$query->ast();              // immutable syntax tree
+$query->toString();         // canonical TinQL
 ```
 
-`matches()` and `spans()` also accept a string for convenience. Analyze a document once and share it when evaluating many queries. Keep query objects in memory: each caches its lowered runtime plan per tokenizer configuration (up to 16 configurations).
+Both matching methods also accept a string. For many rules, analyze the document once and reuse it. Keep parsed queries in memory: each caches compiled plans for up to 16 tokenizer configurations. `matches()` short-circuits document Boolean operations and avoids producing spans where possible. `spans()` computes minimal matching intervals.
 
-## Language
+## Query language
 
-| Feature | Example |
+| Feature | Examples |
 | --- | --- |
-| Terms and explicit terms | `shoes`, `CONTAINS shoes`, `wi-fi` |
-| Match all and exclusion | `* AND NOT spam` |
+| Terms | `shoes`, `CONTAINS shoes`, `wi-fi` |
+| Match all, exclusion | `* AND NOT spam` |
 | Wildcards | `shoe*`, `s?ze`, `e-mail*` |
 | Fuzzy, fixed prefix | `shoes~1`, `shoes~0:2` |
-| Full-token regex | `MATCHES [0-9]{2}` |
-| Inclusive lexical ranges | `apple TO pear`, `apple TO *` |
-| Phrases, gaps, slop | `"red _ shoes"`, `"red shoes"~2` |
+| Whole-token regex | `MATCHES [0-9]{2}`, `MATCHES (?i)abc` |
+| Inclusive lexical range | `apple TO pear`, `apple TO *` |
+| Phrase, exact gap, slop | `"red shoes"`, `"red _ shoes"`, `"red shoes"~2` |
 | Phrase alternatives | `"[red blue] shoes"` |
-| Boolean expressions | `shoes AND NOT sandals`, `red OR blue` |
-| Alternatives and minimum match | `[red blue]`, `AT LEAST 50% OF [red blue shoes]`, `ALL OF [a b]` |
-| Ordered/unordered proximity | `trail THEN/2 shoes`, `trail NEAR/2 shoes` |
-| Width limit | `(trail NEAR/5 shoes) WITHIN 4` |
-| Span relations | `ENCLOSES`, `ENCLOSED BY`, `OVERLAPPING`, their `NOT` variants, `BEFORE`, `AFTER` |
-| Position filters | `IN FIRST 20 WORDS`, `IN LAST 25%`, `IN MIDDLE 50%`, `IN WORDS 2 TO 8` |
-| Boost | `shoes^2`, `(red OR blue)^1.5`, `shoes^1e3` |
+| Boolean | `shoes AND NOT sandals`, `red OR blue` |
+| Alternatives, quorum | `[red blue]`, `AT LEAST 50% OF [red blue shoes]`, `ALL OF [a b]` |
+| Proximity | `trail THEN/2 shoes`, `trail NEAR/2 shoes` |
+| Width | `(trail NEAR/5 shoes) WITHIN 4` |
+| Span relations | `ENCLOSES`, `ENCLOSED BY`, `OVERLAPPING`, their `NOT` forms, `BEFORE`, `AFTER` |
+| Positions | `IN FIRST 20 WORDS`, `IN LAST 25%`, `IN MIDDLE 50%`, `IN WORDS 2 TO 8` |
+| Boost | `shoes^2`, `(red OR blue)^1.5` |
 
-Keywords are uppercase and use word boundaries. Adjacent expressions imply AND; choose OR with `new ParserOptions(implicitOperator: 'OR')`. Whitespace in alternatives separates complete expressions rather than inserting a Boolean operator. Commas between digits remain part of a numeric term.
+Keywords are uppercase. Adjacent expressions imply AND; pass `new ParserOptions(implicitOperator: 'OR')` to change that. Alternatives accept whitespace or commas between expressions. Commas between digits remain part of a numeric term. Parenthesize nested postfix operators when repeating them or changing their documented order.
 
-## AST and caching
+Production behavior sometimes differs from examples in the public guide. Tokenless documents never match, even `*`. Exact-gap phrases test minimal ordered candidates before their gaps. Repeated operands in span expressions need separate occurrences of the same operand stream. Positional **`IN WORDS` uses one-based word numbers in TIN 1.0.6**. See the [compatibility notes](docs/compatibility.md) for concrete cases.
 
-AST nodes have a `Kind` enum, scalar attributes in `data`, and immutable `children`. Source byte positions are accessible with `offset()` for primary nodes; wrapper nodes inherit their first child’s position. Positions are excluded from canonical JSON. Use `equals()` for structural equality independent of source formatting.
+## Tokenization
 
 ```php
-$query->ast()->equals(TinQL::parse($query->toString())->ast()); // true
+use TinQL\TokenizerOptions;
 
-$json = json_encode($query, JSON_THROW_ON_ERROR); // versioned canonical query + AST
-$restored = TinQL::fromJson($json);              // reparses and validates both
-$restored = unserialize(serialize($query), ['allowed_classes' => [\TinQL\Query::class]]);
+$options = new TokenizerOptions(
+    caseFold: true,
+    accentFold: true,
+    stemmer: 'en',
+    maxTokenBytes: 256,
+    longTokenPolicy: 'split', // split, discard, truncate
+    preservePositionGaps: true,
+    graphemes: 'emoji',      // emoji, retain, discard
+    tokenizer: 'unicode',   // unicode, whitespace
+);
+$document = Document::analyze('Running shoes', $options);
+TinQL::parse('run AND shoe')->matches($document); // true
 ```
 
-Prefer canonical strings or JSON for persistent caches. Native serialization is for trusted application caches. Imports enforce parser limits. `weights()` returns normalized literal-term weights, accumulating repeated terms and boosts while excluding negated/filter-only branches. Regex, wildcard, fuzzy expansion, and range weights require a document dictionary; see the compatibility notes.
+Unicode analysis uses pinned Unicode 16.0 word and grapheme rules. ICU executes explicit word rules without locale dictionaries. Normalization applies lowercase, optional Snowball stemming, then accent folding. Ordinary query literals use that same pipeline; wildcard, fuzzy, and range literals skip stemming. Regex patterns are used as written against normalized tokens.
 
-## Tokens and spans
+All 18 stemmers are bundled: `ar`, `da`, `nl`, `en`, `fi`, `fr`, `de`, `el`, `hu`, `it`, `no`, `pt`, `ro`, `ru`, `es`, `sv`, `ta`, `tr`. Stemming requires case folding. The generated Snowball algorithms retain their BSD license; Unicode data retains its Unicode license. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Positions are **zero-based and inclusive** at both ends. Character offsets count Unicode code points and are **half-open**. Byte offsets are also half-open. Positional query syntax uses **one-based** word numbers.
+## Spans and custom tokens
 
-A span exposes `startPos`, `endPos`, `startOffset`, `endOffset`, `startByte`, and `endByte`. Use character offsets with `mb_substr`, or byte offsets with `substr`. Offsets refer to the original text before normalization. A match-all or zero-threshold query can match without returning any spans. Conjunctions, minimum-match expressions, and proximity construct covering spans; alternatives return their candidate spans, while relations retain the left side.
+Span positions are **zero-based, inclusive**. Character and byte offsets are **half-open** and refer to the original text. Character offsets count Unicode code points, so use `mb_substr`; use `substr` with byte offsets.
 
-To supply your own analysis:
+Each span exposes `startPos`, `endPos`, `startOffset`, `endOffset`, `startByte`, and `endByte`. Covering spans include intervening words. Relations retain the left operand's spans. Match-all and zero-threshold expressions can return true on a nonempty document without returning spans. Span-local `AND NOT` filters intervals by containment; document-level `AND NOT` excludes the whole document.
+
+Offsets are conservative when normalization changes source length. Stemmed long-token chunks share the whole original word's bounds; scalar chunks split from an oversized grapheme share that grapheme's bounds. This mirrors observed TIN offsets rather than inventing a character mapping for transformed text.
 
 ```php
 use TinQL\Token;
@@ -87,56 +96,40 @@ $document = Document::fromTokens([
 ], positionCount: 3);
 ```
 
-Terms must already be normalized. Pass tokenizer options describing that normalization, so query literals use the same analysis. Tokens must have strictly increasing positions and nonoverlapping original offsets. `positionCount` includes discarded trailing positions.
+Custom terms must already be normalized. Supply the matching `TokenizerOptions` so queries are analyzed consistently. Positions must strictly increase; original start and end offsets must be nondecreasing. `positionCount` may include discarded trailing positions.
 
-## Analysis
+## AST, serialization, and weights
 
-Default analysis uses independently authored Unicode word-boundary rules executed by ICU, lowercase conversion, canonical accent removal, emoji tokens, and a 256-byte normalized-token limit. Long tokens split into UTF-8-safe chunks. CJK defaults to individual characters, rather than dictionary segmentation.
+AST nodes expose `kind`, scalar `data`, and immutable `children`. `offset()` gives a source byte offset; `equals()` compares structure without source formatting.
 
 ```php
-use TinQL\TokenizerOptions;
+$json = json_encode($query, JSON_THROW_ON_ERROR);
+$restored = TinQL::fromJson($json); // validates the query and exported AST
 
-$options = new TokenizerOptions(
-    caseFold: true,
-    accentFold: true,
-    maxTokenBytes: 256,
-    longTokenPolicy: 'split', // also discard, truncate, error
-    preservePositionGaps: true,
-    emoji: true,
-);
-$document = Document::analyze($text, $options);
+$query->weights();          // normalized literal-term weights
+$query->weights($document); // includes dictionary expansion of patterns and ranges
 ```
 
-Fuzzy uses bounded, Unicode-aware Levenshtein distance with a fixed prefix, without transposition edits. Wildcard literals are analyzed into token-aligned regex/phrase slots. A wildcard without an analyzable literal matches nothing. Altered wildcard/fuzzy literals and invalid range bounds raise errors instead of broadening a search.
-
-Optional Snowball integration uses `wamania/php-stemmer:^3.0`:
-
-```sh
-composer require 'wamania/php-stemmer:^3.0'
-```
-
-Then use `new TokenizerOptions(stemmer: 'en')`. Unsupported languages fail explicitly. This adapter does not yet cover every TIN stemmer language or establish algorithm-version parity. ICU and PCRE Unicode versions can also differ from TIN's; the compatibility report tracks the remaining work.
+Weights accumulate repeated terms and boosts, excluding negative/filter-only branches. They are useful inputs for a caller's scoring system; this package does not implement BM25 or corpus scoring. Prefer canonical strings or versioned JSON for persistent caches. Native PHP serialization is also supported for trusted application caches.
 
 ## Errors and limits
 
-`TinQL\Exception\ParseException` exposes `kind` (`ErrorKind`) and a UTF-8 **byte** `offset`. The six language categories are `Expected`, `EmptyAlternatives`, `EmptyPhrase`, `NumberOutOfRange`, `WildcardInRangeBound`, and `BoostOutOfRange`. Invalid UTF-8 is rejected. Analyzer-dependent errors occur when lowering for a tokenizer configuration, which can be requested early with `$query->compile($options)`.
+`TinQL\Exception\ParseException` exposes an `ErrorKind`, byte `offset`, and `detail`. The six categories are `Expected`, `EmptyAlternatives`, `EmptyPhrase`, `NumberOutOfRange`, `WildcardInRangeBound`, and `BoostOutOfRange`. Invalid UTF-8 is rejected. Analysis-dependent errors arise during compilation; call `$query->compile($options)` to check those before matching.
 
-Defaults: 65,536 query bytes, 64 AST/parser levels (configurable up to 128), 4,096 nodes, 1,000,000 evaluation operations, and 10,000 intermediate/output spans. Numeric operator arguments must fit u32; boosts must be finite and in `[0, 10000]`. Configure `ParserOptions` and `EvaluationOptions` to change the resource limits. Exceeding a resource or regex execution limit raises `LimitException`; it never silently becomes a nonmatch.
+Defaults are 65,536 query bytes, depth 64, 4,096 nodes, 1,000,000 evaluation operations, and 10,000 spans. Configure `ParserOptions` and `EvaluationOptions` to change them. Numeric arguments must fit u32; boosts must be finite and between 0 and 10,000. These are work limits, not wall-clock deadlines. Short-circuit matching can finish without visiting an expensive branch; requesting all spans can exceed limits for the same query.
 
-`MATCHES` accepts a conservative portable regex subset. It validates syntax at parse time, anchors the whole token, and applies fixed PCRE match/depth limits. Backreferences, lookaround, recursion, verbs, atomic groups, possessive quantifiers, and unsupported syntax are rejected. Unicode shorthand classes are translated explicitly. This is not a promise of Rust regex's linear-time guarantee or complete regex syntax coverage. See [regex compatibility](docs/compatibility.md#regex).
+Regex follows the Rust regex dialect, translated independently to bounded PCRE with explicit Unicode sets. Flags, named groups, Unicode properties, class operations, boundary variants, and repetition are supported. User-authored lookaround, backreferences, recursion, and PCRE directives are rejected. TIN's literal grammar constrains nested brackets; see [regex details and limits](docs/compatibility.md#regex). PCRE does not provide Rust regex's linear-time guarantee. Limit failures raise `TinQL\Exception\LimitException`, never a silent nonmatch.
 
-Scoring, highlighting formats, indexing, and storage are outside this package.
+Indexing, storage, corpus scoring, and highlight rendering are outside this package.
 
-## Validation
-
-`composer tokenizer-reference` compares default analysis with the reference SQL tokenizer. `composer test` runs independent behavioral and API regressions. `composer fuzz` checks generated roundtrips, matching invariants, and malformed inputs. Reference tests are strict: any disagreement exits nonzero.
+## Development
 
 ```sh
-TINQL_REFERENCE_DSN='pgsql:host=127.0.0.1;port=5432;dbname=tinql' \
-TINQL_REFERENCE_USER=postgres TINQL_REFERENCE_PASSWORD=local-password \
-composer differential
+composer install
+composer verify
+composer benchmark
 ```
 
-The reference database must already have the `tin` extension installed. The manual reference workflow creates an isolated Lead service. Real hosted TIN validation requires an explicitly supplied test database; no production database is selected automatically.
+CI runs PHP 8.2–8.5, production TIN snapshots, Unicode conformance, an independent Rust regex oracle, generated-data checks, and strict SQL comparisons against a pinned disposable Lead image. Hosted TIN snapshots record their version and capture date; they are not a claim about every future server release.
 
-See [contributing](CONTRIBUTING.md), [provenance](docs/provenance.md), and [compatibility](docs/compatibility.md).
+Read [compatibility](docs/compatibility.md), [validation](docs/validation.md), [performance](docs/performance.md), [provenance](docs/provenance.md), and [contributing](CONTRIBUTING.md).

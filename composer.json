@@ -14,26 +14,75 @@
         "ext-mbstring": "*",
         "ext-intl": "*"
     },
-    "suggest": {
-        "wamania/php-stemmer": "Optional Snowball stemming (^3.0)."
-    },
     "autoload": {
         "psr-4": {
-            "TinQL\\": "src/"
+            "TinQL\\": "src/",
+            "TinQL\\Vendor\\Snowball\\": "resources/snowball/"
         }
     },
     "scripts": {
-        "test": "@php tests/run.php",
+        "test": [
+            "@php tests/run.php",
+            "@php tests/production.php",
+            "@php tests/tokenizers.php",
+            "@php tests/stemmers.php",
+            "@php tests/offsets.php",
+            "@php tests/weights.php",
+            "@php tests/unicode.php",
+            "@php tests/regex.php",
+            "@php tests/optimization.php",
+            "@php tests/examples.php"
+        ],
         "fuzz": "@php tests/fuzz.php",
         "differential": "@php tests/differential.php",
-        "lint": "find src tests -name \"*.php\" -print0 | xargs -0 -n1 php -l",
+        "lint": "find src tests resources/snowball benchmarks -name \"*.php\" -print0 | xargs -0 -n1 php -l",
         "tokenizer-reference": "@php tests/tokenizer-reference.php",
-        "benchmark": "@php tests/benchmark.php"
+        "benchmark": "@php benchmarks/run.php",
+        "analyse": "phpstan analyse --no-progress",
+        "format": "pint",
+        "format:check": "pint --test",
+        "verify": [
+            "@test",
+            "@fuzz",
+            "@analyse",
+            "@format:check",
+            "@lint"
+        ]
     },
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        },
+        "allow-plugins": {}
     },
     "require-dev": {
-        "wamania/php-stemmer": "^3.0"
+        "laravel/pint": "^1.24",
+        "phpstan/phpstan": "^2.1"
+    },
+    "keywords": [
+        "tinql",
+        "parser",
+        "search",
+        "text-matching",
+        "planetscale"
+    ],
+    "homepage": "https://github.com/0x15f/php-tinql",
+    "support": {
+        "issues": "https://github.com/0x15f/php-tinql/issues",
+        "source": "https://github.com/0x15f/php-tinql"
+    },
+    "archive": {
+        "exclude": [
+            "/tests",
+            "/tools",
+            "/scripts",
+            "/benchmarks",
+            "/.github",
+            "/.phpstan-cache",
+            "/phpstan.neon",
+            "/pint.json",
+            "/composer.lock"
+        ]
     }
 }

@@ -1,9 +1,26 @@
 # Contributing
 
-Implement behavior independently from the public TinQL documentation. Do not copy Lead implementation code, its grammar, or its fixtures into this MIT project. Keep independently authored reproductions small and explain their expected behavior.
+Use public PlanetScale TinQL documentation and independently authored black-box tests. Do not copy Lead implementation code, its grammar, or its test fixtures into this project. Keep reproductions small and record the checked server version when behavior differs from documentation.
 
-Run `composer test`, `composer fuzz`, and `composer lint`. Add a regression when changing parsing, analysis, or span evaluation. Parser changes must preserve structural AST roundtrips. Matching changes need both positive and negative examples, including original offsets when relevant.
+Install PHP 8.2+, `intl`, `mbstring`, and Composer, then run:
 
-Run `composer differential` against an isolated Lead database for behavioral changes. Record the reference version/image digest, input, and result for disagreements. The differential command must retain its nonzero exit on disagreements. Do not add an allowlist to obtain a passing release check.
+```sh
+composer install
+composer verify
+```
 
-Before v1, complete the compatibility checklist and repeat the same corpus against a hosted TIN test branch. Publishing the GitHub repository, Packagist registration, and release tags are separate release actions.
+`composer format` applies PSR-12 formatting to project PHP files. Generated Snowball files are excluded. PHPStan checks the runtime source without a suppression baseline. Matching changes should pass both the production snapshots and optimized-versus-full-evaluator comparisons. Parser changes must preserve AST roundtrips. Offset changes need original-source examples.
+
+For live comparison, supply a disposable Postgres database with the `tin` extension:
+
+```sh
+TINQL_REFERENCE_DSN='pgsql:host=127.0.0.1;port=5432;dbname=tinql' \
+TINQL_REFERENCE_USER=postgres TINQL_REFERENCE_PASSWORD=local-password \
+composer differential
+```
+
+`composer tokenizer-reference` uses the same connection. Both tools query authored literals, not application tables. Any disagreement fails. CI starts its own pinned disposable reference container; it never selects a hosted database automatically.
+
+Generated Unicode and Snowball files must be reproducible with the scripts in `scripts/`. The Unicode generator requires the official 16.0.0 UCD.zip; the Snowball generator verifies and downloads its own pinned inputs. Python 3.12+ and a C compiler are needed. Rust 1.85+ is used to rebuild the standalone regex oracle with `cargo build --release --locked --manifest-path tools/regex-oracle/Cargo.toml`.
+
+Release tags use `vMAJOR.MINOR.PATCH`. Update the changelog and `.github/RELEASE_NOTES.md`, merge to main, and wait for CI. Pushing a tag reruns all CI jobs before creating a release with a source ZIP and SHA-256 checksum. A failed verification cannot publish the release. Existing published assets are left unchanged on reruns.

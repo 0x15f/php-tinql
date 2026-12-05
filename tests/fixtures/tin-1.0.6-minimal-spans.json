@@ -1,0 +1,43 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "id": 0,
+      "document": "a b c b",
+      "query": "(a THEN/10 b) ENCLOSES c",
+      "expected": false
+    },
+    {
+      "id": 1,
+      "document": "a b c b",
+      "query": "(a NEAR/10 b) ENCLOSES c",
+      "expected": false
+    },
+    {
+      "id": 2,
+      "document": "a b",
+      "query": "(\"a b\" OR a) ENCLOSES b",
+      "expected": false
+    },
+    {
+      "id": 3,
+      "document": "a b",
+      "query": "[\"a b\" a] ENCLOSES b",
+      "expected": false
+    },
+    {
+      "id": 4,
+      "document": "a b c b",
+      "query": "(a AND b) ENCLOSES c",
+      "expected": false
+    },
+    {
+      "id": 5,
+      "document": "a b c b",
+      "query": "ALL OF [a b] ENCLOSES c",
+      "expected": false
+    }
+  ]
+}

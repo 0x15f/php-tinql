@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace TinQL\Ast;
+
 enum Kind: string
 {
     case Term = 'term';

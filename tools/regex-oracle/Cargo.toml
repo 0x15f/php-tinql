@@ -1,0 +1,8 @@
+[package]
+name = "tinql-regex-oracle"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+regex = "=1.12.2"
+serde_json = "1"
+regex-syntax = "=0.8.12"

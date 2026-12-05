@@ -1,51 +1,44 @@
-# Compatibility status
+# Compatibility
 
-Status: pre-release; full parity is not established. The language target is the public guide revision in [provenance](provenance.md), rather than a claimed hosted TIN release number.
+The release target is **production PlanetScale TIN 1.0.6**, checked December 5, 2026. The same 2,614 independently authored query/document cases pass against hosted TIN and the pinned public Lead container. Hosted fixtures also cover tokenizer configurations, all 18 stemmers, offsets, and additional span composition cases. No known matching disagreements remain in those corpora. Finite tests do not establish equivalence for every possible input.
 
-## Implemented surfaces
+## Production semantics and documentation differences
 
-All operator families have parsing, canonical printing, and evaluation paths. Analysis includes Unicode default word boundaries, emoji, lowercase/accent normalization, normalized-byte long-token splitting, gap preservation, a custom-token API, and optional Snowball integration. Spans retain original character and byte offsets.
+The original seven Lead disagreements were also reproduced on hosted TIN. The package follows the observed production results, with permanent regressions:
 
-## Reference disagreements
+| Input | TIN 1.0.6 behavior |
+| --- | --- |
+| `*` on an empty document | false |
+| `AT LEAST 0 OF [tea cake]` on an empty document | false |
+| Exact-gap phrases with repeated candidate words (four minimized cases) | Minimal ordered candidates are selected before gap/slop checks. For example, `"red _ fox"` on `red red fox red` is false. |
+| `AT LEAST 2 OF [a a b] WITHIN 1` on `a` | false; repeated occurrences of the same operand stream cannot reuse one event in span context |
 
-The first strict run compared 94 authored cases plus 500 generated query/document pairs against the recorded Lead image. It found six disagreements. The PHP behavior below follows the public guide; these cases remain release blockers for a claim of Lead parity.
+Other observed details matter when composing operators:
 
-| Query | Document | PHP | Lead |
-| --- | --- | --- | --- |
-| `*` | empty string | true | false |
-| `AT LEAST 0 OF [tea cake]` | empty string | true | false |
-| `"cake _ cake"` | `fox fox cake tea tea cake cake cake` | true | false |
-| `"red _ fox"` | `red red fox red` | true | false |
-| `"red _ fox"` | `red cake cake red fox fox` | true | false |
-| `"tea _ cake"` | `fox red fox tea cake cake cake tea red` | true | false |
+- Document quorum counts repeated items separately. `AT LEAST 2 OF [a a]` matches `a`, while adding `WITHIN 1` makes it false.
+- Different operand streams may use the same physical token: `ALL OF [a* a] WITHIN 1` matches `a`. Boosts and single-word phrase wrappers retain their operand's identity.
+- Every span-producing expression reduces its candidates to minimal intervals. Consequently, `("a b" OR a) ENCLOSES b` does not match `a b`.
+- Document-level `AND NOT` excludes a document; inside a span expression it filters candidate spans using `NOT ENCLOSES` semantics.
+- `IN WORDS A TO B` is one-based in TIN 1.0.6, although the current web guide describes it as zero-based. Returned token positions remain zero-based.
+- Multi-token fuzzy literals such as `e-mail~1` are rewritten into phrases, with fuzziness on the final token. The web guide describes a stricter error.
+- Comma-separated alternatives work in production. `* NOT ENCLOSES spam` is rejected because match-all is not a span operand, despite a web-guide example using it.
 
-For example, `"red _ fox"` has a valid match at positions 1 and 3 in one-based notation in `red red fox red`. The intervening repeated `red` should not prevent that match. The PHP evaluator enumerates candidate phrase positions instead of committing to the nearest occurrence. This explanation is an inference from the outputs and the documented exact-gap rule; Lead internals were not inspected.
-
-The expanded run compares 614 cases and reports 11 disagreements representing seven distinct query/document pairs (four phrase cases occur in both the authored and generated corpus). The additional distinct case is `AT LEAST 2 OF [a a b] WITHIN 1` against `a`: PHP returns true and Lead returns false. Repeated alternatives count separately at document level; their interaction with span width needs further specification and hosted TIN verification. This case is unresolved rather than asserted to be an upstream bug.
-
-The default tokenizer also passed 512 independent comparisons, including generated Unicode/punctuation inputs, against that image.
-
-The differential command intentionally fails on every disagreement. These are recorded observations, not an allowlist. See the committed reference report for the latest run; generated test additions may discover more differences.
+These observations describe the checked server version. They are not assertions about server implementation internals. See the versioned fixtures under `tests/fixtures/` and `tests/reference/tin-1.0.6-disagreements.json` for the actual inputs and results.
 
 ## Regex
 
-Accepted: literal Unicode, dot, ordinary/noncapturing groups, alternation, ordinary/lazy repetition, ASCII ranges, supported Unicode general categories, `\d`/`\D`, `\w`/`\W`, `\s`/`\S`, word boundaries outside classes, hexadecimal escapes, and whole-term anchors. Unicode shorthand classes are expanded to explicit properties/sets to avoid PCRE's different defaults.
+The independent regex parser implements the public Rust regex dialect, including scoped flags `i m s R U u x`, named groups, Unicode properties/scripts/ages, simple case folding, shorthand complements, word-boundary variants, hexadecimal escapes, lazy repetition, and class union/intersection/difference/symmetric difference. Captures are accepted but are not exposed by a Boolean text matcher. Matching is anchored around the complete raw pattern, as TIN does.
 
-Rejected: lookaround, backreferences, recursion, PCRE verbs/directives, atomic groups, possessive quantifiers, inline flags, named groups, nested/set-operation classes, some shorthand complements within classes, unsupported escapes/properties, and syntax that cannot be translated confidently. Some of these rejected forms are valid in Rust regex; extending the portable subset is still required for full syntax parity. User-authored lookaround is rejected even though the translator internally emits fixed-width boundary assertions for `\b`/`\B`.
+TIN's query literal lexer does not accept every standalone Rust regex spelling. In particular, unescaped nested closing brackets terminate the query literal: `MATCHES [a-f--[aeiou]]` is rejected. Use a flat equivalent such as `MATCHES [a-f--aeiou]`. Escape a literal `]`. This frontend constraint is tested against hosted TIN separately from the 5,280 standalone Rust-oracle comparisons.
 
-PCRE limits bound backtracking/depth, but do not reproduce Rust regex's linear-time algorithm. Limit failures are exceptions. Unicode property versions vary across runtimes and need a versioned corpus.
+Backreferences, user-authored lookaround, recursion, atomic groups, and PCRE verbs are rejected. A spelling like `a++` is interpreted as nested repetition under Rust syntax, not as PCRE possessive repetition. Generated PCRE may use internal fixed-width assertions to implement documented boundaries.
 
-## Remaining work before v1
+Resource differences are explicit: regex nesting is limited to 64, expanded output to 200,000 bytes, and a repetition bound to 65,535. PCRE execution uses match limit 100,000 and depth limit 1,000. These restrictions can reject large otherwise-valid Rust patterns. PCRE is bounded here but does not inherit Rust regex's linear-time guarantee. Execution failures raise a limit exception.
 
-- Audit every guide example, including introduction/recipes, with an independent behavioral test and a coverage ledger. The current authored corpus covers feature families, not every published example.
-- Expand reference testing to nested Boolean/span combinations, all postfix-order cases, percentages on small documents, invalid syntax/error offsets, and token/span offsets. The current SQL comparison primarily checks Boolean results.
-- Resolve the recorded Lead disagreements, and run the same corpus on a hosted TIN test branch. No hosted TIN compatibility is currently asserted.
-- Validate every tokenizer configuration against documented TIN index options. The current PHP options cover a useful analysis surface, not every TIN tokenizer mode. Unicode data versions can cause boundary differences.
-- Extend Snowball to all 18 TIN languages and establish version parity. The optional `^3.0` adapter supports the languages its dependency implements and rejects others.
-- Complete regex syntax parity or explicitly scope a release's regex contract.
-- Add document-dictionary expansion for per-term weights of wildcard/regex/fuzzy/range leaves. `weights()` currently exposes normalized literal and fuzzy-base terms only.
-- Validate original offsets for normalization expansions plus long-token splitting with stemming. The ordinary nonstemmed split path has offset regressions; unusual stemmed long-token offsets are not yet guaranteed.
-- Harden operational cost accounting for very long caller-supplied tokens. Operation limits count node visits, dictionary candidates, span combinations, and token hits; they are not a wall-clock deadline.
-- Run supported PHP versions in CI and measure a representative larger corpus before making performance guarantees.
+## Analysis and scope
 
-The package excludes corpus scoring, highlight rendering, indexing, and storage by design.
+Unicode properties and boundary rules are pinned to 16.0.0. The package passes the official 1,093 grapheme and 1,826 word-boundary cases. This avoids relying on the host PCRE Unicode version or ICU locale dictionaries. ICU remains a required runtime dependency for executing the explicit word rules and canonical normalization.
+
+Snowball algorithms are pinned to the production-compatible versions described in [provenance](provenance.md). French and Russian use earlier official revisions for behavior that differs from newer Snowball releases. Stemming occurs before accent folding; pattern literals skip stemming.
+
+The API returns minimal spans and original offsets. It does not reproduce `tin.highlight`'s rendered output or its query-term witness selection. It does not implement indexes, SQL planning, BM25, or storage.

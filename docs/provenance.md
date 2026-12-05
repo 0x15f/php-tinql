@@ -1,21 +1,27 @@
-# Implementation provenance
+# Provenance
 
-Author: Jake Casto. Package: `0x15f/php-tinql`. License: MIT.
+Original implementation: Jake Casto, `0x15f/php-tinql`, MIT license.
 
-This implementation and its tests were independently authored from behavioral documentation and black-box observations. Lead implementation files, parser grammar files, and upstream test fixtures were not read, downloaded as source, translated, or incorporated. The public container was used solely through SQL interfaces and startup metadata; no implementation files were inspected inside it.
+The parser, AST, analysis rules, query compiler, regex translator, evaluators, and project-specific tests were independently authored from public behavioral documentation and black-box observations. Lead implementation files, parser grammar, and upstream test fixtures were not read, translated, or incorporated. The public container was accessed through SQL interfaces and startup metadata only.
 
-## Specification baseline
+## Public specifications
 
-The public [PlanetScale TinQL guide](https://github.com/planetscale/lead/tree/e3ed2f4ce1388167b0254a0c0c706a61d0a37d83/tinql/docs/src), inspected on December 5, 2026. The `main` revision recorded that day was `e3ed2f4ce1388167b0254a0c0c706a61d0a37d83`.
+The production references are PlanetScale's [TinQL documentation](https://planetscale.com/docs/postgres/search/tinql), [index options](https://planetscale.com/docs/postgres/search/reference/indexes), and [highlighting documentation](https://planetscale.com/docs/postgres/search/highlighting), inspected December 5, 2026. The public [Lead language guide](https://github.com/planetscale/lead/tree/e3ed2f4ce1388167b0254a0c0c706a61d0a37d83/tinql/docs/src) supplied the initial language specification, including precedence and parser behavior. All guide chapters, including introduction and recipes, were read; the feature coverage ledger is in [validation](validation.md). Documentation prose is not vendored.
 
-Read chapters: summary, terms, keywords, phrases, boolean operators, alternatives, proximity, span relations, positional filters, boost, precedence, and the parser-internals documentation addendum. The introduction and recipes chapters still need a complete example audit. Upstream documentation prose is not vendored here.
+Regex behavior refers to the public [Rust regex syntax](https://docs.rs/regex/1.12.2/regex/#syntax). A small independent oracle invokes its public API against this project's authored patterns. It is a development tool, not a PHP runtime dependency.
 
-Unicode segmentation is independently expressed from [Unicode UAX #29](https://www.unicode.org/reports/tr29/). ICU executes those rules; its locale word dictionaries are not used. Regex portability decisions refer to the [Rust regex syntax documentation](https://docs.rs/regex/latest/regex/). Snowball integration uses the public [php-stemmer API documentation](https://github.com/wamania/php-stemmer), with the MIT dependency line `^3.0`.
+## Reference observations
 
-## Black-box reference
+Hosted PlanetScale TIN reported extension version **1.0.6**. The committed snapshots were captured December 5, 2026 using read-only expressions over authored literal text, plus catalog metadata. No application tables or customer data were used. Server credentials and account identifiers are not part of this project.
 
-`planetscale/lead:pg18`, digest `sha256:ebb795acccd7f7bdabc009ca9490b73c4dbb216f61bc4ebcc4d95e284cc96b76`, tested locally on December 5, 2026. Public SQL function signatures and `tin.tokenize` outputs were used to check the tokenizer defaults and behavior. No hosted TIN instance was queried.
+The disposable reference image is `planetscale/lead:pg18@sha256:ebb795acccd7f7bdabc009ca9490b73c4dbb216f61bc4ebcc4d95e284cc96b76`. SQL comparison remains strict: a disagreement fails the test rather than being allowlisted.
 
-## Project identity
+## Bundled third-party material
 
-This is an independent project. Naming it after the language describes its intended compatibility; it makes no claim of PlanetScale affiliation, endorsement, trademark permission, or production compatibility. The MIT license applies to this project's original files. Third-party libraries keep their own licenses.
+Unicode data is official **Unicode 16.0.0**, under Unicode License V3. `scripts/generate-unicode.py` verifies the official UCD archive checksum and produces the compact data plus official segmentation fixtures. Source checksums and generated hashes are recorded in `resources/unicode/manifest.json`. The segmentation algorithms and regex translator are this project's own code.
+
+Snowball code is generated from official **Snowball 2.0.0 algorithms** using the official **3.2.1 compiler and PHP runtime**. French uses official revision `697c2944b54301a5984b1b86c1b48dc10dfdcbb7`; Russian uses `5c72f83b84443b9fca04feaa9bc69382694dd4c9`. These retain the older production-compatible diaeresis/yo behavior. The generated PHP receives only namespace isolation and removal of PHP 8.3 typed class constants for PHP 8.2 support. No Lead source is involved.
+
+`scripts/generate-stemmers.py --check` downloads checksum-pinned official inputs, rebuilds the compiler, and verifies every bundled generated file. Full input URLs, revisions, adaptations, and output hashes are in `resources/snowball/manifest.json`. The code retains its BSD license; it is not relicensed as original MIT code. Sampled official Snowball vocabularies were used locally for additional comparison, but those vocabulary files are not distributed.
+
+See [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) for retained licenses. This project claims no PlanetScale affiliation or endorsement.

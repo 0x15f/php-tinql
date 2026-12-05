@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 namespace TinQL;
+
 final readonly class ParserOptions
 {
     public function __construct(

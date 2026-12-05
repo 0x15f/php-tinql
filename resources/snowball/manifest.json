@@ -1,0 +1,53 @@
+{
+  "algorithmRelease": "2.0.0",
+  "compilerRelease": "3.2.1",
+  "frenchRevision": "697c2944b54301a5984b1b86c1b48dc10dfdcbb7",
+  "russianRevision": "5c72f83b84443b9fca04feaa9bc69382694dd4c9",
+  "inputs": {
+    "compiler": {
+      "url": "https://snowballstem.org/dist/snowball-3.2.1.tar.gz",
+      "sha256": "5b5b72c845d3af4a2b7ed3c7f14dcb7a9dbe597bbfec60d819205994cad1299e"
+    },
+    "algorithms": {
+      "url": "https://codeload.github.com/snowballstem/snowball/tar.gz/refs/tags/v2.0.0",
+      "sha256": "f047a33f3bcaf12f3ab06ce3f1237a911e21a510035dca9016f9140f4041b006"
+    },
+    "runtime": {
+      "url": "https://snowballstem.org/dist/libstemmer_php-3.2.1.tar.gz",
+      "sha256": "35d43636aa88badc0eb51991ebc5d6130fa88b2ce3c74a7192afd8f7f171d768"
+    },
+    "french": {
+      "url": "https://raw.githubusercontent.com/snowballstem/snowball/697c2944b54301a5984b1b86c1b48dc10dfdcbb7/algorithms/french.sbl",
+      "sha256": "c88a10c42052203b35d79473b399fa23d70506695819ab85f4972193bba0a461"
+    },
+    "russian": {
+      "url": "https://raw.githubusercontent.com/snowballstem/snowball/5c72f83b84443b9fca04feaa9bc69382694dd4c9/algorithms/russian/stem_Unicode.sbl",
+      "sha256": "f41d4d0ca300fc5d45f8bfacbc4443d47fa498aed07106e617c99191c9b51204"
+    }
+  },
+  "modifications": [
+    "namespace isolation",
+    "remove PHP 8.3 typed class constants for PHP 8.2 support"
+  ],
+  "sha256": {
+    "SnowballArabicStemmer": "5605cbccf4b1a67576142c8e7211bdfd89e7e5d372b5920d5cdb776e9f1046e6",
+    "SnowballDanishStemmer": "2a8408b43df60313e4d607dbb3c66d36c7d54f912ca071989a6e0baca178b2b7",
+    "SnowballDutchStemmer": "19f35e92694a9c06061c145ed00cc125f6f12dcda1b2362aabff169a1499c634",
+    "SnowballEnglishStemmer": "c8f3c880cb2fc46ac9b9c016477926496682c7cf3cf1d6ecffdf4408439abf45",
+    "SnowballFinnishStemmer": "9b7f9afbd13ac083f6fd25e9168d20807fec7a329aaec9c9503655a39196d411",
+    "SnowballFrenchStemmer": "a9ca43553befdb3d957097cb05d4d1526bb7328281b3b98610dfff10e24ccab6",
+    "SnowballGermanStemmer": "d353ee2c59ac5e38002f17733c62421fb1b26512b23afad068371003f1b22edb",
+    "SnowballGreekStemmer": "251ca39dcfe639f1107380eab05ba139b6c3710ee60b4013ce176eead88342b6",
+    "SnowballHungarianStemmer": "3a9a8b13b88549436d9fa56b5dd4741b166970141d2f858d4bc4b07d8e6e7a37",
+    "SnowballItalianStemmer": "bf05c345876f09bb98b7a5510716c497e77064a5372ca1d0e4361c021c717193",
+    "SnowballNorwegianStemmer": "92f21001351bc632325f017314e4d601c492c15a351cbc264982d35420eb4ca0",
+    "SnowballPortugueseStemmer": "f5cc6c583581379affa14aa1ebbb99ab595d50d57c1a0a23098654e4774f1d59",
+    "SnowballRomanianStemmer": "83fbc51c8eca7a1132f149f4dbbe6ff5f3ae09e2d60870113f77890b6b6fcf14",
+    "SnowballRussianStemmer": "5c4c5faa5d5badbec4a461829dc324da1140763ac5d5b97c21b1eba9fec503f5",
+    "SnowballSpanishStemmer": "1e0fe991425dfff35dae5f0faefba8510aef9eee3ee298a10b5463598d96bbe4",
+    "SnowballStemmer": "86ac8a546456a75f3280be9973a3239b388e291bb4d71583dd6ecdb0bf7db937",
+    "SnowballSwedishStemmer": "503d8e5fb329ce36c1681ce6ca963a65f14d087b1ae021e07f4fd26a2b163a49",
+    "SnowballTamilStemmer": "ca0343533ffe225840dbb2898002658f5b67c50834c4b2e68cbf1c7da1271b58",
+    "SnowballTurkishStemmer": "71e5efbc376e9f25ec98dc85194c15dacb853e3284a7ecab7511458b7b3cf8d1"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "cases": [
+    {
+      "language": "ar",
+      "document": "الكتابات ومكتباتهم يكتبون مدرسة مدارس",
+      "tokens": [
+        "كتاب",
+        "مكتبا",
+        "يكتب",
+        "مدرس",
+        "مدارس"
+      ]
+    },
+    {
+      "language": "da",
+      "document": "huse husene bilerne løbende",
+      "tokens": [
+        "hus",
+        "hus",
+        "bil",
+        "løb"
+      ]
+    },
+    {
+      "language": "de",
+      "document": "Häusern Häuser Straße laufende",
+      "tokens": [
+        "haus",
+        "haus",
+        "strass",
+        "laufend"
+      ]
+    },
+    {
+      "language": "el",
+      "document": "άνθρωποι ανθρώπους γράφοντας",
+      "tokens": [
+        "ανθρωπ",
+        "ανθρωπ",
+        "γραφ"
+      ]
+    },
+    {
+      "language": "en",
+      "document": "runs running runner skies generously",
+      "tokens": [
+        "run",
+        "run",
+        "runner",
+        "sky",
+        "generous"
+      ]
+    },
+    {
+      "language": "es",
+      "document": "casas corriendo niños rápidamente",
+      "tokens": [
+        "cas",
+        "corr",
+        "nin",
+        "rapid"
+      ]
+    },
+    {
+      "language": "fi",
+      "document": "talossa talot koirien juokseminen",
+      "tokens": [
+        "talo",
+        "talo",
+        "koir",
+        "juoksemin"
+      ]
+    },
+    {
+      "language": "fr",
+      "document": "manger mangées maisons karaïsme maïeutique aïe",
+      "tokens": [
+        "mang",
+        "mang",
+        "maison",
+        "karaism",
+        "maieutiqu",
+        "aie"
+      ]
+    },
+    {
+      "language": "hu",
+      "document": "házak házban házakban kutyák",
+      "tokens": [
+        "haz",
+        "haz",
+        "haz",
+        "kutya"
+      ]
+    },
+    {
+      "language": "it",
+      "document": "ragazzi ragazze mangiando città",
+      "tokens": [
+        "ragazz",
+        "ragazz",
+        "mang",
+        "citt"
+      ]
+    },
+    {
+      "language": "nl",
+      "document": "huizen fietsen kinderen lopende",
+      "tokens": [
+        "huiz",
+        "fiets",
+        "kinder",
+        "lopend"
+      ]
+    },
+    {
+      "language": "no",
+      "document": "husene hester løpende",
+      "tokens": [
+        "hus",
+        "hest",
+        "løp"
+      ]
+    },
+    {
+      "language": "pt",
+      "document": "corações casas correndo",
+      "tokens": [
+        "coraco",
+        "cas",
+        "corr"
+      ]
+    },
+    {
+      "language": "ro",
+      "document": "casele oamenilor cărțile",
+      "tokens": [
+        "cas",
+        "oamen",
+        "cart"
+      ]
+    },
+    {
+      "language": "ru",
+      "document": "машины машиной бегущий плёнка",
+      "tokens": [
+        "машин",
+        "машин",
+        "бегущ",
+        "пленка"
+      ]
+    },
+    {
+      "language": "sv",
+      "document": "husen hästar springande",
+      "tokens": [
+        "hus",
+        "hast",
+        "spring"
+      ]
+    },
+    {
+      "language": "ta",
+      "document": "மரங்கள் வீடுகளில் மனிதர்கள் ஓடுகிறான்",
+      "tokens": [
+        "மரங",
+        "வட",
+        "மனதர",
+        "ஓட"
+      ]
+    },
+    {
+      "language": "tr",
+      "document": "evler evlerden kitaplar koşuyor",
+      "tokens": [
+        "ev",
+        "ev",
+        "kitap",
+        "kosuyor"
+      ]
+    }
+  ]
+}
