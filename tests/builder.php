@@ -46,6 +46,16 @@ foreach (['inFirstWords', 'inFirstPercent', 'inLastWords', 'inLastPercent', 'inM
 same(true, Q::term('b')->inWords(2, 2)->toQuery()->matches('a b'));
 same(true, Q::term('a')->near(2, 'b')->toQuery()->matches('b x a'));
 
+foreach (['red,blue', Q::raw('red,blue'), Q::raw('red,blue OR green')] as $operand) {
+    foreach ([Q::anyOf([$operand, 'yellow']), Q::atLeast(1, [$operand]), Q::atLeastPercent(100, [$operand]), Q::allOf([$operand])] as $list) {
+        same(true, $list->toQuery()->matches('red blue'));
+        same(false, $list->toQuery()->matches('red'));
+    }
+}
+same(true, Q::anyOf([Q::raw('[red,blue]')])->toQuery()->matches('red'));
+same(['beer' => 0.0], Q::term('beer')->boost(-0.0)->toQuery()->weights());
+fails(fn () => Q::anyOf([Q::raw('red,blue~1')]), InvalidArgumentException::class);
+
 $compiler = new TinQueryCompiler();
 same(TinQueryMode::Terms, $compiler->defaultMode());
 same('beer wine', $compiler->compileString(" beer\u{2003}wine "));
@@ -71,4 +81,26 @@ foreach ([fn () => Q::term(''), fn () => Q::phrase(''), fn () => Q::anyOf([]), f
 fails(fn () => Q::term('a')->within(-1), ParseException::class);
 fails(fn () => Q::atLeast(4294967296, ['a']), ParseException::class);
 fails(fn () => Q::raw(str_repeat('a', 65537)), \TinQL\Exception\LimitException::class);
+foreach (['phrase', 'term', 'regex', 'fuzzy', 'binary', 'list', 'compiler'] as $factory) {
+    $process = proc_open([PHP_BINARY, '-d', 'memory_limit=32M', __DIR__.'/fixtures/builder-limits.php', $factory], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) {
+        throw new RuntimeException('Unable to start bounded builder probe.');
+    }
+    $output = stream_get_contents($pipes[1]);
+    $errors = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    same(0, proc_close($process), $factory.': '.$errors);
+    same('bounded', $output, $factory);
+}
+$process = proc_open([PHP_BINARY, '-d', 'serialize_precision=2', __DIR__.'/fixtures/builder-precision.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+if (!is_resource($process)) {
+    throw new RuntimeException('Unable to start precision probe.');
+}
+$output = stream_get_contents($pipes[1]);
+$errors = stream_get_contents($pipes[2]);
+fclose($pipes[1]);
+fclose($pipes[2]);
+same(0, proc_close($process), $errors);
+same('precise', $output);
 echo "Fluent builder composition, literal safety, execution, and text compilation passed.\n";

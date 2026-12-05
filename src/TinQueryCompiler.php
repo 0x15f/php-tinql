@@ -26,11 +26,9 @@ class TinQueryCompiler
      */
     public function compileString(string $query, TinQueryMode|string|null $mode = null): string
     {
+        \TinQL\Internal\TermEscaper::checkLength($query);
         if (!mb_check_encoding($query, 'UTF-8')) {
             throw new InvalidArgumentException('Search text must be valid UTF-8.');
-        }
-        if (strlen($query) > 65536) {
-            throw new \TinQL\Exception\LimitException('Search text exceeds query construction limits.');
         }
         $expression = match ($this->resolveMode($mode)) {
             TinQueryMode::Raw => $query,

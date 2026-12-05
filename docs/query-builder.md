@@ -51,14 +51,17 @@ pattern expression. Use `raw()` for combinations of patterns and operators.
 | Output | `toTin()`, `__toString()`, `toQuery()` |
 
 Lists accept any iterable of builders or raw strings. Each item is grouped so
-that a compound expression stays one alternative. Empty lists are rejected.
+that a compound expression stays one alternative. Commas in literal terms are
+quoted to preserve their meaning inside a list. Comma-bearing fuzzy terms and
+range bounds are rejected when list syntax cannot represent them unchanged;
+use separate terms or an explicit phrase. Empty lists are rejected.
 Fuzzy terms must be a single bare TinQL term; use `raw()` for other fuzzy syntax.
 Boosts accept finite values from 0 through 10000 and retain float precision.
 Numeric parameters follow the parser’s unsigned 32-bit limits and production
 TIN semantics, including percentages above 100. Position indices and span
-relations follow [the compatibility guide](compatibility.md); `AND NOT` is a
-span operation and does not generally exclude a whole document containing the
-right operand elsewhere. `all()` does not match tokenless documents.
+relations follow [the compatibility guide](compatibility.md). At document level,
+`AND NOT` excludes a document matching the right operand. Inside a span filter
+such as `inFirstWords()`, it instead filters left spans by containment. `all()` does not match tokenless documents.
 
 Invalid arguments raise `InvalidArgumentException`; invalid TinQL raises
 `TinQL\Exception\ParseException`; construction limits raise

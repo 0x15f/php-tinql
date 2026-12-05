@@ -62,12 +62,14 @@ final class TinQuery implements Stringable
     /** A full-term regular-expression match: MATCHES <pattern>. */
     public static function matches(string $pattern): self
     {
+        \TinQL\Internal\TermEscaper::checkLength($pattern);
         return self::leaf('MATCHES '.$pattern, [\TinQL\Ast\Kind::Regex]);
     }
 
     /** Fuzzy match within an edit distance, optional fixed prefix length. */
     public static function fuzzy(string $term, int $distance = 2, ?int $prefix = null): self
     {
+        \TinQL\Internal\TermEscaper::checkLength($term);
         if ($distance < 0 || ($prefix !== null && $prefix < 0)) {
             throw new InvalidArgumentException('Fuzzy distance and prefix must be nonnegative.');
         }
@@ -267,7 +269,29 @@ final class TinQuery implements Stringable
 
     private static function wrap(string|self $expression): string
     {
+        if (is_string($expression)) {
+            \TinQL\Internal\TermEscaper::checkLength($expression);
+        }
         return $expression instanceof self ? $expression->expression : $expression;
+    }
+
+    private static function listOperand(string|self $expression): string
+    {
+        $query = $expression instanceof self ? $expression->query : TinQL::parse(self::wrap($expression));
+        $rewrite = function (\TinQL\Ast\Node $node) use (&$rewrite): \TinQL\Ast\Node {
+            if ($node->kind === \TinQL\Ast\Kind::Term && str_contains($node->data['text'], ',')) {
+                return new \TinQL\Ast\Node(\TinQL\Ast\Kind::Phrase, ['slop' => 0], [new \TinQL\Ast\Node(\TinQL\Ast\Kind::Literal, ['text' => str_replace(['\\*', '\\?'], ['*', '?'], $node->data['text'])])]);
+            }
+            if (in_array($node->kind, [\TinQL\Ast\Kind::Fuzzy, \TinQL\Ast\Kind::Range], true)) {
+                foreach (['text', 'lower', 'upper'] as $key) {
+                    if (isset($node->data[$key]) && preg_match('/(?<![0-9]),|,(?![0-9])/', $node->data[$key])) {
+                        throw new InvalidArgumentException('Comma-bearing fuzzy terms and range bounds cannot be embedded in alternatives.');
+                    }
+                }
+            }
+            return new \TinQL\Ast\Node($node->kind, $node->data, array_map($rewrite, $node->children));
+        };
+        return $rewrite($query->ast())->toString();
     }
 
     private static function join(iterable $expressions, string $glue): string
@@ -276,7 +300,7 @@ final class TinQuery implements Stringable
         $bytes = 0;
 
         foreach ($expressions as $expression) {
-            $parts[] = '('.self::wrap($expression).')';
+            $parts[] = '('.self::listOperand($expression).')';
             $bytes += strlen($parts[array_key_last($parts)]) + strlen($glue);
             if (count($parts) > 4096 || $bytes > 65536) {
                 throw new \TinQL\Exception\LimitException('Alternatives exceed query construction limits.');
@@ -292,6 +316,6 @@ final class TinQuery implements Stringable
 
     private static function number(int|float $factor): string
     {
-        return json_encode((float) $factor, JSON_THROW_ON_ERROR);
+        return \TinQL\Internal\FloatLiteral::format((float) $factor);
     }
 }

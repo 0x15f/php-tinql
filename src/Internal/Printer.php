@@ -47,6 +47,6 @@ final class Printer
     }
     private function float(float $v): string
     {
-        return json_encode($v, JSON_THROW_ON_ERROR);
+        return FloatLiteral::format($v);
     }
 }
