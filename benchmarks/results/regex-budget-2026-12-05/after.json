@@ -1,0 +1,638 @@
+{
+    "php": "8.4.7",
+    "pcre": "10.47 2025-10-21",
+    "jit": "1",
+    "host_match_limit": "1000000",
+    "workloads": {
+        "cheap/100/1/matches": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.082291,
+                0.08525,
+                0.318917
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/100/1/spans": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.082667,
+                0.086208,
+                0.448958
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/1/weights": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.081083,
+                0.082833,
+                0.085541
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/1/matches": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                1.346125,
+                1.36925,
+                1.655958
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/1/spans": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                1.298542,
+                1.307083,
+                1.748042
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/1/weights": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                1.284416,
+                1.29625,
+                1.352209
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/100/8/matches": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.648167,
+                0.64925,
+                0.663875
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/100/8/spans": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.673209,
+                0.675792,
+                0.681541
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/8/weights": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.651541,
+                0.652042,
+                0.655625
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/8/matches": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                1.297125,
+                1.36,
+                1.412166
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/8/spans": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                1.291083,
+                1.657542,
+                2.02225
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/8/weights": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                1.278542,
+                1.283292,
+                1.3885
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/100/32/matches": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.531666,
+                1.550583,
+                1.609417
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/100/32/spans": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.609917,
+                1.634875,
+                2.133125
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/100/32/weights": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.538041,
+                1.545709,
+                1.567958
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/32/matches": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.340833,
+                1.385042,
+                1.7955
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/32/spans": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.952,
+                2.748375,
+                2.978542
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/100/32/weights": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                1.286334,
+                1.29225,
+                1.307875
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/1/matches": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.527,
+                0.64075,
+                0.668334
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/500/1/spans": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.415875,
+                0.428875,
+                0.514125
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/1/weights": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.407292,
+                0.422,
+                0.489208
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/1/matches": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                1.368833,
+                1.642125,
+                2.033791
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/1/spans": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                1.310625,
+                1.327208,
+                1.32875
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/1/weights": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                1.277041,
+                1.279792,
+                1.289917
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/8/matches": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.565167,
+                1.959625,
+                2.103209
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/8/spans": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.573292,
+                1.720667,
+                1.722083
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/8/weights": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.526542,
+                1.557292,
+                2.048917
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/8/matches": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.364583,
+                1.572292,
+                1.812792
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/8/spans": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.282375,
+                1.299833,
+                1.392041
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/8/weights": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                1.282291,
+                1.312708,
+                1.343458
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/32/matches": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.519917,
+                1.544292,
+                1.785834
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/32/spans": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.6615,
+                1.869708,
+                1.952458
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "cheap/500/32/weights": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.661334,
+                1.678375,
+                1.683958
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/32/matches": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.495709,
+                2.038834,
+                2.232
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/32/spans": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.862417,
+                2.956292,
+                2.969708
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "backtracking/500/32/weights": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                1.7165,
+                2.071416,
+                6.037459
+            ],
+            "outcomes": [
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded.",
+                "Evaluation operation limit exceeded."
+            ]
+        },
+        "ordinary_regex/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.002667,
+                0.004459,
+                0.028583
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_regex/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                5.993584,
+                6.65875,
+                6.819833
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_regex/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                1.834,
+                1.870167,
+                6.192709
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_wildcard/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.006959,
+                0.02675,
+                0.69025
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_wildcard/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                4.813917,
+                9.327625,
+                11.259333
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_wildcard/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                1.539583,
+                1.918709,
+                2.044542
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_unicode/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.009708,
+                0.0125,
+                0.172542
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_unicode/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                7.454625,
+                7.795792,
+                9.243375
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_unicode/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                2.138458,
+                3.183333,
+                3.481083
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        }
+    }
+}

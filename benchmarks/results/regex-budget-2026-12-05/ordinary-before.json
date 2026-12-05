@@ -1,0 +1,134 @@
+{
+    "php": "8.4.7",
+    "pcre": "10.47 2025-10-21",
+    "jit": "1",
+    "host_match_limit": "1000000",
+    "workloads": {
+        "ordinary_regex/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.001209,
+                0.003208,
+                0.662083
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_regex/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                5.165708,
+                5.403583,
+                6.579084
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_regex/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.7105,
+                0.846041,
+                1.400833
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_wildcard/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.001042,
+                0.001583,
+                0.0125
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_wildcard/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                4.060042,
+                46.89075,
+                229.552416
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_wildcard/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                2.370625,
+                8.405792,
+                12.171292
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_unicode/1500/1/matches": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                0.001583,
+                0.002417,
+                0.019916
+            ],
+            "outcomes": [
+                true,
+                true,
+                true
+            ]
+        },
+        "ordinary_unicode/1500/1/spans": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                15.871125,
+                20.679292,
+                22.660542
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        },
+        "ordinary_unicode/1500/1/weights": {
+            "terms": 1500,
+            "clauses": 1,
+            "samples_ms": [
+                1.507792,
+                5.5025,
+                6.83925
+            ],
+            "outcomes": [
+                1500,
+                1500,
+                1500
+            ]
+        }
+    }
+}

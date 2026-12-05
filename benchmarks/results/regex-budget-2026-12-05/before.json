@@ -1,0 +1,511 @@
+{
+    "php": "8.4.7",
+    "pcre": "10.47 2025-10-21",
+    "jit": "1",
+    "workloads": {
+        "cheap/100/1/matches": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.01825,
+                0.02075,
+                0.665708
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/100/1/spans": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.022209,
+                0.03775,
+                0.73225
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/1/weights": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                0.019542,
+                0.020875,
+                0.044458
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/1/matches": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                3.298625,
+                3.458166,
+                3.516084
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/100/1/spans": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                3.241666,
+                3.290667,
+                3.781458
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/1/weights": {
+            "terms": 100,
+            "clauses": 1,
+            "samples_ms": [
+                3.262125,
+                3.398083,
+                8.381583
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/8/matches": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.141875,
+                0.145208,
+                0.148042
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/100/8/spans": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.166666,
+                0.167584,
+                0.175959
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/8/weights": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                0.148292,
+                0.152167,
+                0.430583
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/8/matches": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                27.286458,
+                29.093083,
+                33.139209
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/100/8/spans": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                31.681292,
+                34.065333,
+                47.404959
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/8/weights": {
+            "terms": 100,
+            "clauses": 8,
+            "samples_ms": [
+                33.259334,
+                34.193,
+                36.715167
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/32/matches": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                0.569125,
+                0.693875,
+                0.834666
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/100/32/spans": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                0.663459,
+                0.688333,
+                1.190333
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/100/32/weights": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                0.595916,
+                1.104417,
+                1.45025
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/32/matches": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                138.172209,
+                168.632333,
+                208.24225
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/100/32/spans": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                112.9305,
+                136.854916,
+                225.262375
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/100/32/weights": {
+            "terms": 100,
+            "clauses": 32,
+            "samples_ms": [
+                106.815833,
+                108.828083,
+                114.332375
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/1/matches": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.097167,
+                0.104375,
+                0.1315
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/500/1/spans": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.150667,
+                0.201458,
+                0.221
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/1/weights": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                0.096667,
+                0.100542,
+                0.104958
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/1/matches": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                16.338875,
+                16.823084,
+                16.840875
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/500/1/spans": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                16.752125,
+                16.992542,
+                17.343208
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/1/weights": {
+            "terms": 500,
+            "clauses": 1,
+            "samples_ms": [
+                16.244667,
+                16.616833,
+                16.972041
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/8/matches": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                0.698042,
+                0.721125,
+                0.762125
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/500/8/spans": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                0.800834,
+                0.84325,
+                0.892625
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/8/weights": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                0.702625,
+                0.716459,
+                0.722084
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/8/matches": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                138.510125,
+                140.660834,
+                142.234792
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/500/8/spans": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                134.271708,
+                135.147917,
+                135.311791
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/8/weights": {
+            "terms": 500,
+            "clauses": 8,
+            "samples_ms": [
+                133.162875,
+                135.035917,
+                143.778542
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/32/matches": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                2.763334,
+                2.938417,
+                3.502334
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "cheap/500/32/spans": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                3.141208,
+                3.228875,
+                3.245916
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "cheap/500/32/weights": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                2.881125,
+                2.895792,
+                3.014917
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/32/matches": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                542.49125,
+                570.307667,
+                598.447792
+            ],
+            "outcomes": [
+                false,
+                false,
+                false
+            ]
+        },
+        "backtracking/500/32/spans": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                574.292375,
+                660.0335,
+                799.766667
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        },
+        "backtracking/500/32/weights": {
+            "terms": 500,
+            "clauses": 32,
+            "samples_ms": [
+                532.871792,
+                535.258875,
+                626.0775
+            ],
+            "outcomes": [
+                0,
+                0,
+                0
+            ]
+        }
+    }
+}
