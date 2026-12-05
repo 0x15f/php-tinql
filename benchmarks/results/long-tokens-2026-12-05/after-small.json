@@ -1,0 +1,36 @@
+{
+    "php": "8.4.7",
+    "opcache_cli": "0",
+    "cases": [
+        {
+            "characters": 2048,
+            "source_bytes": 4096,
+            "tokens": 8,
+            "median_ms": 6.255042,
+            "min_ms": 6.251291,
+            "max_ms": 10.208458,
+            "peak_bytes": 4194304,
+            "checksum": "d917435c7477a364748a54a5d4dfe8b5a5ef1596ef6c92c7cb5b0fbf670c55ca"
+        },
+        {
+            "characters": 4096,
+            "source_bytes": 8192,
+            "tokens": 16,
+            "median_ms": 12.731792,
+            "min_ms": 12.549167,
+            "max_ms": 12.780166,
+            "peak_bytes": 4194304,
+            "checksum": "7544ca746b6df751813a4cfca0e517564ea78047bbb12b37f0a486c0e2a3fd85"
+        },
+        {
+            "characters": 8192,
+            "source_bytes": 16384,
+            "tokens": 32,
+            "median_ms": 25.639917,
+            "min_ms": 24.961417,
+            "max_ms": 30.0645,
+            "peak_bytes": 4194304,
+            "checksum": "ee23aa375ef40a825d2b81b53e136314df56258b8b6d0cc7131f3fecd627ae42"
+        }
+    ]
+}
