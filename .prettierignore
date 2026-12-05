@@ -1,0 +1,11 @@
+vendor/
+node_modules/
+resources/
+build/
+performance/
+evaluation/
+benchmarks/
+tools/
+composer.lock
+package-lock.json
+CHANGELOG.md
