@@ -12,24 +12,58 @@ final class Unicode
     private static ?array $analysis = null;
     private static ?array $normalization = null;
 
+    private static function load(string $name): array
+    {
+        $path = dirname(__DIR__, 3) . '/resources/unicode/' . $name;
+        // PHP literals can remain immutable in OPcache shared memory. Only use
+        // them once actually cached: disabled/restricted/blacklisted caches must
+        // retain the cheaper JSON path instead of parsing large PHP arrays.
+        if (function_exists('opcache_is_script_cached')) {
+            $cached = @opcache_is_script_cached($path . '.php');
+            if (!$cached && function_exists('opcache_get_status') && function_exists('opcache_get_configuration') && function_exists('opcache_compile_file')) {
+                $status = @opcache_get_status(false);
+                $configuration = @opcache_get_configuration();
+                // compile_file() can parse a file even when OPcache ultimately
+                // refuses to store it. Be conservative with blacklists instead
+                // of duplicating OPcache's platform-specific pattern matching.
+                $directives = $configuration === false ? [] : $configuration['directives'];
+                $size = @filesize($path . '.php');
+                $modified = @filemtime($path . '.php');
+                $maximum = (int) ($directives['opcache.max_file_size'] ?? 0);
+                $protection = (int) ($directives['opcache.file_update_protection'] ?? 0);
+                if ($status !== false && $configuration !== false && $configuration['blacklist'] === []
+                    && !$status['cache_full'] && !$status['restart_pending'] && !$status['restart_in_progress']
+                    && $size !== false && ($maximum === 0 || $size <= $maximum)
+                    && $modified !== false && ($protection === 0 || $modified <= time() - $protection)) {
+                    @opcache_compile_file($path . '.php');
+                    $cached = @opcache_is_script_cached($path . '.php');
+                }
+            }
+            if ($cached) {
+                return require $path . '.php';
+            }
+        }
+        return json_decode(file_get_contents($path . '.json'), true, flags: JSON_THROW_ON_ERROR);
+    }
+
     private static function data(): array
     {
-        return self::$data ??= json_decode(file_get_contents(dirname(__DIR__, 3) . '/resources/unicode/properties.json'), true, flags: JSON_THROW_ON_ERROR);
+        return self::$data ??= self::load('properties');
     }
 
     public static function caseFolds(): array
     {
-        return self::$folds ??= json_decode(file_get_contents(dirname(__DIR__, 3) . '/resources/unicode/case-folding.json'), true, flags: JSON_THROW_ON_ERROR);
+        return self::$folds ??= self::load('case-folding');
     }
 
     private static function analysis(): array
     {
-        return self::$analysis ??= json_decode(file_get_contents(dirname(__DIR__, 3) . '/resources/unicode/analysis.json'), true, flags: JSON_THROW_ON_ERROR);
+        return self::$analysis ??= self::load('analysis');
     }
 
     private static function normalization(): array
     {
-        return self::$normalization ??= json_decode(file_get_contents(dirname(__DIR__, 3) . '/resources/unicode/normalization.json'), true, flags: JSON_THROW_ON_ERROR);
+        return self::$normalization ??= self::load('normalization');
     }
 
     public static function lower(string $text): string

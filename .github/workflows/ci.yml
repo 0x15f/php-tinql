@@ -26,6 +26,22 @@ jobs:
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: composer audit
       - run: composer verify
+      - name: Verify OPcache-backed Unicode tables
+        run: |
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/opcache.php cached
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/unicode.php
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/production.php
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/regex.php
+      - name: Verify optional OPcache fallbacks
+        run: |
+          php -d opcache.enable_cli=0 tests/opcache.php json
+          php -d opcache.enable_cli=1 -d opcache.restrict_api=/no-access tests/opcache.php json
+          php -d opcache.enable_cli=1 -d disable_functions=opcache_is_script_cached,opcache_get_status,opcache_get_configuration,opcache_compile_file tests/opcache.php json
+          php -d opcache.enable_cli=1 -d disable_functions=opcache_compile_file tests/opcache.php json
+          printf '%s\n' "$PWD/resources/unicode/*.php" > /tmp/tinql-opcache-blacklist.txt
+          php -d opcache.enable_cli=1 -d opcache.blacklist_filename=/tmp/tinql-opcache-blacklist.txt tests/opcache.php json
+          php -d opcache.enable_cli=1 -d opcache.max_file_size=1 tests/opcache.php json
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=86400 tests/opcache.php json
       - run: bash scripts/package-smoke.sh
   generated:
     runs-on: ubuntu-latest
