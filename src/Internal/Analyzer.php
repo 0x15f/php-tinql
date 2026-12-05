@@ -85,12 +85,8 @@ final class Analyzer
                         if (!$chunks && $this->options->preservePositionGaps) {
                             ++$position;
                         }
-                        $consumed = 0;
-                        foreach ($chunks as $chunk) {
-                            // Map normalization back onto original grapheme boundaries.
-                            [$loChar, $hiChar, $loByte, $hiByte] = $this->originalOffsets($piece, $consumed, $consumed + strlen($chunk));
+                        foreach ($this->chunkOffsets($piece, $chunks) as [$chunk, $loChar, $hiChar, $loByte, $hiByte]) {
                             $tokens[] = new Token($chunk, $position++, $charOffset + $loChar, $charOffset + $hiChar, $start + $loByte, $start + $hiByte);
-                            $consumed += strlen($chunk);
                         }
                     }
                 } elseif ($term !== '') {
@@ -113,7 +109,7 @@ final class Analyzer
         if (!preg_match('/[\x80-\xff]/', $term)) {
             return $this->options->longTokenPolicy === 'truncate' ? [substr($term, 0, $max)] : str_split($term, $max);
         }
-        foreach (Graphemes::split($term) as $grapheme) {
+        foreach (Graphemes::iterate($term) as $grapheme) {
             if (strlen($chunk) + strlen($grapheme) <= $max) {
                 $chunk .= $grapheme;
                 continue;
@@ -130,7 +126,7 @@ final class Analyzer
                 continue;
             }
             // A single oversized grapheme falls back to UTF-8-safe scalar chunks.
-            foreach (mb_str_split($grapheme, 1, 'UTF-8') as $char) {
+            foreach (Graphemes::characters($grapheme) as $char) {
                 if (strlen($chunk) + strlen($char) > $max) {
                     $chunks[] = $chunk;
                     $chunk = '';
@@ -143,42 +139,87 @@ final class Analyzer
         }
         return $chunks;
     }
-    private function originalOffsets(string $piece, int $lo, int $hi): array
+    /**
+     * Map increasing normalized chunk boundaries to source bounds once.
+     * Keep the current source grapheme for chunks that split inside it.
+     * @param list<string> $chunks
+     * @return \Generator<int, array{string, int, int, int, int}>
+     */
+    private function chunkOffsets(string $piece, array $chunks): \Generator
     {
-        // With stemming, TIN conservatively attributes every chunk to its source word.
+        if ($chunks === []) {
+            return;
+        }
         if ($this->stemmer !== null) {
-            return [0, mb_strlen($piece, 'UTF-8'), 0, strlen($piece)];
+            $length = mb_strlen($piece, 'UTF-8');
+            $bytes = strlen($piece);
+            foreach ($chunks as $chunk) {
+                yield [$chunk, 0, $length, 0, $bytes];
+            }
+            return;
         }
         if (!preg_match('/[\x80-\xff]/', $piece)) {
-            return [$lo, $hi, $lo, $hi];
+            $lo = 0;
+            foreach ($chunks as $chunk) {
+                $hi = $lo + strlen($chunk);
+                yield [$chunk, $lo, $hi, $lo, $hi];
+                $lo = $hi;
+            }
+            return;
         }
-        $segments = Graphemes::split($piece);
+        $segments = $this->sourceSegments($piece);
+        $segments->rewind();
+        $lo = 0;
+        foreach ($chunks as $chunk) {
+            $hi = $lo + strlen($chunk);
+            $first = null;
+            $last = null;
+            while ($segments->valid()) {
+                $segment = $segments->current();
+                if ($segment[1] <= $lo) {
+                    $segments->next();
+                    continue;
+                }
+                $first ??= $segment;
+                $last = $segment;
+                if ($segment[1] >= $hi) {
+                    break;
+                }
+                $segments->next();
+            }
+            yield [$chunk, $first[2] ?? 0, $last[3] ?? 0, $first[4] ?? 0, $last[5] ?? 0];
+            $lo = $hi;
+        }
+    }
+
+    /**
+     * Normalized start/end, source code-point start/end, source byte start/end.
+     * @return \Generator<int, array{int, int, int, int, int, int}>
+     */
+    private function sourceSegments(string $piece): \Generator
+    {
         $normalized = 0;
-        $charOffset = 0;
-        $beginChar = null;
-        $beginByte = null;
-        $endChar = 0;
-        $endByte = 0;
-        $byte = 0;
-        foreach ($segments as $grapheme) {
-            $length = mb_strlen($grapheme, 'UTF-8');
-            $next = $normalized + strlen($this->normalize($grapheme));
-            if ($beginChar === null && $next > $lo) {
-                $beginChar = $charOffset;
-                $beginByte = $byte;
+        $characters = 0;
+        $bytes = 0;
+        $lengths = [];
+        foreach (Graphemes::iterate($piece) as $grapheme) {
+            if (isset($lengths[$grapheme])) {
+                [$normalizedBytes, $characterCount] = $lengths[$grapheme];
+            } else {
+                $normalizedBytes = strlen($this->normalize($grapheme));
+                $characterCount = mb_strlen($grapheme, 'UTF-8');
+                if (count($lengths) < 256 && strlen($grapheme) <= 1024) {
+                    $lengths[$grapheme] = [$normalizedBytes, $characterCount];
+                }
             }
-            if ($normalized < $hi) {
-                $endChar = $charOffset + $length;
-                $endByte = $byte + strlen($grapheme);
-            }
-            $charOffset += $length;
-            $normalized = $next;
-            $byte += strlen($grapheme);
-            if ($normalized >= $hi) {
-                break;
-            }
+            $end = $normalized + $normalizedBytes;
+            $endCharacters = $characters + $characterCount;
+            $endBytes = $bytes + strlen($grapheme);
+            yield [$normalized, $end, $characters, $endCharacters, $bytes, $endBytes];
+            $normalized = $end;
+            $characters = $endCharacters;
+            $bytes = $endBytes;
         }
-        return [$beginChar ?? 0, $endChar, $beginByte ?? 0, $endByte];
     }
     private function iterator(): \IntlRuleBasedBreakIterator
     {
