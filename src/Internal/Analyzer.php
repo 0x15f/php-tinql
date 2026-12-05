@@ -49,15 +49,30 @@ final class Analyzer
         $charOffset = 0;
         $start = 0;
         $altered = false;
+        // Per-analysis only: bound retained source and normalized strings even for
+        // adversarial documents with many distinct or oversized tokens.
+        $pieces = [];
         foreach ($iterator as $end) {
             if ($end === 0) {
                 continue;
             }
             $piece = substr($text, $start, $end - $start);
-            $length = mb_strlen($piece, 'UTF-8');
-            [$isWord, $isEmoji, $isSymbol] = Unicode::classify($piece);
-            if (!preg_match('/^\s/u', $piece) && ($isWord || ($isEmoji && $this->options->graphemes === 'emoji') || ($isSymbol && $this->options->graphemes === 'retain') || $this->options->tokenizer === 'whitespace')) {
-                $term = $this->normalize($piece);
+            if (isset($pieces[$piece])) {
+                [$length, $term] = $pieces[$piece];
+            } else {
+                $length = mb_strlen($piece, 'UTF-8');
+                $term = null;
+                if (!preg_match('/^\s/u', $piece)) {
+                    [$isWord, $isEmoji, $isSymbol] = Unicode::classify($piece);
+                    if ($isWord || ($isEmoji && $this->options->graphemes === 'emoji') || ($isSymbol && $this->options->graphemes === 'retain') || $this->options->tokenizer === 'whitespace') {
+                        $term = $this->normalize($piece);
+                    }
+                }
+                if (count($pieces) < 256 && strlen($piece) <= 1024 && ($term === null || strlen($term) <= 1024)) {
+                    $pieces[$piece] = [$length, $term];
+                }
+            }
+            if ($term !== null) {
                 $tooLong = $applyLongTokenPolicy && strlen($term) > $this->options->maxTokenBytes;
                 if ($tooLong) {
                     $altered = true;
