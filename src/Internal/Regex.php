@@ -11,6 +11,9 @@ final class Regex
 {
     private static array $cache = [];
     private static int $cacheBytes = 0;
+    /** @var array<string, int> */
+    private static array $workCache = [];
+    private static int $workCacheBytes = 0;
 
     public static function compile(string $pattern, int $offset = 0): string
     {
@@ -42,12 +45,97 @@ final class Regex
         return $compiled;
     }
 
-    public static function matches(string $compiled, string $term): bool
+    /** Generated syntax only: collapse expanded classes into logical atoms. */
+    public static function workUnits(string $compiled): int
     {
-        $result = preg_match($compiled, $term);
-        if ($result === false) {
+        if (isset(self::$workCache[$compiled])) {
+            return self::$workCache[$compiled];
+        }
+        $units = 0;
+        $end = strrpos($compiled, '#');
+        for ($i = 1; $i < $end; ++$i) {
+            $char = $compiled[$i];
+            if ($char === '[') {
+                ++$units;
+                // Generated sets encode literal brackets as hexadecimal
+                // scalars, so their first closing bracket is unambiguous.
+                $close = strpos($compiled, ']', $i + 1);
+                if ($close === false || $close >= $end) {
+                    throw new LimitException('Regex lacks a generated character-class boundary.');
+                }
+                $i = $close;
+            } elseif ($char === '(' && ($compiled[$i + 1] ?? '') === '*') {
+                // LIMIT_MATCH/LIMIT_DEPTH controls are not matching atoms.
+                while (++$i < $end && $compiled[$i] !== ')') {
+                }
+            } elseif ($char === '(') {
+                ++$units;
+                if (($compiled[$i + 1] ?? '') === '?') {
+                    $i += ($compiled[$i + 2] ?? '') === '<' ? 4 : 3;
+                    --$i;
+                }
+            } elseif ($char === '\\') {
+                ++$units;
+                ++$i;
+            } elseif ($char === '{') {
+                ++$units;
+                while (++$i < $end && $compiled[$i] !== '}') {
+                }
+            } elseif ($char !== ')') {
+                ++$units;
+            }
+        }
+        $units = max(1, $units);
+        $bytes = strlen($compiled);
+        while (self::$workCache && (count(self::$workCache) >= 128 || self::$workCacheBytes + $bytes > 2000000)) {
+            $first = array_key_first(self::$workCache);
+            self::$workCacheBytes -= strlen((string) $first);
+            unset(self::$workCache[$first]);
+        }
+        if ($bytes <= 2000000) {
+            self::$workCache[$compiled] = $units;
+            self::$workCacheBytes += $bytes;
+        }
+        return $units;
+    }
+
+    public static function withMatchLimit(string $compiled, int $limit): string
+    {
+        $prefix = '#(*LIMIT_MATCH=100000)';
+        if ($limit < 1 || $limit > 100000) {
+            throw new LimitException('Regex execution allowance exceeds its limits.');
+        }
+        if (!str_starts_with($compiled, $prefix)) {
+            throw new LimitException('Regex lacks the generated execution limit.');
+        }
+        return substr_replace($compiled, (string) $limit, strlen('#(*LIMIT_MATCH='), 6);
+    }
+
+    public static function matches(string $compiled, string $term, ?Budget $budget = null): bool
+    {
+        $ceiling = 100000;
+        if ($budget !== null) {
+            $setting = ini_get('pcre.backtrack_limit');
+            if (is_string($setting)) {
+                // PHP has already reported malformed INI quantities at startup;
+                // retain its fallback without warning again during a query.
+                $ceiling = max(1, min(100000, @ini_parse_quantity($setting)));
+            }
+        }
+        $minimum = 128;
+        while (true) {
+            [$pattern, $limit] = $budget === null ? [$compiled, 100000] : $budget->regex($compiled, strlen($term), $minimum, $ceiling);
+            $result = @preg_match($pattern, $term);
+            if ($result !== false) {
+                return $result === 1;
+            }
+            if ($budget !== null && preg_last_error() === PREG_BACKTRACK_LIMIT_ERROR && $limit < $ceiling) {
+                // PHP cannot report work consumed: reserve each retry in full,
+                // rather than refunding failed attempts or granting free work.
+                $minimum = min($ceiling, $limit * 2);
+                continue;
+            }
             throw new LimitException('Regex execution failed: ' . preg_last_error_msg());
         }
-        return $result === 1;
     }
 }

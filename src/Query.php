@@ -83,7 +83,7 @@ final class Query implements \Stringable, \JsonSerializable
                     $budget->charge();
                     $term = (string) $term;
                     $matches = match ($node->kind) {
-                        Kind::Regex => \TinQL\Internal\Regex::matches($d['pattern'], $term),
+                        Kind::Regex => \TinQL\Internal\Regex::matches($d['pattern'], $term, $budget),
                         Kind::Fuzzy => \TinQL\Internal\Fuzzy::matches($d['text'], $term, $d['prefix'], $d['distance'], $budget),
                         Kind::Range => ($d['lower'] === null || strcmp($term, $d['lower']) >= 0) && ($d['upper'] === null || strcmp($term, $d['upper']) <= 0),
                     };
