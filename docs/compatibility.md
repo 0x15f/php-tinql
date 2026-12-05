@@ -20,6 +20,7 @@ Other observed details matter when composing operators:
 - Every span-producing expression reduces its candidates to minimal intervals. Consequently, `("a b" OR a) ENCLOSES b` does not match `a b`.
 - Document-level `AND NOT` excludes a document; inside a span expression it filters candidate spans using `NOT ENCLOSES` semantics.
 - `IN WORDS A TO B` is one-based in TIN 1.0.6, although the current web guide describes it as zero-based. Returned token positions remain zero-based.
+- Relative windows (`IN LAST`, percentage bounds, and `IN MIDDLE`) use emitted token count, even when discarded tokens leave preserved position gaps. For example, after discarding `massive` with a four-byte token limit, `b IN LAST 1 WORDS` does not match `a massive b`: the window ends at position 1, while `b` retains position 2. Absolute `b IN WORDS 3 TO 3` still matches. `Document::positionCount` and original offsets retain their original meaning.
 - Multi-token fuzzy literals such as `e-mail~1` are rewritten into phrases, with fuzziness on the final token. The web guide describes a stricter error.
 - Comma-separated alternatives work in production. `* NOT ENCLOSES spam` is rejected because match-all is not a span operand, despite a web-guide example using it.
 

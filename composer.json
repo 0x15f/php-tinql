@@ -31,7 +31,8 @@
             "@php tests/unicode.php",
             "@php tests/regex.php",
             "@php tests/optimization.php",
-            "@php tests/examples.php"
+            "@php tests/examples.php",
+            "@php tests/positions.php"
         ],
         "fuzz": "@php tests/fuzz.php",
         "differential": "@php tests/differential.php",

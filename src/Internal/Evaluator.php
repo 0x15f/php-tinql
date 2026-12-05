@@ -36,7 +36,9 @@ final class Evaluator
             return $this->evaluate($c[0], $window, $spanContext);
         }
         if ($n->kind === Kind::Position) {
-            $total = $this->document->positionCount;
+            // TIN resolves relative windows from emitted token count, even
+            // when discarded tokens leave gaps in the original positions.
+            $total = count($this->document->tokens);
             if ($d['mode'] === 'WORDS') {
                 $lo = max(0, $d['start'] - 1);
                 $hi = $d['end'] - 1;

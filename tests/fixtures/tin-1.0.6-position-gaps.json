@@ -1,0 +1,401 @@
+{
+  "oracle": "PlanetScale TIN",
+  "version": "1.0.6",
+  "checkedAt": "2026-12-05",
+  "method": "Single-positive-term highlight witnesses over authored literal text; no application tables",
+  "cases": [
+    {
+      "document": "a massive b",
+      "query": "b",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b",
+      "expected": false
+    },
+    {
+      "document": "a massive b",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "<b>a</b> massive b",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b",
+      "expected": false
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b",
+      "expected": false
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "<b>a</b> massive b",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": false,
+      "highlighted": "a massive b",
+      "expected": false
+    },
+    {
+      "document": "a massive b",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b",
+      "preservePositionGaps": true,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "massive a b",
+      "expected": false
+    },
+    {
+      "document": "massive a b",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "massive <b>a</b> b",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": true,
+      "highlighted": "massive a b",
+      "expected": false
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": true,
+      "highlighted": "massive a b",
+      "expected": false
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": true,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b",
+      "preservePositionGaps": false,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "massive <b>a</b> b",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": false,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": false,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": false,
+      "highlighted": "massive a b",
+      "expected": false
+    },
+    {
+      "document": "massive a b",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "massive a <b>b</b>",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b",
+      "preservePositionGaps": true,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "<b>a</b> b massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": true,
+      "highlighted": "a b massive",
+      "expected": false
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b",
+      "preservePositionGaps": false,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "<b>a</b> b massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": false,
+      "highlighted": "a b massive",
+      "expected": false
+    },
+    {
+      "document": "a b massive",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b massive",
+      "expected": false
+    },
+    {
+      "document": "a massive b massive",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "<b>a</b> massive b massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b massive",
+      "expected": false
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": true,
+      "highlighted": "a massive b massive",
+      "expected": false
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": true,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN LAST 1 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "a IN LAST 2 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "<b>a</b> massive b massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN FIRST 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN MIDDLE 100%",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN WORDS 3 TO 3",
+      "preservePositionGaps": false,
+      "highlighted": "a massive b massive",
+      "expected": false
+    },
+    {
+      "document": "a massive b massive",
+      "query": "b IN FIRST 3 WORDS",
+      "preservePositionGaps": false,
+      "highlighted": "a massive <b>b</b> massive",
+      "expected": true
+    }
+  ]
+}
+
