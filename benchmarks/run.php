@@ -11,7 +11,7 @@ $sets = [
     'mixed' => ['running AND shoes', 'trail THEN/2 shoes', 'AT LEAST 2 OF [red blue shoes]', 'MATCHES [0-9]{2}', 'water*', 'shoe~1'],
     'exact' => ['red', 'shoes', 'missing', 'red AND shoes', 'missing AND boots', 'summer OR absent', 'red AND NOT blue'],
     'patterns' => ['shoe~1', 'water*', 'MATCHES [a-z]+', '[a TO z]'],
-    'spans' => ['trail THEN/2 shoes', '"red shoes"', '(red AND shoes) WITHIN 3 WORDS', 'shoes IN LAST 3 WORDS'],
+    'spans' => ['trail THEN/2 shoes', '"red shoes"', '(red AND shoes) WITHIN 3', 'shoes IN LAST 3 WORDS'],
 ];
 $report = ['php' => PHP_VERSION, 'platform' => php_uname('s').' '.php_uname('m'), 'opcache_cli' => ini_get('opcache.enable_cli'), 'rounds' => 7, 'workloads' => []];
 foreach ($sets as $name => $rules) {
