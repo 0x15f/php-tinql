@@ -33,7 +33,10 @@ final class Unicode
                 $protection = (int) ($directives['opcache.file_update_protection'] ?? 0);
                 if ($status !== false && $configuration !== false && $configuration['blacklist'] === []
                     && !$status['cache_full'] && !$status['restart_pending'] && !$status['restart_in_progress']
-                    && $size !== false && ($maximum === 0 || $size <= $maximum)
+                    // Literal-array metadata can be much larger than source;
+                    // avoid repeatedly compiling a table that cannot fit.
+                    && $size !== false && $status['memory_usage']['free_memory'] >= max(1048576, $size * 16)
+                    && ($maximum === 0 || $size <= $maximum)
                     && $modified !== false && ($protection === 0 || $modified <= time() - $protection)) {
                     @opcache_compile_file($path . '.php');
                     $cached = @opcache_is_script_cached($path . '.php');
