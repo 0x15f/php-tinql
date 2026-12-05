@@ -1,0 +1,1056 @@
+{
+  "command": [
+    "php",
+    "-d",
+    "opcache.enable=1",
+    "-d",
+    "opcache.enable_cli=1",
+    "-d",
+    "opcache.file_update_protection=0",
+    "-S",
+    "127.0.0.1:64143",
+    "/Users/jakecasto/Documents/New project/php-tinql-performance/benchmarks/request.php"
+  ],
+  "cold": {
+    "php": "8.4.7",
+    "sapi": "cli-server",
+    "stages_us": {
+      "autoload": 1308.541,
+      "analyze": 11197.792,
+      "parse": 33287.792,
+      "compile_match": 1100.75
+    },
+    "work_us": 46894.875,
+    "memory_delta_bytes": 123728,
+    "peak_memory_bytes": 21921792,
+    "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+    "cached_unicode_tables": [
+      "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+      "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+      "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+      "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+    ],
+    "opcache": {
+      "enable": "1",
+      "enable_cli": "1",
+      "file_update_protection": "0",
+      "restrict_api": "",
+      "memory_consumption": "128",
+      "status": {
+        "memory_usage": {
+          "used_memory": 15616840,
+          "free_memory": 118600888,
+          "wasted_memory": 0,
+          "current_wasted_percentage": 0
+        },
+        "num_cached_scripts": 31
+      }
+    },
+    "request_wall_us": 182016.958,
+    "startup_to_first_response_us": 201120.5
+  },
+  "warm": {
+    "work_us": {
+      "median": 8591.916,
+      "min": 7398.125,
+      "max": 12034.083
+    },
+    "request_wall_us": {
+      "median": 9438.5,
+      "min": 8311.5,
+      "max": 13142.958
+    },
+    "memory_delta_bytes": {
+      "median": 54912,
+      "min": 54912,
+      "max": 54912
+    },
+    "peak_memory_bytes": {
+      "median": 1375688,
+      "min": 1375688,
+      "max": 1375688
+    }
+  },
+  "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+  "warm_opcache": {
+    "enable": "1",
+    "enable_cli": "1",
+    "file_update_protection": "0",
+    "restrict_api": "",
+    "memory_consumption": "128",
+    "status": {
+      "memory_usage": {
+        "used_memory": 15616840,
+        "free_memory": 118600888,
+        "wasted_memory": 0,
+        "current_wasted_percentage": 0
+      },
+      "num_cached_scripts": 31
+    }
+  },
+  "samples": [
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 1308.541,
+        "analyze": 11197.792,
+        "parse": 33287.792,
+        "compile_match": 1100.75
+      },
+      "work_us": 46894.875,
+      "memory_delta_bytes": 123728,
+      "peak_memory_bytes": 21921792,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 182016.958,
+      "startup_to_first_response_us": 201120.5
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 24.458,
+        "analyze": 4669.958,
+        "parse": 3409.375,
+        "compile_match": 43.459
+      },
+      "work_us": 8147.25,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8994.666
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 18.917,
+        "analyze": 4077.208,
+        "parse": 3344.875,
+        "compile_match": 59
+      },
+      "work_us": 7500,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8311.5
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 16.042,
+        "analyze": 4334.667,
+        "parse": 3663.583,
+        "compile_match": 57.625
+      },
+      "work_us": 8071.917,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8940.625
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 16.125,
+        "analyze": 4350.917,
+        "parse": 3520.125,
+        "compile_match": 64.167
+      },
+      "work_us": 7951.334,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8837.25
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 25.042,
+        "analyze": 4052.625,
+        "parse": 3562.125,
+        "compile_match": 66.958
+      },
+      "work_us": 7706.75,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8571.25
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 27.25,
+        "analyze": 5014.708,
+        "parse": 3501.333,
+        "compile_match": 48.625
+      },
+      "work_us": 8591.916,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 9438.5
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 53.084,
+        "analyze": 4407.458,
+        "parse": 4346.875,
+        "compile_match": 73.042
+      },
+      "work_us": 8880.459,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 10418.25
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 22.959,
+        "analyze": 4019.5,
+        "parse": 3410.291,
+        "compile_match": 52.834
+      },
+      "work_us": 7505.584,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8398.541
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 27.459,
+        "analyze": 4147.041,
+        "parse": 3930.084,
+        "compile_match": 55.583
+      },
+      "work_us": 8160.167,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 9197.5
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 23.291,
+        "analyze": 4009.375,
+        "parse": 5678.375,
+        "compile_match": 53.167
+      },
+      "work_us": 9764.208,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 10778.042
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 21.125,
+        "analyze": 3931.375,
+        "parse": 3388.625,
+        "compile_match": 57
+      },
+      "work_us": 7398.125,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8328.083
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 25.083,
+        "analyze": 4111.834,
+        "parse": 3397.875,
+        "compile_match": 47.583
+      },
+      "work_us": 7582.375,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8605.375
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 17.625,
+        "analyze": 4493.333,
+        "parse": 3410.042,
+        "compile_match": 55.958
+      },
+      "work_us": 7976.958,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8698.833
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 23.25,
+        "analyze": 4737.625,
+        "parse": 3659.625,
+        "compile_match": 61.583
+      },
+      "work_us": 8482.083,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 9264.375
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 22.833,
+        "analyze": 6257.625,
+        "parse": 5471.958,
+        "compile_match": 193.917
+      },
+      "work_us": 11946.333,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 12875.625
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 19.75,
+        "analyze": 6872,
+        "parse": 3902.417,
+        "compile_match": 57.333
+      },
+      "work_us": 10851.5,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 11625.666
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 24.208,
+        "analyze": 4806.875,
+        "parse": 3782.5,
+        "compile_match": 58.459
+      },
+      "work_us": 8672.042,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 9597.459
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 26.584,
+        "analyze": 4717.458,
+        "parse": 5707.458,
+        "compile_match": 66.959
+      },
+      "work_us": 10518.459,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 11976.5
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 48.083,
+        "analyze": 4461.917,
+        "parse": 5344.042,
+        "compile_match": 105.375
+      },
+      "work_us": 9959.417,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 11103.708
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 71.958,
+        "analyze": 6485.542,
+        "parse": 5368.041,
+        "compile_match": 108.542
+      },
+      "work_us": 12034.083,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 13142.958
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 39.125,
+        "analyze": 4933.083,
+        "parse": 5688.625,
+        "compile_match": 68
+      },
+      "work_us": 10728.833,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 11735.209
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 21.125,
+        "analyze": 5798.834,
+        "parse": 3390,
+        "compile_match": 52
+      },
+      "work_us": 9261.959,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 10340.833
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 19.708,
+        "analyze": 4906,
+        "parse": 3652.834,
+        "compile_match": 58.5
+      },
+      "work_us": 8637.042,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 9714.542
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 78.416,
+        "analyze": 6071.917,
+        "parse": 4955.917,
+        "compile_match": 53.25
+      },
+      "work_us": 11159.5,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 11934.583
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli-server",
+      "stages_us": {
+        "autoload": 26.167,
+        "analyze": 4143.333,
+        "parse": 3835.083,
+        "compile_match": 69.584
+      },
+      "work_us": 8074.167,
+      "memory_delta_bytes": 54912,
+      "peak_memory_bytes": 1375688,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/analysis.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/case-folding.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/normalization.php",
+        "/Users/jakecasto/Documents/New project/php-tinql-performance/resources/unicode/properties.php"
+      ],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 15616840,
+            "free_memory": 118600888,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 31
+        }
+      },
+      "request_wall_us": 8988.375
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "command": [
+    "php",
+    "-d",
+    "opcache.enable=1",
+    "-d",
+    "opcache.enable_cli=1",
+    "-d",
+    "opcache.file_update_protection=0",
+    "/Users/jakecasto/Documents/New project/php-tinql-performance/benchmarks/request.php"
+  ],
+  "mode": "fresh_process",
+  "summary": {
+    "work_us": {
+      "median": 29637.375,
+      "min": 23206.541,
+      "max": 39685.25
+    },
+    "process_wall_us": {
+      "median": 111406.459,
+      "min": 81556.208,
+      "max": 167368.625
+    },
+    "memory_delta_bytes": {
+      "median": 13366768,
+      "min": 13366768,
+      "max": 13366768
+    },
+    "peak_memory_bytes": {
+      "median": 14633408,
+      "min": 14633408,
+      "max": 14633408
+    }
+  },
+  "samples": [
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1065.125,
+        "analyze": 9314.042,
+        "parse": 18074.791,
+        "compile_match": 1183.417
+      },
+      "work_us": 29637.375,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 116867.667
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 3297.958,
+        "analyze": 17331.375,
+        "parse": 16029.458,
+        "compile_match": 1082.084
+      },
+      "work_us": 37740.875,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 117947.541
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1231.375,
+        "analyze": 13643.416,
+        "parse": 20717.709,
+        "compile_match": 1099.333
+      },
+      "work_us": 36691.833,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 111406.459
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1216.125,
+        "analyze": 10887.042,
+        "parse": 25744.041,
+        "compile_match": 1838.042
+      },
+      "work_us": 39685.25,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 167368.625
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1433.458,
+        "analyze": 7782.209,
+        "parse": 14520.75,
+        "compile_match": 1058.75
+      },
+      "work_us": 24795.167,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 90685.708
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1084.916,
+        "analyze": 7404,
+        "parse": 14569.084,
+        "compile_match": 1112.291
+      },
+      "work_us": 24170.291,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 82920.417
+    },
+    {
+      "php": "8.4.7",
+      "sapi": "cli",
+      "stages_us": {
+        "autoload": 1036.125,
+        "analyze": 7305.166,
+        "parse": 13829.792,
+        "compile_match": 1035.458
+      },
+      "work_us": 23206.541,
+      "memory_delta_bytes": 13366768,
+      "peak_memory_bytes": 14633408,
+      "checksum": "03e78328b26d5dae14dbf6f5441d939200c434a6e16df3e374178666781f6d0b",
+      "cached_unicode_tables": [],
+      "opcache": {
+        "enable": "1",
+        "enable_cli": "1",
+        "file_update_protection": "0",
+        "restrict_api": "",
+        "memory_consumption": "128",
+        "status": {
+          "memory_usage": {
+            "used_memory": 9631016,
+            "free_memory": 124586712,
+            "wasted_memory": 0,
+            "current_wasted_percentage": 0
+          },
+          "num_cached_scripts": 27
+        }
+      },
+      "process_wall_us": 81556.208
+    }
+  ]
+}
