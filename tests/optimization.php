@@ -33,3 +33,23 @@ foreach (['"a b"', '"a a"', '"a b c"~2', '(a NEAR/3 b) WITHIN 2', '(a THEN/0 a) 
 }
 fails(fn () => TinQL::parse('abcdefgh~3')->matches('abcxefgh', new EvaluationOptions(maxOperations: 4)), \TinQL\Exception\LimitException::class);
 echo "$count optimized/reference evaluator comparisons passed.\n";
+
+// Dense unions exercise ordering and minimalization without a Cartesian product.
+// Keep every occurrence and the original-source fields, and retain exact limits.
+$dense = Document::analyze(str_repeat('a b c ', 1000));
+$union = TinQL::parse('a OR c');
+$expected = [];
+foreach ($dense->tokens as $token) {
+    if ($token->term !== 'b') {
+        $expected[] = \TinQL\Span::token($token)->jsonSerialize();
+    }
+}
+same($expected, array_map(static fn (\TinQL\Span $span): array => $span->jsonSerialize(), $union->spans($dense, new EvaluationOptions(maxOperations: 2003, maxSpans: 2000))));
+fails(fn () => $union->spans($dense, new EvaluationOptions(maxOperations: 2002)), \TinQL\Exception\LimitException::class);
+fails(fn () => $union->spans($dense, new EvaluationOptions(maxSpans: 1999)), \TinQL\Exception\LimitException::class);
+$nested = Document::analyze(str_repeat('a b c ', 50));
+$expected = array_map(static fn (\TinQL\Token $token): array => \TinQL\Span::token($token)->jsonSerialize(), $nested->occurrences('a'));
+foreach (['a OR "a b"', 'a OR (a AND b)', '(a OR "a b") WITHIN 1'] as $rule) {
+    same($expected, array_map(static fn (\TinQL\Span $span): array => $span->jsonSerialize(), TinQL::parse($rule)->spans($nested)), $rule);
+}
+echo "Dense span ordering, containment, offsets and exact resource boundaries passed.\n";
