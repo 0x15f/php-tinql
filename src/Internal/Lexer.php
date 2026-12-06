@@ -26,7 +26,9 @@ final class Lexer
         if ($offset < 0 || ($text[$offset] ?? '') !== ',') {
             return false;
         }
-        return $offset === 0 || !ctype_digit($text[$offset - 1]) || !ctype_digit($text[$offset + 1] ?? '');
+        
+        $next = $text[$offset + 1] ?? '';
+        return $offset === 0 || $next === '' || !str_contains('0123456789', $text[$offset - 1]) || !str_contains('0123456789', $next);
     }
     public static function hasListComma(string $text): bool
     {
