@@ -39,16 +39,16 @@ pattern expression. Use `raw()` for combinations of patterns and operators.
 
 ## Methods
 
-| Purpose | Methods |
-| --- | --- |
-| Leaves | `term(text)`, `phrase(text)`, `raw(expression)`, `all()`, `wildcard(pattern)`, `matches(pattern)`, `fuzzy(term, distance = 2, prefix = null)` |
-| Alternatives | `anyOf(expressions)`, `atLeast(count, expressions)`, `atLeastPercent(percent, expressions)`, `allOf(expressions)` |
-| Boolean | `and(other)`, `or(other)`, `andNot(other)` |
-| Proximity | `then(gap, other)`, `near(gap, other)`, `within(width)` |
+| Purpose        | Methods                                                                                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Leaves         | `term(text)`, `phrase(text)`, `raw(expression)`, `all()`, `wildcard(pattern)`, `matches(pattern)`, `fuzzy(term, distance = 2, prefix = null)`                        |
+| Alternatives   | `anyOf(expressions)`, `atLeast(count, expressions)`, `atLeastPercent(percent, expressions)`, `allOf(expressions)`                                                    |
+| Boolean        | `and(other)`, `or(other)`, `andNot(other)`                                                                                                                           |
+| Proximity      | `then(gap, other)`, `near(gap, other)`, `within(width)`                                                                                                              |
 | Span relations | `encloses(other)`, `notEncloses(other)`, `enclosedBy(other)`, `notEnclosedBy(other)`, `overlapping(other)`, `notOverlapping(other)`, `before(other)`, `after(other)` |
-| Positions | `inFirstWords(n)`, `inFirstPercent(n)`, `inLastWords(n)`, `inLastPercent(n)`, `inMiddlePercent(n)`, `inWords(low, high)` |
-| Weights | `boost(factor)` |
-| Output | `toTin()`, `__toString()`, `toQuery()` |
+| Positions      | `inFirstWords(n)`, `inFirstPercent(n)`, `inLastWords(n)`, `inLastPercent(n)`, `inMiddlePercent(n)`, `inWords(low, high)`                                             |
+| Weights        | `boost(factor)`                                                                                                                                                      |
+| Output         | `toTin()`, `__toString()`, `toQuery()`                                                                                                                               |
 
 Lists accept any iterable of builders or raw strings. Each item is grouped so
 that a compound expression stays one alternative. Commas in literal terms are
@@ -94,7 +94,7 @@ reject invalid UTF-8. Unknown mode names are rejected.
 These classes use namespace `TinQL` instead of
 `JakeCasto\LaravelPlanetscaleTin\Query`. The fluent method names and raw-string
 operand convention are preserved. The optional [Laravel integration](laravel.md) supplies Query Builder and
-Eloquent macros. Scout model traits and hooks remain in their integration.
+Eloquent macros. The optional [Scout driver](scout.md) provides model hooks through its separate provider.
 
 The core builder additionally validates syntax during construction, groups list
 items, protects whitespace and list separators in literal terms, and preserves
