@@ -21,6 +21,45 @@ final class Lexer
     {
         return (bool) preg_match('/^'.self::KEYWORD_PATTERN.'/u', $text);
     }
+    public static function isListCommaAt(string $text, int $offset): bool
+    {
+        if ($offset < 0 || ($text[$offset] ?? '') !== ',') {
+            return false;
+        }
+        return $offset === 0 || !ctype_digit($text[$offset - 1]) || !ctype_digit($text[$offset + 1] ?? '');
+    }
+    public static function hasListComma(string $text): bool
+    {
+        $offset = 0;
+        while (($comma = strpos($text, ',', $offset)) !== false) {
+            if (self::isListCommaAt($text, $comma)) {
+                return true;
+            }
+            $offset = $comma + 1;
+        }
+        return false;
+    }
+    /** @return list<array{string, int}> Nonempty pieces and their source byte offsets. */
+    public static function splitListTerm(string $text): array
+    {
+        $parts = [];
+        $start = 0;
+        $offset = 0;
+        while (($comma = strpos($text, ',', $offset)) !== false) {
+            $offset = $comma + 1;
+            if (!self::isListCommaAt($text, $comma)) {
+                continue;
+            }
+            if ($comma > $start) {
+                $parts[] = [substr($text, $start, $comma - $start), $start];
+            }
+            $start = $offset;
+        }
+        if ($start < strlen($text)) {
+            $parts[] = [substr($text, $start), $start];
+        }
+        return $parts;
+    }
     public function next(): Lexeme
     {
         $n = strlen($this->input);
@@ -54,7 +93,7 @@ final class Lexer
             }
             return $this->token($c, $c, $start);
         }
-        if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1]) {
+        if (self::isListCommaAt($this->input, $this->i) && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1]) {
             ++$this->i;
             return $this->token(',', ',', $start);
         }
@@ -81,7 +120,7 @@ final class Lexer
             if (str_contains('()[]"~^', $c) || preg_match('/\G\s/u', $this->input, $m, 0, $this->i)) {
                 break;
             }
-            if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1] && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) {
+            if (self::isListCommaAt($this->input, $this->i) && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1]) {
                 break;
             }
             ++$this->i;
@@ -143,7 +182,8 @@ final class Lexer
             } elseif ($c === ')') {
                 if ($parens === 0 && $this->parens > 0) {
                     break;
-                } --$parens;
+                }
+                --$parens;
             }
             ++$this->i;
         }

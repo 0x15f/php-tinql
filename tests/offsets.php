@@ -14,4 +14,7 @@ $document = Document::analyze('a 👨‍👩‍👧‍👦 b', new TokenizerOpti
 $span = TinQL::parse('👨')->spans($document)[0];
 same('👨‍👩‍👧‍👦', mb_substr('a 👨‍👩‍👧‍👦 b', $span->startOffset, $span->endOffset - $span->startOffset));
 same($document->tokens, Document::fromTokens($document->tokens, $document->positionCount, $document->options)->tokens);
+
+fails(fn () => new \TinQL\Token('word', PHP_INT_MAX, 0, 4, 0, 4), InvalidArgumentException::class);
+same(PHP_INT_MAX, \TinQL\Document::fromTokens([new \TinQL\Token('word', PHP_INT_MAX - 1, 0, 4, 0, 4)])->positionCount);
 echo "Production offset and shared-source token regressions passed.\n";

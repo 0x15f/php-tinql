@@ -6,11 +6,12 @@ namespace TinQL\Internal;
 
 use TinQL\{Token, TokenizerOptions};
 use TinQL\Internal\Regex\Unicode;
+use TinQL\Vendor\Snowball\SnowballStemmer;
 
 /** Unicode default boundaries, without ICU's language dictionaries. */
 final class Analyzer
 {
-    private ?object $stemmer;
+    private ?SnowballStemmer $stemmer;
     private static ?\IntlRuleBasedBreakIterator $prototype = null;
     public function __construct(public readonly TokenizerOptions $options = new TokenizerOptions())
     {

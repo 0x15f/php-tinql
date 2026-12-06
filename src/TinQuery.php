@@ -283,12 +283,12 @@ final class TinQuery implements Stringable
     {
         $query = $expression instanceof self ? $expression->query : TinQL::parse(self::wrap($expression));
         $rewrite = function (\TinQL\Ast\Node $node) use (&$rewrite): \TinQL\Ast\Node {
-            if ($node->kind === \TinQL\Ast\Kind::Term && preg_match('/(?<![0-9]),|,(?![0-9])/', $node->data['text'])) {
+            if ($node->kind === \TinQL\Ast\Kind::Term && \TinQL\Internal\Lexer::hasListComma($node->data['text'])) {
                 return new \TinQL\Ast\Node(\TinQL\Ast\Kind::Phrase, ['slop' => 0], [new \TinQL\Ast\Node(\TinQL\Ast\Kind::Literal, ['text' => str_replace(['\\*', '\\?'], ['*', '?'], $node->data['text'])])]);
             }
             if (in_array($node->kind, [\TinQL\Ast\Kind::Fuzzy, \TinQL\Ast\Kind::Range], true)) {
                 foreach (['text', 'lower', 'upper'] as $key) {
-                    if (isset($node->data[$key]) && preg_match('/(?<![0-9]),|,(?![0-9])/', $node->data[$key])) {
+                    if (isset($node->data[$key]) && \TinQL\Internal\Lexer::hasListComma($node->data[$key])) {
                         throw new InvalidArgumentException('Comma-bearing fuzzy terms and range bounds cannot be embedded in alternatives.');
                     }
                 }

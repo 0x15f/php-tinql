@@ -385,7 +385,8 @@ final class Parser
                 $name = $this->peek();
                 if ($name === '') {
                     $this->fail('Unicode property name');
-                } ++$this->i;
+                }
+                ++$this->i;
             }
             try {
                 $set = $this->fold(Unicode::property($name), $flags);

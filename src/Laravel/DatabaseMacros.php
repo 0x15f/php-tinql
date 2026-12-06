@@ -16,20 +16,13 @@ final class DatabaseMacros
         if (!Builder::hasMacro('whereTin')) {
             Builder::macro('whereTin', function (string $column, string|TinQuery|Query $query, string $boolean = 'and'): Builder {
                 /** @var Builder $this */
-                DatabaseMacros::postgres($this);
-                if (!in_array($boolean, ['and', 'or'], true)) {
-                    throw new \InvalidArgumentException('Boolean must be and or or.');
-                }
-                $tin = is_string($query) ? Container::getInstance()->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
-                return $this->whereRaw($this->getGrammar()->wrap($column).' ==> ?', [$tin], $boolean);
+                return DatabaseMacros::apply($this, $column, $query, $boolean);
             });
         }
         if (!Builder::hasMacro('orWhereTin')) {
             Builder::macro('orWhereTin', function (string $column, string|TinQuery|Query $query): Builder {
                 /** @var Builder $this */
-                DatabaseMacros::postgres($this);
-                $tin = is_string($query) ? Container::getInstance()->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
-                return $this->whereRaw($this->getGrammar()->wrap($column).' ==> ?', [$tin], 'or');
+                return DatabaseMacros::apply($this, $column, $query, 'or');
             });
         }
         if (!Builder::hasMacro('selectTinScore')) {
@@ -57,6 +50,17 @@ final class DatabaseMacros
                 return $this->orderByRaw('tin.score('.$this->getGrammar()->wrap($ctid).') '.$direction);
             });
         }
+    }
+
+    /** @internal Shared application for Laravel's rebound macro closures. */
+    public static function apply(Builder $builder, string $column, string|TinQuery|Query $query, string $boolean): Builder
+    {
+        self::postgres($builder);
+        if (!in_array($boolean, ['and', 'or'], true)) {
+            throw new \InvalidArgumentException('Boolean must be "and" or "or".');
+        }
+        $tin = is_string($query) ? Container::getInstance()->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
+        return $builder->whereRaw($builder->getGrammar()->wrap($column).' ==> ?', [$tin], $boolean);
     }
 
     public static function postgres(Builder $builder): void

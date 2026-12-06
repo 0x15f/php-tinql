@@ -15,7 +15,7 @@ final readonly class Token implements \JsonSerializable
         public int $startByte,
         public int $endByte,
     ) {
-        if ($term === '' || !mb_check_encoding($term, 'UTF-8') || $position < 0 || $startOffset < 0 || $endOffset < $startOffset || $startByte < 0 || $endByte < $startByte) {
+        if ($term === '' || !mb_check_encoding($term, 'UTF-8') || $position < 0 || $position === PHP_INT_MAX || $startOffset < 0 || $endOffset < $startOffset || $startByte < 0 || $endByte < $startByte) {
             throw new \InvalidArgumentException('Invalid token.');
         }
     }
