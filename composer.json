@@ -40,7 +40,8 @@
       "@php tests/positions.php",
       "@php tests/builder.php",
       "@php tests/laravel.php",
-      "@php tests/grouped-commas.php"
+      "@php tests/grouped-commas.php",
+      "@php tests/serialization.php"
     ],
     "fuzz": "@php tests/fuzz.php",
     "differential": "@php tests/differential.php",
