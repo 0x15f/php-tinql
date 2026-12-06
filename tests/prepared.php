@@ -49,6 +49,23 @@ foreach ([2, 48, 64] as $size) {
         same(false, preg_match($plan->toPcre(), $doc->toPcreSubject()) === 1, 'single-byte header export');
     }
 }
+// Position bytes and one-byte payloads must remain separate at every header.
+foreach ([range(1, 64), range(64, 1), array_merge(range(33, 64), range(33, 64))] as $bytes) {
+    $tokens = [];
+    foreach ($bytes as $position => $byte) {
+        $tokens[] = new Token(chr($byte), $position, $position, $position + 1, $position, $position + 1);
+    }
+    $doc = Document::fromTokens($tokens);
+    foreach (['MATCHES [\\x{1}-\\x{40}]', 'MATCHES \\x{2}', 'MATCHES \\x{2} IN FIRST 10 WORDS', 'MATCHES \\x{2} NEAR/3 MATCHES \\x{3}'] as $rule) {
+        $q = TinQL::parse($rule);
+        $prepared = $q->prepare();
+        $root = $q->compile();
+        $expected = (new Evaluator($doc))->evaluate($root)->matched;
+        same($expected, $prepared->matches($doc), 'byte payload membership');
+        same($expected, preg_match($prepared->toPcre(), $doc->toPcreSubject()) === 1, 'byte payload export');
+        same($coordinates((new Evaluator($doc))->evaluate($root, spanContext: true)->spans), $coordinates($prepared->spans($doc)), 'byte payload spans');
+    }
+}
 foreach ([new TokenizerOptions(), new TokenizerOptions(stemmer: 'en'), new TokenizerOptions(tokenizer: 'whitespace'), new TokenizerOptions(caseFold: false, accentFold: false)] as $options) {
     foreach (['Café cafe CAFÉ running runs 😊', 'a a a b b b', '', '---', 'a 10 b 20', str_repeat('a ', 65)] as $text) {
         foreach (['"a a"', 'a NEAR/4 b', '[cafe running]', 'MATCHES [a-z]+', 'MATCHES [0-9]+'] as $rule) {
@@ -101,6 +118,10 @@ try {
 } finally {
     unlink($cache);
 }
+$hostDocument = Document::analyze('a b');
+$hostProximity = TinQL::parse('a THEN/1 b')->prepare();
+$hostPhrase = TinQL::parse('"a b"');
+$hostPhrase->prepare();
 $previous = ini_get('pcre.backtrack_limit');
 $depth = ini_get('pcre.recursion_limit');
 try {
@@ -109,9 +130,9 @@ try {
     same(true, \TinQL\Internal\Regex::nativeAvailable(), 'native admission reads PHP quantity syntax');
     ini_set('pcre.recursion_limit', '1');
     same(false, \TinQL\Internal\Regex::nativeAvailable(), 'native admission observes changed host settings');
-    same(true, TinQL::parse('a THEN/1 b')->prepare()->matcher()(Document::analyze('a b')));
+    same(true, $hostProximity->matcher()($hostDocument));
     ini_set('pcre.backtrack_limit', '1');
-    same(true, TinQL::parse('"a b"')->matches('a b'), 'literal plans fall back when host regex limits change');
+    same(true, $hostPhrase->matches($hostDocument), 'literal plans fall back when host regex limits change');
 } finally {
     ini_set('pcre.backtrack_limit', $previous);
     ini_set('pcre.recursion_limit', $depth);

@@ -33,6 +33,8 @@ jobs:
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/unicode.php
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/production.php
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/regex.php
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/prepared.php
+          php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d pcre.jit=0 tests/prepared.php
       - name: Verify optional OPcache fallbacks
         run: |
           php -d opcache.enable_cli=0 tests/opcache.php json
