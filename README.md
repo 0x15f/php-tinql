@@ -37,7 +37,7 @@ Both matching methods also accept a string. For many rules, analyze the document
 For a rule set on a request path, prepare it ahead of time:
 
 ```php
-$prepared = $query->prepare($options);
+$prepared = $query->prepare($document->options);
 $match = $prepared->matcher();
 $matched = $match($document);
 ```
