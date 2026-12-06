@@ -64,6 +64,12 @@ These are conservative admission units, not observed CPU instructions or elapsed
 
 Intentional resource-limit changes: very small budgets can now reject even a successful short regex/wildcard; repeated cheap clauses share the aggregate allowance; and backtracking-heavy scans pay for each failed attempt and can exhaust the aggregate budget far sooner. Raising `maxOperations` permits more attempts and candidates, while retaining the original 100,000 per-attempt ceiling and any stricter host limit. Limit failures always throw `LimitException`, never become silent nonmatches. Ordinary 1,500-term regex, wildcard and Unicode-property dictionary scans are regression-tested with defaults. Parse/compile limits remain separate from evaluation budgets; this accounting is not a wall-clock deadline or Rust's linear-time guarantee.
 
+## Fuzzy matching resources
+
+Fuzzy candidates are length-checked before scalar-array allocation. UTF-8 byte bounds can reject an impossible difference without scanning a custom token; actual scalar lengths are checked before allocating DP state. Comparisons that proceed beyond those cheap checks charge input bytes when an operand exceeds 4KiB. This threshold is above normally emitted token sizes, so existing ordinary-token DP admission boundaries are unchanged. Large `Document::fromTokens()` inputs may now raise `LimitException` earlier instead of exhausting PHP memory. A guaranteed nonmatch can still return false without spending a scan allowance.
+
+Dynamic-programming work is reserved before allocation using the existing ASCII rectangle/Unicode band cost, with overflow-safe arithmetic. Unicode columns use the shorter operand; oversized row operands stream through bounded UTF-8 blocks instead of becoming full scalar arrays. Fixed prefixes and edit distance retain the same meaning. Increasing `maxOperations` can admit a large viable candidate without requiring whole-token scalar storage. These are operation/input-work admissions, not elapsed-time or exact-memory guarantees; caller-owned token storage and requested output still consume memory.
+
 ## Analysis and scope
 
 Unicode properties and boundary rules are pinned to 16.0.0. The package passes the official 1,093 grapheme and 1,826 word-boundary cases. This avoids relying on the host PCRE Unicode version or ICU locale dictionaries. ICU remains a required runtime dependency for executing the explicit word rules and canonical normalization.
