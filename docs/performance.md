@@ -25,7 +25,9 @@ Existing `matches()` and `spans()` calls use prepared plans automatically. The
 compiled callable removes more dispatch from loops evaluating many rules.
 Prepared queries reject documents analyzed with different tokenizer settings.
 
-The native plans cover terms, alternatives, exact phrases, simple character-class
+Prepared plans retain dictionary lookups for exact-term boolean membership,
+where they are faster than scanning with PCRE. Native plans cover terms,
+alternatives, exact phrases, simple character-class
 regexes, bounded THEN/NEAR, absolute word windows, and first-word windows.
 Document-level AND, OR, AND NOT, all-of and one-of membership can combine these
 plans. Span composition keeps its own semantics; compiling boolean membership
@@ -116,11 +118,11 @@ guarantees. JSON reports retain p95, environment and matching checksums.
 
 | 300 rules, corrected numeric patterns |   v1.2.0 | Compiled implementation |
 | ------------------------------------- | -------: | ----------------------: |
-| `matches()`                           | 1.177 ms |                0.162 ms |
-| `spans()`                             | 2.238 ms |                0.478 ms |
+| `matches()`                           | 1.114 ms |                0.164 ms |
+| `spans()`                             | 2.091 ms |                0.460 ms |
 | Checked compiled callable             |        — |                0.082 ms |
-| Exported PCRE                         |        — |                0.034 ms |
-| Hand-written PCRE baseline            | 0.028 ms |                0.027 ms |
+| Exported PCRE                         |        — |                0.032 ms |
+| Hand-written PCRE baseline            | 0.028 ms |                0.028 ms |
 
 On this fixture, automatic matching is about seven times faster. Exported PCRE
 is close to the hand-written PCRE baseline; constructing Span objects and

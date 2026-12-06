@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace TinQL;
 
 use TinQL\Ast\Node;
-use TinQL\Internal\{BooleanEvaluator, Evaluator, NativePlan};
+use TinQL\Internal\{BooleanEvaluator, Evaluator, NativePlan, LiteralPredicate};
 
 /** A reusable analyzer-specific execution plan. Serialize only into trusted application caches. */
 final readonly class PreparedQuery
@@ -14,11 +14,13 @@ final readonly class PreparedQuery
     private ?NativePlan $membershipPlan;
     private string $key;
     private ?string $literal;
+    private ?LiteralPredicate $dictionary;
 
     /** @internal Use Query::prepare() to lower syntax nodes into an execution plan. */
     public function __construct(private Node $root, public TokenizerOptions $options)
     {
         $this->literal = $root->kind === \TinQL\Ast\Kind::Term ? $root->data['text'] : null;
+        $this->dictionary = $this->literal === null ? LiteralPredicate::compile($root) : null;
         $this->spanPlan = NativePlan::compile($root);
         $this->membershipPlan = $this->spanPlan ?? NativePlan::membership($root);
         $this->key = $options->cacheKey();
@@ -38,6 +40,12 @@ final readonly class PreparedQuery
             return function (Document $document) use ($literal): bool {
                 $document = $this->document($document);
                 return $document->occurrences($literal) !== [];
+            };
+        }
+        if ($this->dictionary !== null) {
+            return function (Document $document): bool {
+                $document = $this->document($document);
+                return $document->tokens !== [] && $this->dictionary->matches($document);
             };
         }
         $pattern = $this->membershipPlan?->nativePattern();
@@ -75,6 +83,9 @@ final readonly class PreparedQuery
         }
         if ($document->tokens === []) {
             return false;
+        }
+        if ($limits === null && $this->dictionary !== null) {
+            return $this->dictionary->matches($document);
         }
         if ($limits === null && $this->membershipPlan !== null && $this->membershipPlan->accepts($document)) {
             $matched = $this->membershipPlan->matches($document);

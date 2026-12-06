@@ -10,6 +10,13 @@ use TinQL\{Document, Span};
 /** Compiled, bounded plans for common rules. Other shapes retain the reference evaluator. */
 final readonly class NativePlan
 {
+    private const ATOM = 0;
+    private const ANY = 1;
+    private const PHRASE = 2;
+    private const THEN = 3;
+    private const NEAR = 4;
+    private const TERM = 0;
+    private const REGEX = 1;
     private string $nativeMatch;
     private array $nativeSpans;
     private function __construct(array $native, private string $stream)
@@ -32,18 +39,18 @@ final readonly class NativePlan
             $node = $node->children[0];
         }
         $operation = match ($node->kind) {
-            Kind::Term, Kind::Regex => 0,
-            Kind::Alternatives => 1,
-            Kind::Phrase => $node->data['slop'] === 0 ? 2 : -1,
+            Kind::Term, Kind::Regex => self::ATOM,
+            Kind::Alternatives => self::ANY,
+            Kind::Phrase => $node->data['slop'] === 0 ? self::PHRASE : -1,
             Kind::Binary => match ($node->data['operator']) {
-                'THEN' => 3, 'NEAR' => 4, default => -1
+                'THEN' => self::THEN, 'NEAR' => self::NEAR, default => -1
             },
             default => -1,
         };
         if ($operation < 0) {
             return null;
         }
-        $children = $operation === 0 ? [$node] : $node->children;
+        $children = $operation === self::ATOM ? [$node] : $node->children;
         if ($children === [] || count($children) > 32) {
             return null;
         }
@@ -54,10 +61,10 @@ final readonly class NativePlan
                 $child = $child->children[0];
             }
             if ($child->kind === Kind::Term) {
-                $atoms[] = [0, $child->data['text']];
+                $atoms[] = [self::TERM, $child->data['text']];
             } elseif ($child->kind === Kind::Regex && self::linear($child->data['pattern'])) {
                 $work += Regex::workUnits($child->data['pattern']);
-                $atoms[] = [1, $child->data['pattern']];
+                $atoms[] = [self::REGEX, $child->data['pattern']];
             } else {
                 return null;
             }
@@ -191,13 +198,13 @@ final readonly class NativePlan
                 return [];
             }
         }
-        if ($width < 1 || $hi < $lo || ($operation === 2 && count($atoms) > $width) || ($operation >= 3 && $width < 2)) {
+        if ($width < 1 || $hi < $lo || ($operation === self::PHRASE && count($atoms) > $width) || ($operation >= self::THEN && $width < 2)) {
             return ['(?!)'];
         }
         $header = '\x00[\x{'.dechex($lo + 1).'}-\x{'.dechex($hi + 1).'}]\x00';
         $parts = [];
         foreach ($atoms as [$type, $value]) {
-            if ($type === 0) {
+            if ($type === self::TERM) {
                 if (str_contains($value, "\0")) {
                     return [];
                 }
@@ -214,10 +221,10 @@ final readonly class NativePlan
             $parts[] = $header.'(?:'.$body.')(?=\x00)';
         }
         return match ($operation) {
-            0 => [$parts[0]],
-            1 => ['(?:'.implode('|', $parts).')'],
-            2 => [implode('', $parts)],
-            default => self::nativePairs($parts, min(64, $distance, $width - 2), $operation === 4),
+            self::ATOM => [$parts[0]],
+            self::ANY => ['(?:'.implode('|', $parts).')'],
+            self::PHRASE => [implode('', $parts)],
+            default => self::nativePairs($parts, min(64, $distance, $width - 2), $operation === self::NEAR),
         };
     }
 

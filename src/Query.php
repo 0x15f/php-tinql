@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace TinQL;
 
 use TinQL\Ast\{Node, Kind};
-use TinQL\Internal\{Analyzer, Compiler};
+use TinQL\Internal\{Analyzer, Compiler, BooleanEvaluator, Evaluator};
 
 final class Query implements \Stringable, \JsonSerializable
 {
@@ -51,12 +51,20 @@ final class Query implements \Stringable, \JsonSerializable
     public function matches(Document|string $document, ?EvaluationOptions $options = null): bool
     {
         $document = is_string($document) ? Document::analyze($document) : $document;
+        if ($options !== null || $document->searchStream === null) {
+            $compiled = $this->compile($document->options);
+            return $document->tokens !== [] && (new BooleanEvaluator($document, $options ?? new EvaluationOptions()))->matches($compiled);
+        }
         return $this->prepare($document->options)->matches($document, $options);
     }
     /** @return list<Span> */
     public function spans(Document|string $document, ?EvaluationOptions $options = null): array
     {
         $document = is_string($document) ? Document::analyze($document) : $document;
+        if ($options !== null || $document->searchStream === null) {
+            $compiled = $this->compile($document->options);
+            return $document->tokens === [] ? [] : (new Evaluator($document, $options ?? new EvaluationOptions()))->evaluate($compiled, spanContext: true)->spans;
+        }
         return $this->prepare($document->options)->spans($document, $options);
     }
     public function prepare(TokenizerOptions $options = new TokenizerOptions()): PreparedQuery
