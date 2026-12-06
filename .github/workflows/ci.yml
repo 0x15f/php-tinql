@@ -20,7 +20,7 @@ jobs:
       - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: intl, mbstring
+          extensions: intl, mbstring, pdo_sqlite
           coverage: none
           tools: composer:v2
       - run: composer validate --strict
@@ -54,6 +54,45 @@ jobs:
         include:
           - php: '8.2'
             laravel: '12'
+            scout: '10'
+          - php: '8.2'
+            laravel: '12'
+            scout: '11'
+          - php: '8.3'
+            laravel: '13'
+            scout: '10'
+          - php: '8.3'
+            laravel: '13'
+            scout: '11'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring, pdo_sqlite
+          coverage: none
+          tools: composer:v2
+      - name: Install Laravel version
+        env:
+          LARAVEL_VERSION: ${{ matrix.laravel }}
+          SCOUT_VERSION: ${{ matrix.scout }}
+          PHP_VERSION: ${{ matrix.php }}
+        run: |
+          composer config platform.php "$PHP_VERSION.0"
+          composer require --dev "laravel/framework:^$LARAVEL_VERSION.0" "laravel/scout:^$SCOUT_VERSION.0" --with-all-dependencies --no-interaction --prefer-dist
+      - run: composer audit
+      - run: php tests/laravel.php
+      - run: php tests/scout.php
+      - run: php tests/scout-provider.php
+      - run: composer analyse
+  optional-laravel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        include:
+          - php: '8.2'
+            laravel: '12'
           - php: '8.3'
             laravel: '13'
     steps:
@@ -64,16 +103,10 @@ jobs:
           extensions: intl, mbstring
           coverage: none
           tools: composer:v2
-      - name: Install Laravel version
+      - name: Verify Laravel without Scout
         env:
           LARAVEL_VERSION: ${{ matrix.laravel }}
-          PHP_VERSION: ${{ matrix.php }}
-        run: |
-          composer config platform.php "$PHP_VERSION.0"
-          composer require --dev "laravel/framework:^$LARAVEL_VERSION.0" --with-all-dependencies --no-interaction --prefer-dist
-      - run: composer audit
-      - run: php tests/laravel.php
-      - run: composer analyse
+        run: bash scripts/optional-laravel-smoke.sh
   generated:
     runs-on: ubuntu-latest
     steps:
@@ -123,5 +156,6 @@ jobs:
       - name: Enable extension in disposable reference service
         run: php -r '$p = new PDO(getenv("TINQL_REFERENCE_DSN"), getenv("TINQL_REFERENCE_USER"), getenv("TINQL_REFERENCE_PASSWORD")); $p->exec("CREATE EXTENSION IF NOT EXISTS tin");'
       - run: php tests/laravel-database.php
+      - run: php tests/scout-database.php
       - run: composer tokenizer-reference
       - run: composer differential

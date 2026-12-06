@@ -36,23 +36,23 @@ Both matching methods also accept a string. For many rules, analyze the document
 
 ## Query language
 
-| Feature | Examples |
-| --- | --- |
-| Terms | `shoes`, `CONTAINS shoes`, `wi-fi` |
-| Match all, exclusion | `* AND NOT spam` |
-| Wildcards | `shoe*`, `s?ze`, `e-mail*` |
-| Fuzzy, fixed prefix | `shoes~1`, `shoes~0:2` |
-| Whole-token regex | `MATCHES [0-9]{2}`, `MATCHES (?i)abc` |
-| Inclusive lexical range | `apple TO pear`, `apple TO *` |
-| Phrase, exact gap, slop | `"red shoes"`, `"red _ shoes"`, `"red shoes"~2` |
-| Phrase alternatives | `"[red blue] shoes"` |
-| Boolean | `shoes AND NOT sandals`, `red OR blue` |
-| Alternatives, quorum | `[red blue]`, `AT LEAST 50% OF [red blue shoes]`, `ALL OF [a b]` |
-| Proximity | `trail THEN/2 shoes`, `trail NEAR/2 shoes` |
-| Width | `(trail NEAR/5 shoes) WITHIN 4` |
-| Span relations | `ENCLOSES`, `ENCLOSED BY`, `OVERLAPPING`, their `NOT` forms, `BEFORE`, `AFTER` |
-| Positions | `IN FIRST 20 WORDS`, `IN LAST 25%`, `IN MIDDLE 50%`, `IN WORDS 2 TO 8` |
-| Boost | `shoes^2`, `(red OR blue)^1.5` |
+| Feature                 | Examples                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Terms                   | `shoes`, `CONTAINS shoes`, `wi-fi`                                             |
+| Match all, exclusion    | `* AND NOT spam`                                                               |
+| Wildcards               | `shoe*`, `s?ze`, `e-mail*`                                                     |
+| Fuzzy, fixed prefix     | `shoes~1`, `shoes~0:2`                                                         |
+| Whole-token regex       | `MATCHES [0-9]{2}`, `MATCHES (?i)abc`                                          |
+| Inclusive lexical range | `apple TO pear`, `apple TO *`                                                  |
+| Phrase, exact gap, slop | `"red shoes"`, `"red _ shoes"`, `"red shoes"~2`                                |
+| Phrase alternatives     | `"[red blue] shoes"`                                                           |
+| Boolean                 | `shoes AND NOT sandals`, `red OR blue`                                         |
+| Alternatives, quorum    | `[red blue]`, `AT LEAST 50% OF [red blue shoes]`, `ALL OF [a b]`               |
+| Proximity               | `trail THEN/2 shoes`, `trail NEAR/2 shoes`                                     |
+| Width                   | `(trail NEAR/5 shoes) WITHIN 4`                                                |
+| Span relations          | `ENCLOSES`, `ENCLOSED BY`, `OVERLAPPING`, their `NOT` forms, `BEFORE`, `AFTER` |
+| Positions               | `IN FIRST 20 WORDS`, `IN LAST 25%`, `IN MIDDLE 50%`, `IN WORDS 2 TO 8`         |
+| Boost                   | `shoes^2`, `(red OR blue)^1.5`                                                 |
 
 Keywords are uppercase. Adjacent expressions imply AND; pass `new ParserOptions(implicitOperator: 'OR')` to change that. Alternatives accept whitespace or commas between expressions. Commas between digits remain part of a numeric term. Parenthesize nested postfix operators when repeating them or changing their documented order.
 
@@ -142,6 +142,20 @@ PostgreSQL connection with the TIN extension; standalone PHP users do not need
 Laravel. See the [Laravel guide](docs/laravel.md) for Eloquent, Query Builder,
 configuration, and migration examples.
 
+## Laravel Scout
+
+Install `laravel/scout` alongside this package and set `SCOUT_DRIVER=tinql`.
+The separate Scout provider auto-discovers, indexes `toSearchableArray()` in
+owned PostgreSQL search tables, and returns your Eloquent models in relevance
+order:
+
+```php
+Article::search('craft beer')->where('category', 'drinks')->paginate(20);
+```
+
+See the [Scout guide](docs/scout.md) for importing, configuration, query modes,
+soft deletes, and lifecycle commands. Scout remains optional.
+
 ## AST, serialization, and weights
 
 AST nodes expose `kind`, scalar `data`, and immutable `children`. `offset()` gives a source byte offset; `equals()` compares structure without source formatting.
@@ -164,7 +178,7 @@ Defaults are 65,536 query bytes, depth 64, 4,096 nodes, 1,000,000 evaluation ope
 
 Regex follows the Rust regex dialect, translated independently to bounded PCRE with explicit Unicode sets. Flags, named groups, Unicode properties, class operations, boundary variants, and repetition are supported. User-authored lookaround, backreferences, recursion, and PCRE directives are rejected. TIN's literal grammar constrains nested brackets; see [regex details and limits](docs/compatibility.md#regex). PCRE does not provide Rust regex's linear-time guarantee. Limit failures raise `TinQL\Exception\LimitException`, never a silent nonmatch.
 
-Indexing, storage, corpus scoring, and highlight rendering are outside this package.
+The in-process matcher does not implement indexing, storage, corpus scoring, or highlight rendering. The optional Laravel and Scout adapters delegate database indexing and ranking to PostgreSQL TIN.
 
 ## Development
 

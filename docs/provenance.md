@@ -33,3 +33,7 @@ See [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) for retained licenses. This
 ## Optional Laravel integration
 
 The provider and database helpers follow the author’s existing MIT-licensed Laravel TinQL integration API, with bound parameters, Laravel grammar quoting, a fixed TIN operator, and no required framework runtime dependencies. Auto-discovery follows the optional-provider pattern in `0x15f/php-liquid`; its implementation was written here without copying that package’s source.
+
+## Optional Scout adapter
+
+The Scout adapter follows the author’s MIT-licensed `laravel-scout-planetscale-tin-driver` workflow: separate tables populated from `toSearchableArray()`, with the same query-mode and model-hook concepts. The retained author license notice covers the adapted Scout trait-method declarations. The implementation uses fixed storage, explicit ownership checks, typed JSON filters, relevance ordering, and bounded model-hydration batches. Scout’s public Engine and Builder interfaces are the integration contract. No Lead source or fixtures are used.

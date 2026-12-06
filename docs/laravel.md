@@ -118,5 +118,5 @@ Existing macros with these names are preserved. When migrating from
 `0x15f/laravel-planetscale-tin`, remove that integration to let this provider own
 the macros, change query imports to namespace `TinQL`, and migrate the old
 `planetscale-tin.default_mode` setting to `tinql.default_mode`. The old configurable
-operator is replaced by the fixed TIN `==>` operator. Scout model hooks and
-search-driver registration remain in their separate integration.
+operator is replaced by the fixed TIN `==>` operator. The optional [Scout driver](scout.md) supplies model hooks and search-driver
+registration through a separate provider in this package.
