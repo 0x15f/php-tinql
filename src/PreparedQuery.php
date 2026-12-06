@@ -51,7 +51,7 @@ final readonly class PreparedQuery
         $pattern = $this->membershipPlan?->nativePattern();
         if ($pattern !== null) {
             return function (Document $document) use ($pattern): bool {
-                if ($document->searchStream !== null && $document->options->cacheKey() === $this->key && (int) ini_get('pcre.backtrack_limit') >= 100000 && (int) ini_get('pcre.recursion_limit') >= 1000) {
+                if ($document->searchStream !== null && $document->options->cacheKey() === $this->key && \TinQL\Internal\Regex::nativeAvailable()) {
                     $result = preg_match($pattern, $document->searchStream);
                     if ($result === false) {
                         return (new BooleanEvaluator($document, new EvaluationOptions()))->matches($this->root);

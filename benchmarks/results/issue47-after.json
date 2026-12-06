@@ -11,205 +11,205 @@
             "shapes": {
                 "absent": {
                     "matches": {
-                        "median_us": 0.3737729,
+                        "median_us": 0.39209375,
                         "checksum": 0
                     },
                     "spans": {
-                        "median_us": 0.44699165,
+                        "median_us": 0.4656542,
                         "checksum": 0
                     },
                     "pcre": {
-                        "median_us": 0.0692375,
+                        "median_us": 0.0679479,
                         "checksum": 0
                     },
                     "compiled_callable": {
-                        "median_us": 0.20390414999999998,
+                        "median_us": 0.2026521,
                         "checksum": 0
                     },
                     "compiled_pcre": {
-                        "median_us": 0.07623335,
+                        "median_us": 0.07422085,
                         "checksum": 0
                     }
                 },
                 "present": {
                     "matches": {
-                        "median_us": 0.37342295000000003,
+                        "median_us": 0.38148125,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 0.7769937499999999,
+                        "median_us": 0.8294333500000001,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.0744729,
+                        "median_us": 0.0739896,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.19504375,
+                        "median_us": 0.20193960000000002,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.08073125,
+                        "median_us": 0.0821292,
                         "checksum": 20000
                     }
                 },
                 "alternatives": {
                     "matches": {
-                        "median_us": 0.53217705,
+                        "median_us": 0.5566062500000001,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.7077583,
+                        "median_us": 1.8319333500000001,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.0703625,
+                        "median_us": 0.07511665000000001,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.23125,
+                        "median_us": 0.378475,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.0761542,
+                        "median_us": 0.0818833,
                         "checksum": 20000
                     }
                 },
                 "phrase": {
                     "matches": {
-                        "median_us": 0.5607582999999999,
+                        "median_us": 0.6518354000000001,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.69133125,
+                        "median_us": 1.8140771,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.074625,
+                        "median_us": 0.0739646,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.2454375,
+                        "median_us": 0.29992705000000003,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.0806896,
+                        "median_us": 0.08168125000000001,
                         "checksum": 20000
                     }
                 },
                 "regex": {
                     "matches": {
-                        "median_us": 0.5300125,
+                        "median_us": 0.6218625,
                         "checksum": 0
                     },
                     "spans": {
-                        "median_us": 0.73358335,
+                        "median_us": 0.80370205,
                         "checksum": 0
                     },
                     "pcre": {
-                        "median_us": 0.08588124999999999,
+                        "median_us": 0.085825,
                         "checksum": 0
                     },
                     "compiled_callable": {
-                        "median_us": 0.2429396,
+                        "median_us": 0.2992375,
                         "checksum": 0
                     },
                     "compiled_pcre": {
-                        "median_us": 0.0798125,
+                        "median_us": 0.0789979,
                         "checksum": 0
                     }
                 },
                 "then": {
                     "matches": {
-                        "median_us": 0.5556875,
+                        "median_us": 0.6334979,
                         "checksum": 0
                     },
                     "spans": {
-                        "median_us": 0.76285,
+                        "median_us": 0.83778955,
                         "checksum": 0
                     },
                     "pcre": {
-                        "median_us": 0.08076875,
+                        "median_us": 0.0824729,
                         "checksum": 0
                     },
                     "compiled_callable": {
-                        "median_us": 0.23185419999999998,
+                        "median_us": 0.2998667,
                         "checksum": 0
                     },
                     "compiled_pcre": {
-                        "median_us": 0.0770521,
+                        "median_us": 0.0811417,
                         "checksum": 0
                     }
                 },
                 "near": {
                     "matches": {
-                        "median_us": 0.5430354,
+                        "median_us": 0.6439333,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.86175,
+                        "median_us": 1.9588375,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.08647289999999999,
+                        "median_us": 0.08545414999999999,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.23727705,
+                        "median_us": 0.28845625,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.08540625,
+                        "median_us": 0.08152290000000001,
                         "checksum": 20000
                     }
                 },
                 "first": {
                     "matches": {
-                        "median_us": 0.5514521,
+                        "median_us": 0.63572295,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.69593335,
+                        "median_us": 1.78574585,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.07253545,
+                        "median_us": 0.0789625,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.24257085,
+                        "median_us": 0.3020896,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.07933960000000001,
+                        "median_us": 0.08101665,
                         "checksum": 20000
                     }
                 }
             },
             "rules300": {
                 "matches": {
-                    "p50_ms": 0.151458,
-                    "p95_ms": 0.159375,
+                    "p50_ms": 0.177875,
+                    "p95_ms": 0.2035,
                     "checksum": 188
                 },
                 "spans": {
-                    "p50_ms": 0.378375,
-                    "p95_ms": 0.425333,
+                    "p50_ms": 0.409,
+                    "p95_ms": 0.476917,
                     "checksum": 188
                 },
                 "pcre": {
-                    "p50_ms": 0.027834,
-                    "p95_ms": 0.028833,
+                    "p50_ms": 0.028042,
+                    "p95_ms": 0.0305,
                     "checksum": 188
                 },
                 "compiled_callable": {
-                    "p50_ms": 0.077709,
-                    "p95_ms": 0.083292,
+                    "p50_ms": 0.092334,
+                    "p95_ms": 0.094583,
                     "checksum": 188
                 },
                 "compiled_pcre": {
-                    "p50_ms": 0.027583,
-                    "p95_ms": 0.029291,
+                    "p50_ms": 0.028542,
+                    "p95_ms": 0.029,
                     "checksum": 188
                 }
             }
@@ -218,205 +218,205 @@
             "shapes": {
                 "absent": {
                     "matches": {
-                        "median_us": 0.3586958,
+                        "median_us": 0.39175205,
                         "checksum": 0
                     },
                     "spans": {
-                        "median_us": 0.44277295,
+                        "median_us": 0.45885000000000004,
                         "checksum": 0
                     },
                     "pcre": {
-                        "median_us": 0.06967709999999999,
+                        "median_us": 0.07090210000000001,
                         "checksum": 0
                     },
                     "compiled_callable": {
-                        "median_us": 0.2133375,
+                        "median_us": 0.20443125,
                         "checksum": 0
                     },
                     "compiled_pcre": {
-                        "median_us": 0.07497709999999999,
+                        "median_us": 0.07672499999999999,
                         "checksum": 0
                     }
                 },
                 "present": {
                     "matches": {
-                        "median_us": 0.37135625,
+                        "median_us": 0.39323335,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 0.77310835,
+                        "median_us": 0.8308042,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.0719896,
+                        "median_us": 0.0740021,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.2009375,
+                        "median_us": 0.20385835,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.08403955,
+                        "median_us": 0.0851125,
                         "checksum": 20000
                     }
                 },
                 "alternatives": {
                     "matches": {
-                        "median_us": 0.5551020999999999,
+                        "median_us": 0.5593479,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.6987083,
+                        "median_us": 1.83207085,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.0736396,
+                        "median_us": 0.0739875,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.2296833,
+                        "median_us": 0.35571875,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.0765396,
+                        "median_us": 0.08157915,
                         "checksum": 20000
                     }
                 },
                 "phrase": {
                     "matches": {
-                        "median_us": 0.53323955,
+                        "median_us": 0.64752085,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.6928271,
+                        "median_us": 1.7981854000000002,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.07546040000000001,
+                        "median_us": 0.07580830000000001,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.2448479,
+                        "median_us": 0.30131875,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.08026665,
+                        "median_us": 0.08008124999999999,
                         "checksum": 20000
                     }
                 },
                 "regex": {
                     "matches": {
-                        "median_us": 0.61030415,
+                        "median_us": 0.72124795,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.88261455,
+                        "median_us": 1.96865415,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.07451875,
+                        "median_us": 0.07773959999999999,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.3030625,
+                        "median_us": 0.3684042,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.14558959999999999,
+                        "median_us": 0.15248335,
                         "checksum": 20000
                     }
                 },
                 "then": {
                     "matches": {
-                        "median_us": 0.59701455,
+                        "median_us": 0.69566665,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.8896041499999998,
+                        "median_us": 1.9953979,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.08530209999999999,
+                        "median_us": 0.08563124999999999,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.29406665,
+                        "median_us": 0.35455624999999996,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.1287375,
+                        "median_us": 0.13439584999999998,
                         "checksum": 20000
                     }
                 },
                 "near": {
                     "matches": {
-                        "median_us": 0.56218335,
+                        "median_us": 0.6652417,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.8392979,
+                        "median_us": 1.9679229,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.0884396,
+                        "median_us": 0.09078125,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.2430208,
+                        "median_us": 0.3099167,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.08637295,
+                        "median_us": 0.0868042,
                         "checksum": 20000
                     }
                 },
                 "first": {
                     "matches": {
-                        "median_us": 0.54919375,
+                        "median_us": 0.6568875000000001,
                         "checksum": 20000
                     },
                     "spans": {
-                        "median_us": 1.68631665,
+                        "median_us": 1.80892915,
                         "checksum": 20000
                     },
                     "pcre": {
-                        "median_us": 0.07759165,
+                        "median_us": 0.077575,
                         "checksum": 20000
                     },
                     "compiled_callable": {
-                        "median_us": 0.24952914999999998,
+                        "median_us": 0.29787295,
                         "checksum": 20000
                     },
                     "compiled_pcre": {
-                        "median_us": 0.07900415,
+                        "median_us": 0.0804271,
                         "checksum": 20000
                     }
                 }
             },
             "rules300": {
                 "matches": {
-                    "p50_ms": 0.164416,
-                    "p95_ms": 0.174041,
+                    "p50_ms": 0.179834,
+                    "p95_ms": 0.206041,
                     "checksum": 262
                 },
                 "spans": {
-                    "p50_ms": 0.46025,
-                    "p95_ms": 0.480458,
+                    "p50_ms": 0.491625,
+                    "p95_ms": 0.562875,
                     "checksum": 262
                 },
                 "pcre": {
-                    "p50_ms": 0.028167,
-                    "p95_ms": 0.029042,
+                    "p50_ms": 0.02825,
+                    "p95_ms": 0.029709,
                     "checksum": 262
                 },
                 "compiled_callable": {
-                    "p50_ms": 0.0815,
-                    "p95_ms": 0.087083,
+                    "p50_ms": 0.096708,
+                    "p95_ms": 0.100208,
                     "checksum": 262
                 },
                 "compiled_pcre": {
-                    "p50_ms": 0.03175,
-                    "p95_ms": 0.032167,
+                    "p50_ms": 0.033792,
+                    "p95_ms": 0.03775,
                     "checksum": 262
                 }
             }

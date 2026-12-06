@@ -248,7 +248,7 @@ final readonly class NativePlan
         // Subject admission proves the plan fits the default operation/span
         // budgets: <=64 dense tokens, <=1024 term bytes, <=32 atoms and <=64
         // logical regex units. Explicit limits retain the metered evaluator.
-        return $document->searchStream !== null && (int) ini_get('pcre.backtrack_limit') >= 100000 && (int) ini_get('pcre.recursion_limit') >= 1000;
+        return $document->searchStream !== null && Regex::nativeAvailable();
     }
 
     public function matches(Document $document): ?bool

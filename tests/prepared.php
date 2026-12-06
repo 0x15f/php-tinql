@@ -70,7 +70,11 @@ fails(fn () => TinQL::parse('a')->spans('a a', new EvaluationOptions(maxSpans: 1
 $previous = ini_get('pcre.backtrack_limit');
 $depth = ini_get('pcre.recursion_limit');
 try {
+    ini_set('pcre.backtrack_limit', '1M');
+    ini_set('pcre.recursion_limit', '1K');
+    same(true, \TinQL\Internal\Regex::nativeAvailable(), 'native admission reads PHP quantity syntax');
     ini_set('pcre.recursion_limit', '1');
+    same(false, \TinQL\Internal\Regex::nativeAvailable(), 'native admission observes changed host settings');
     same(true, TinQL::parse('a THEN/1 b')->prepare()->matcher()(Document::analyze('a b')));
     ini_set('pcre.backtrack_limit', '1');
     same(true, TinQL::parse('"a b"')->matches('a b'), 'literal plans fall back when host regex limits change');
