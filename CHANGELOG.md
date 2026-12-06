@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.2.0](https://github.com/0x15f/php-tinql/compare/v1.1.0...v1.2.0) (2026-12-06)
+
+
+### Features
+
+* **scout:** add optional Laravel Scout driver ([#45](https://github.com/0x15f/php-tinql/issues/45)) ([bba824b](https://github.com/0x15f/php-tinql/commit/bba824b2d7cba9c3f65df9a5e9cb0baa0fb8780c))
+
+
+### Bug Fixes
+
+* **fuzzy:** bound custom-token work before allocation ([#37](https://github.com/0x15f/php-tinql/issues/37)) ([09919d0](https://github.com/0x15f/php-tinql/commit/09919d050f6b784dcbbdafedfce468e593fee415))
+* **parser:** match TIN empty-query semantics ([#43](https://github.com/0x15f/php-tinql/issues/43)) ([6c5b8cd](https://github.com/0x15f/php-tinql/commit/6c5b8cd5f9460c7fe79970ea7f14e9bfc5c7b25f))
+* **regex:** enforce expanded-byte limits incrementally ([#39](https://github.com/0x15f/php-tinql/issues/39)) ([36d8693](https://github.com/0x15f/php-tinql/commit/36d8693950cea96f9feb26b1491518402fdea95b))
+* **serialization:** roundtrip valid queries within explicit limits ([#40](https://github.com/0x15f/php-tinql/issues/40)) ([131ab2a](https://github.com/0x15f/php-tinql/commit/131ab2aca52baba864eaca83d5b374258f4abacb))
+
 ## [1.1.0](https://github.com/0x15f/php-tinql/compare/v1.0.1...v1.1.0) (2026-12-06)
 
 
