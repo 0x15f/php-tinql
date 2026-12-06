@@ -29,7 +29,7 @@ final class Parser
     }
     public function parse(): Node
     {
-        $node = $this->expression();
+        $node = $this->current->type === 'EOF' ? $this->node(Kind::Alternatives, offset: $this->current->start) : $this->expression();
         $this->expect('EOF');
         $this->validate($node);
         return $node;

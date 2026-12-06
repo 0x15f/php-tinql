@@ -22,7 +22,7 @@ final class Printer
             Kind::Regex => 'MATCHES ' . $d['pattern'],
             Kind::Fuzzy => $d['text'] . '~' . ($d['prefix'] === 1 ? '' : $d['prefix'] . ':') . $d['distance'],
             Kind::Range => $d['lower'] . ' TO ' . $d['upper'],
-            Kind::Alternatives => '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x, 0, true), $c)) . ']',
+            Kind::Alternatives => $c === [] ? '' : '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x, 0, true), $c)) . ']',
             Kind::Minimum => ($d['mode'] === 'ALL' ? 'ALL OF ' : 'AT LEAST ' . $d['value'] . ($d['mode'] === 'PERCENT' ? '%' : '') . ' OF ') . '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x, 0, true), $c)) . ']',
             Kind::Phrase => '"' . implode(' ', array_map(fn (Node $x): string => $this->print($x), $c)) . '"' . ($d['slop'] ? '~' . $d['slop'] : ''),
             Kind::Boost => ($c[0]->kind === Kind::Regex ? '(' . $this->print($c[0]) . ')' : $this->print($c[0], $p + 1, $childInList)) . '^' . $this->float($d['factor']),

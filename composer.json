@@ -42,6 +42,7 @@
       "@php tests/laravel.php",
       "@php tests/grouped-commas.php",
       "@php tests/serialization.php",
+      "@php tests/empty-query.php",
       "@php tests/scout.php",
       "@php tests/scout-provider.php"
     ],
