@@ -29,6 +29,18 @@ foreach (['AND', 'OR'] as $implicit) {
     same(true, $query->ast()->equals(TinQL::fromJson(json_encode($query, JSON_THROW_ON_ERROR), $options)->ast()));
     same(true, $query->ast()->equals(unserialize(serialize($query))->ast()));
 }
+$small = TinQL::parse('red blue', new ParserOptions(implicitOperator: 'OR', maxQueryBytes: 8));
+$payload = $small->__serialize();
+same(false, array_key_exists('query', $payload), 'old readers must reject source-based payloads');
+same('red blue', $payload['source']);
+same(true, unserialize(serialize($small))->matches('red'));
+$oldReader = static function (array $data): void {
+    if (!isset($data['query']) || !is_string($data['query'])) {
+        throw new InvalidArgumentException('Invalid serialized query.');
+    }
+    TinQL::parse($data['query']);
+};
+fails(fn () => $oldReader($payload), InvalidArgumentException::class);
 $legacy = (new ReflectionClass(\TinQL\Query::class))->newInstanceWithoutConstructor();
 $legacy->__unserialize(['query' => 'word']);
 same('word', $legacy->toString());

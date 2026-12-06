@@ -129,11 +129,14 @@ final class Query implements \Stringable, \JsonSerializable
     }
     public function __serialize(): array
     {
-        return ['query' => $this->serializedQuery(), 'options' => get_object_vars($this->parserOptions)];
+        $encoded = $this->serializedQuery();
+        $key = $encoded === $this->toString() ? 'query' : 'source';
+        return [$key => $encoded, 'options' => get_object_vars($this->parserOptions)];
     }
     public function __unserialize(array $data): void
     {
-        if (!isset($data['query']) || !is_string($data['query'])) {
+        $encoded = $data['query'] ?? $data['source'] ?? null;
+        if (!is_string($encoded) || (isset($data['query']) && isset($data['source'])) || (isset($data['source']) && !isset($data['options']))) {
             throw new \InvalidArgumentException('Invalid serialized query.');
         }
         $options = $data['options'] ?? [];
@@ -141,7 +144,7 @@ final class Query implements \Stringable, \JsonSerializable
             throw new \InvalidArgumentException('Invalid serialized parser options.');
         }
         $this->parserOptions = new ParserOptions(...$options);
-        $this->source = $data['query'];
+        $this->source = $encoded;
         $this->root = TinQL::parse($this->source, $this->parserOptions)->ast();
         $this->compiled = [];
         $this->printed = null;
