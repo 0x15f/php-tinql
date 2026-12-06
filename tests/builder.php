@@ -202,3 +202,18 @@ $badFuzzy = Q::term('漢字')->and(Q::fuzzy('lengthy', 1));
 $doc = \TinQL\Document::analyze('lengthy', new \TinQL\TokenizerOptions(maxTokenBytes: 4));
 same($captureBuilderError(static fn () => TinQL::parse($badFuzzy->toTin())->matches($doc)), $captureBuilderError(static fn () => $badFuzzy->toQuery()->matches($doc)));
 echo "AST-backed immutable construction preserves parser bounds, raw contexts and source offsets.\n";
+
+// Captured from v1.2.0: both the old private Query payload and mangled expression key.
+$legacyBuilder = unserialize(base64_decode('TzoxNDoiVGluUUxcVGluUXVlcnkiOjI6e3M6MjE6IgBUaW5RTFxUaW5RdWVyeQBxdWVyeSI7TzoxMToiVGluUUxcUXVlcnkiOjI6e3M6NToicXVlcnkiO3M6NzoiYSBBTkQgYiI7czo3OiJvcHRpb25zIjthOjQ6e3M6MTY6ImltcGxpY2l0T3BlcmF0b3IiO3M6MzoiQU5EIjtzOjEzOiJtYXhRdWVyeUJ5dGVzIjtpOjY1NTM2O3M6ODoibWF4RGVwdGgiO2k6NjQ7czo4OiJtYXhOb2RlcyI7aTo0MDk2O319czoyNjoiAFRpblFMXFRpblF1ZXJ5AGV4cHJlc3Npb24iO3M6MTE6IihhKSBBTkQgKGIpIjt9'));
+same('(a) AND (b)', $legacyBuilder->toTin());
+$checkBuilder($legacyBuilder->and('c')->boost(2));
+foreach ([Q::term('red'), Q::term('red')->and('dress'), $shared->or($shared)] as $builder) {
+    $restored = unserialize(serialize($builder));
+    same($builder->toTin(), $restored->toTin());
+    same(json_encode($builder->toQuery()->ast()), json_encode($restored->toQuery()->ast()));
+    $checkBuilder($restored->and('gift'));
+    $restoredAgain = unserialize(serialize($restored));
+    $checkBuilder($restoredAgain->boost(2));
+    same(['expression' => $builder->toTin()], $builder->__serialize());
+}
+echo "Native builder caches preserve legacy expressions and rebuild validated immutable state.\n";

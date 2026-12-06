@@ -35,6 +35,22 @@ final class TinQuery implements Stringable
         $this->placements = $placements;
     }
 
+    /** @return array{expression:string} */
+    public function __serialize(): array
+    {
+        return ['expression' => $this->expression];
+    }
+
+    /** @param array<string,mixed> $data */
+    public function __unserialize(array $data): void
+    {
+        $expression = $data['expression'] ?? $data["\0".self::class."\0expression"] ?? null;
+        if (!is_string($expression)) {
+            throw new InvalidArgumentException('Serialized builder must contain a string expression.');
+        }
+        $this->__construct($expression);
+    }
+
     /** Return an executable, already parsed query. */
     public function toQuery(): Query
     {
