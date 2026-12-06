@@ -1,0 +1,81 @@
+<?php
+
+declare(strict_types=1);
+require __DIR__.'/bootstrap.php';
+
+use TinQL\{Document, EvaluationOptions, TinQL, Token, TokenizerOptions};
+use TinQL\Internal\Evaluator;
+
+$coordinates = static fn (array $spans): array => array_map(static fn ($span): array => $span->jsonSerialize(), $spans);
+$rules = ['a AND b', 'a OR b', 'a AND NOT b', '*', '* AND a', '[a (b AND a)]', 'ALL OF [a b]', 'AT LEAST 0 OF [a b]', '(a NEAR/3 b) AND MATCHES [0-9]+', 'a', 'missing', '[a b]', '"a b"', '"a a"', '"a b a"', 'a THEN/3 b', 'a NEAR/3 b', 'a THEN/0 a', 'MATCHES [a-z]+', 'MATCHES ^[0-9]+$', 'a THEN/2 MATCHES [a-z]+', 'MATCHES [a-z]+ NEAR/3 b', '(a NEAR/3 b) WITHIN 2', '([a b]) IN FIRST 2 WORDS', '(a THEN/3 b) IN WORDS 2 TO 5', 'a IN LAST 2 WORDS', 'a IN MIDDLE 50%', '("a b")^2', '(a AND b) WITHIN 3', 'MATCHES (a+)+', 'MATCHES [^a]+', 'MATCHES a.*', 'MATCHES \\x00'];
+$count = 0;
+foreach ($rules as $rule) {
+    $query = TinQL::parse($rule);
+    $plan = $query->prepare();
+    $match = $plan->matcher();
+    $restored = unserialize(serialize($plan));
+    same($plan, $query->prepare(), 'prepare reuses the analyzer-specific plan');
+    for ($mask = 0; $mask < 243; ++$mask) {
+        $value = $mask;
+        $words = [];
+        for ($i = 0; $i < 5; ++$i) {
+            $words[] = ['a', 'b', '10'][$value % 3];
+            $value = intdiv($value, 3);
+        }
+        $document = Document::analyze(implode(' ', $words));
+        $root = $query->compile($document->options);
+        $reference = (new Evaluator($document))->evaluate($root, spanContext: true);
+        $expected = (new Evaluator($document))->evaluate($root)->matched;
+        same($expected, $query->matches($document), $rule);
+        same($expected, $match($document), 'callable '.$rule);
+        same($expected, $restored->matches($document), 'restored '.$rule);
+        same($coordinates($reference->spans), $coordinates($query->spans($document)), 'span '.$rule.' / '.implode(' ', $words));
+        $pattern = $plan->toPcre();
+        if ($pattern !== null) {
+            same($expected, preg_match($pattern, $document->toPcreSubject()) === 1, 'native '.$rule);
+        }
+        ++$count;
+    }
+}
+foreach ([new TokenizerOptions(), new TokenizerOptions(stemmer: 'en'), new TokenizerOptions(tokenizer: 'whitespace'), new TokenizerOptions(caseFold: false, accentFold: false)] as $options) {
+    foreach (['Café cafe CAFÉ running runs 😊', 'a a a b b b', '', '---', 'a 10 b 20', str_repeat('a ', 65)] as $text) {
+        foreach (['"a a"', 'a NEAR/4 b', '[cafe running]', 'MATCHES [a-z]+', 'MATCHES [0-9]+'] as $rule) {
+            $query = TinQL::parse($rule);
+            $doc = Document::analyze($text, $options);
+            $prepared = $query->prepare($options);
+            $reference = (new Evaluator($doc))->evaluate($query->compile($options), spanContext: true);
+            same($coordinates($reference->spans), $coordinates($prepared->spans($doc)));
+            same($query->matches($doc), $prepared->matches($text));
+            ++$count;
+        }
+    }
+}
+foreach ([0, 3] as $gap) {
+    $tokens = [new Token('a', $gap, 0, 1, 0, 1), new Token('b', $gap + 2, 2, 3, 2, 3)];
+    $doc = Document::fromTokens($tokens);
+    same(null, $doc->toPcreSubject());
+    foreach (['a', 'a THEN/2 b', '"a b"', '[a b] IN FIRST 2 WORDS'] as $rule) {
+        $q = TinQL::parse($rule);
+        same($coordinates((new Evaluator($doc))->evaluate($q->compile(), spanContext: true)->spans), $coordinates($q->spans($doc)));
+    }
+}
+$null = Document::fromTokens([new Token("a\0b", 0, 0, 3, 0, 3)]);
+same(null, $null->toPcreSubject());
+same(true, TinQL::parse('MATCHES a.*')->matches($null));
+$custom = Document::analyze('A', new TokenizerOptions(caseFold: false));
+fails(fn () => TinQL::parse('a')->prepare()->matches($custom), InvalidArgumentException::class);
+fails(fn () => TinQL::parse('a')->prepare()->matcher()($custom), InvalidArgumentException::class);
+fails(fn () => TinQL::parse('[a b]')->matches('b', new EvaluationOptions(maxOperations: 1)), \TinQL\Exception\LimitException::class);
+fails(fn () => TinQL::parse('a')->spans('a a', new EvaluationOptions(maxSpans: 1)), \TinQL\Exception\LimitException::class);
+$previous = ini_get('pcre.backtrack_limit');
+$depth = ini_get('pcre.recursion_limit');
+try {
+    ini_set('pcre.recursion_limit', '1');
+    same(true, TinQL::parse('a THEN/1 b')->prepare()->matcher()(Document::analyze('a b')));
+    ini_set('pcre.backtrack_limit', '1');
+    same(true, TinQL::parse('"a b"')->matches('a b'), 'literal plans fall back when host regex limits change');
+} finally {
+    ini_set('pcre.backtrack_limit', $previous);
+    ini_set('pcre.recursion_limit', $depth);
+}
+echo "$count prepared/native/reference comparisons preserve spans, limits and tokenizer contracts.\n";

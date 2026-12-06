@@ -113,15 +113,7 @@ final class Regex
 
     public static function matches(string $compiled, string $term, ?Budget $budget = null): bool
     {
-        $ceiling = 100000;
-        if ($budget !== null) {
-            $setting = ini_get('pcre.backtrack_limit');
-            if (is_string($setting)) {
-                // PHP has already reported malformed INI quantities at startup;
-                // retain its fallback without warning again during a query.
-                $ceiling = max(1, min(100000, @ini_parse_quantity($setting)));
-            }
-        }
+        $ceiling = $budget?->regexCeiling() ?? 100000;
         $minimum = 128;
         while (true) {
             [$pattern, $limit] = $budget === null ? [$compiled, 100000] : $budget->regex($compiled, strlen($term), $minimum, $ceiling);

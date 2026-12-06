@@ -5,12 +5,14 @@ declare(strict_types=1);
 namespace TinQL;
 
 use TinQL\Ast\{Node, Kind};
-use TinQL\Internal\{Analyzer, BooleanEvaluator, Compiler, Evaluator};
+use TinQL\Internal\{Analyzer, Compiler};
 
 final class Query implements \Stringable, \JsonSerializable
 {
     /** @var array<string, Node> */
     private array $compiled = [];
+    /** @var array<string, PreparedQuery> */
+    private array $prepared = [];
     private ?string $printed = null;
     private bool $sourceVerified = false;
     public function __construct(
@@ -46,18 +48,27 @@ final class Query implements \Stringable, \JsonSerializable
     {
         return $this->toString();
     }
-    public function matches(Document|string $document, EvaluationOptions $options = new EvaluationOptions()): bool
+    public function matches(Document|string $document, ?EvaluationOptions $options = null): bool
     {
         $document = is_string($document) ? Document::analyze($document) : $document;
-        $compiled = $this->compile($document->options);
-        return $document->tokens !== [] && (new BooleanEvaluator($document, $options))->matches($compiled);
+        return $this->prepare($document->options)->matches($document, $options);
     }
     /** @return list<Span> */
-    public function spans(Document|string $document, EvaluationOptions $options = new EvaluationOptions()): array
+    public function spans(Document|string $document, ?EvaluationOptions $options = null): array
     {
         $document = is_string($document) ? Document::analyze($document) : $document;
-        $compiled = $this->compile($document->options);
-        return $document->tokens === [] ? [] : (new Evaluator($document, $options))->evaluate($compiled, spanContext: true)->spans;
+        return $this->prepare($document->options)->spans($document, $options);
+    }
+    public function prepare(TokenizerOptions $options = new TokenizerOptions()): PreparedQuery
+    {
+        $key = $options->cacheKey();
+        if (!isset($this->prepared[$key])) {
+            if (count($this->prepared) >= 16) {
+                array_shift($this->prepared);
+            }
+            $this->prepared[$key] = new PreparedQuery($this->compile($options), $options);
+        }
+        return $this->prepared[$key];
     }
     public function compile(TokenizerOptions $options = new TokenizerOptions()): Node
     {
@@ -147,6 +158,7 @@ final class Query implements \Stringable, \JsonSerializable
         $this->source = $encoded;
         $this->root = TinQL::parse($this->source, $this->parserOptions)->ast();
         $this->compiled = [];
+        $this->prepared = [];
         $this->printed = null;
         $this->sourceVerified = false;
     }

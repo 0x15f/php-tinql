@@ -44,6 +44,11 @@ jobs:
           php -d opcache.enable_cli=1 -d opcache.memory_consumption=8 -d opcache.interned_strings_buffer=2 tests/opcache.php limited
           php -d opcache.enable_cli=1 -d opcache.max_file_size=1 tests/opcache.php json
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=86400 tests/opcache.php json
+      - name: Check compiled rule benchmark checksums
+        if: matrix.php == '8.4'
+        env:
+          TINQL_BENCH_ITERATIONS: '2000'
+        run: php -d opcache.enable_cli=1 benchmarks/rules.php
       - run: bash scripts/package-smoke.sh
   laravel:
     runs-on: ubuntu-latest
