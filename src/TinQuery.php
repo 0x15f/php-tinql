@@ -400,7 +400,7 @@ final class TinQuery implements Stringable
         if (in_array($root->kind, [Kind::Term, Kind::Wildcard], true) && $text === $root->data['text']) {
             return 1;
         }
-        if (($root->kind === Kind::MatchAll && $text === '*') || ($root->kind === Kind::Regex && str_starts_with($text, 'MATCHES')) || ($root->kind === Kind::Phrase && str_starts_with($text, '"') && self::flatLeaf($root))) {
+        if (($root->kind === Kind::MatchAll && $text === '*') || ($root->kind === Kind::Regex && self::groupStableRegex($text, $root)) || ($root->kind === Kind::Phrase && str_starts_with($text, '"') && self::flatLeaf($root))) {
             return 1;
         }
         if ($root->kind === Kind::Fuzzy && !str_contains($text, '(')) {
@@ -410,6 +410,24 @@ final class TinQuery implements Stringable
             return 3;
         }
         return null;
+    }
+
+    /** Regex scanning must leave the enclosing builder parenthesis as a separate token. */
+    private static function groupStableRegex(string $expression, Node $root): bool
+    {
+        $lexer = new \TinQL\Internal\Lexer('('.$expression.')');
+        try {
+            $open = $lexer->next();
+            $keyword = $lexer->next();
+            $pattern = $lexer->regex();
+            $close = $lexer->next();
+            $end = $lexer->next();
+            return $open->type === '(' && $keyword->type === 'MATCHES'
+                && $pattern->value === $root->data['pattern']
+                && $close->type === ')' && $end->type === 'EOF';
+        } catch (\TinQL\Exception\ParseException) {
+            return false;
+        }
     }
 
     private static function wrap(string|self $expression): string

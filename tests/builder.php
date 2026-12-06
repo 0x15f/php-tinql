@@ -159,6 +159,19 @@ foreach ([
     same($captureBuilderError(static fn () => TinQL::parse($source)), $captureBuilderError($operation), $source);
 }
 
+// A standalone regex can consume its enclosing delimiter when grouped by the builder.
+foreach (['\\(?<3', '\\(?P<3', '[0-9]+', '(?:red|gift)', '\\(', '[()]', '(?<name>red)'] as $pattern) {
+    $leaf = Q::matches($pattern);
+    foreach ([
+        [static fn () => $leaf->or(Q::term('gift')), '('.$leaf->toTin().') OR (gift)'],
+        [static fn () => Q::term('gift')->and($leaf), '(gift) AND ('.$leaf->toTin().')'],
+        [static fn () => $leaf->boost(2), '('.$leaf->toTin().')^2'],
+        [static fn () => $leaf->inFirstWords(2), '('.$leaf->toTin().') IN FIRST 2 WORDS'],
+    ] as [$operation, $source]) {
+        same(json_encode($captureBuilderError(static fn () => TinQL::parse($source))), json_encode($captureBuilderError($operation)), 'regex grouping '.$source);
+    }
+}
+
 $chain = Q::term('red');
 for ($i = 1; $i < 63; ++$i) {
     $chain = $chain->and('dress');
