@@ -168,7 +168,7 @@ $query->weights();          // normalized literal-term weights
 $query->weights($document); // includes dictionary expansion of patterns and ranges
 ```
 
-Weights accumulate repeated terms and boosts, excluding negative/filter-only branches. They are useful inputs for a caller's scoring system; this package does not implement BM25 or corpus scoring. Prefer canonical strings or versioned JSON for persistent caches. Native PHP serialization is also supported for trusted application caches.
+Weights accumulate repeated terms and boosts, excluding negative/filter-only branches. They are useful inputs for a caller's scoring system; this package does not implement BM25 or corpus scoring. Prefer versioned JSON or native PHP serialization for persistent caches. Plain strings from `toString()` are canonical, but expanding implicit operators can make them exceed the original source-byte limit; reparse them with an adequate explicit byte limit. Structured caches retain a validated source spelling when necessary. Native caches also preserve custom parser options and are for trusted application data.
 
 ## Errors and limits
 

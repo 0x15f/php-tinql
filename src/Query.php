@@ -11,8 +11,13 @@ final class Query implements \Stringable, \JsonSerializable
 {
     /** @var array<string, Node> */
     private array $compiled = [];
-    public function __construct(private readonly Node $root)
-    {
+    private ?string $printed = null;
+    private bool $sourceVerified = false;
+    public function __construct(
+        private readonly Node $root,
+        private readonly ParserOptions $parserOptions = new ParserOptions(),
+        private readonly ?string $source = null,
+    ) {
     }
     public function ast(): Node
     {
@@ -20,7 +25,22 @@ final class Query implements \Stringable, \JsonSerializable
     }
     public function toString(): string
     {
-        return $this->root->toString();
+        return $this->printed ??= $this->root->toString();
+    }
+    private function serializedQuery(): string
+    {
+        $canonical = $this->toString();
+        if (strlen($canonical) <= $this->parserOptions->maxQueryBytes || $this->source === null) {
+            return $canonical;
+        }
+        if (!$this->sourceVerified) {
+            $original = TinQL::parse($this->source, $this->parserOptions);
+            if (!$this->root->equals($original->ast())) {
+                throw new \InvalidArgumentException('Original source differs from the query AST.');
+            }
+            $this->sourceVerified = true;
+        }
+        return $this->source;
     }
     public function __toString(): string
     {
@@ -105,18 +125,29 @@ final class Query implements \Stringable, \JsonSerializable
     }
     public function jsonSerialize(): array
     {
-        return ['version' => 1, 'query' => $this->toString(), 'ast' => $this->root];
+        return ['version' => 1, 'query' => $this->serializedQuery(), 'implicitOperator' => $this->parserOptions->implicitOperator, 'ast' => $this->root];
     }
     public function __serialize(): array
     {
-        return ['query' => $this->toString()];
+        $encoded = $this->serializedQuery();
+        $key = $encoded === $this->toString() ? 'query' : 'source';
+        return [$key => $encoded, 'options' => get_object_vars($this->parserOptions)];
     }
     public function __unserialize(array $data): void
     {
-        if (!isset($data['query']) || !is_string($data['query'])) {
+        $encoded = $data['query'] ?? $data['source'] ?? null;
+        if (!is_string($encoded) || (isset($data['query']) && isset($data['source'])) || (isset($data['source']) && !isset($data['options']))) {
             throw new \InvalidArgumentException('Invalid serialized query.');
         }
-        $this->root = TinQL::parse($data['query'])->ast();
+        $options = $data['options'] ?? [];
+        if (!is_array($options) || array_diff(array_keys($options), ['implicitOperator', 'maxQueryBytes', 'maxDepth', 'maxNodes']) !== []) {
+            throw new \InvalidArgumentException('Invalid serialized parser options.');
+        }
+        $this->parserOptions = new ParserOptions(...$options);
+        $this->source = $encoded;
+        $this->root = TinQL::parse($this->source, $this->parserOptions)->ast();
         $this->compiled = [];
+        $this->printed = null;
+        $this->sourceVerified = false;
     }
 }
