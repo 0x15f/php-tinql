@@ -279,7 +279,7 @@ final class TinQuery implements Stringable
     {
         $query = $expression instanceof self ? $expression->query : TinQL::parse(self::wrap($expression));
         $rewrite = function (\TinQL\Ast\Node $node) use (&$rewrite): \TinQL\Ast\Node {
-            if ($node->kind === \TinQL\Ast\Kind::Term && str_contains($node->data['text'], ',')) {
+            if ($node->kind === \TinQL\Ast\Kind::Term && preg_match('/(?<![0-9]),|,(?![0-9])/', $node->data['text'])) {
                 return new \TinQL\Ast\Node(\TinQL\Ast\Kind::Phrase, ['slop' => 0], [new \TinQL\Ast\Node(\TinQL\Ast\Kind::Literal, ['text' => str_replace(['\\*', '\\?'], ['*', '?'], $node->data['text'])])]);
             }
             if (in_array($node->kind, [\TinQL\Ast\Kind::Fuzzy, \TinQL\Ast\Kind::Range], true)) {
