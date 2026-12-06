@@ -26,7 +26,7 @@ final class Lexer
         if ($offset < 0 || ($text[$offset] ?? '') !== ',') {
             return false;
         }
-        
+
         $next = $text[$offset + 1] ?? '';
         return $offset === 0 || $next === '' || !str_contains('0123456789', $text[$offset - 1]) || !str_contains('0123456789', $next);
     }
