@@ -29,6 +29,15 @@ final class Printer
             Kind::Position => $this->print($c[0], $p + 1) . ' IN ' . $d['mode'] . ' ' . ($d['mode'] === 'WORDS' ? $d['start'] . ' TO ' . $d['end'] : $d['value'] . ($d['percent'] ? '%' : ' WORDS')),
             Kind::Binary => $this->print($c[0], $p) . ' ' . $d['operator'] . (isset($d['distance']) ? '/' . $d['distance'] : '') . ' ' . $this->print($c[1], $p + 1),
         };
+        if (in_array($n->kind, [Kind::Term, Kind::Wildcard, Kind::Fuzzy, Kind::Range], true)) {
+            foreach (['text', 'lower', 'upper'] as $key) {
+                $value = $d[$key] ?? null;
+                if (is_string($value) && preg_match('/(?<![0-9]),|,(?![0-9])/', $value)) {
+                    $s = '('.$s.')';
+                    break;
+                }
+            }
+        }
         return $p < $parent ? '(' . $s . ')' : $s;
     }
     private function precedence(Node $n): int

@@ -255,7 +255,19 @@ final class Parser
             if ($this->current->type === 'EOF') {
                 $this->fail('closing ]');
             }
-            $items[] = $this->expression(1, false);
+            $item = $this->expression(1, false);
+            if ($item->kind === Kind::Term && preg_match('/(?<![0-9]),|,(?![0-9])/', $item->data['text'])) {
+                $parts = preg_split('/(?<![0-9]),|,(?![0-9])/', $item->data['text'], -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_OFFSET_CAPTURE);
+                if ($parts !== []) {
+                    foreach ($parts as [$text, $offset]) {
+                        $items[] = $this->node(Kind::Term, ['text' => $text], offset: $item->offset() + $offset);
+                    }
+                } else {
+                    $items[] = $item;
+                }
+            } else {
+                $items[] = $item;
+            }
             if ($this->current->type === ',') {
                 $this->advance();
             }

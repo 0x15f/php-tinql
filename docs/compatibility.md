@@ -58,3 +58,16 @@ Unicode properties and boundary rules are pinned to 16.0.0. The package passes t
 Snowball algorithms are pinned to the production-compatible versions described in [provenance](provenance.md). French and Russian use earlier official revisions for behavior that differs from newer Snowball releases. Stemming occurs before accent folding; pattern literals skip stemming.
 
 The API returns minimal spans and original offsets. It does not reproduce `tin.highlight`'s rendered output or its query-term witness selection. It does not implement indexes, SQL planning, BM25, or storage.
+
+### Commas inside grouped alternatives
+
+Production TIN1.0.6 treats a bare comma-bearing term in an alternatives list as
+separate alternatives, including when parentheses surround that term:
+`[(red,blue)]` behaves like `[red blue]`. The same applies to quorum lists.
+A comma between two ASCII digits stays part of the term, as in `1,000`.
+When the comma-bearing term is part of a larger expression or carries a boost,
+it retains its literal term meaning: `[(red,blue)^2]` requires the analyzed
+phrase `red blue`. The canonical printer retains parentheses around these
+atoms so writing and reparsing the query preserves that distinction. Empty
+comma pieces are ignored; a comma-only operand still matches no terms.
+These cases are covered by 171 independently authored production comparisons.

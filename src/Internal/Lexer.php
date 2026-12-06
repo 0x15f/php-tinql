@@ -11,6 +11,8 @@ final class Lexer
     private int $i = 0;
     private int $brackets = 0;
     private int $parens = 0;
+    /** @var list<int> Parenthesis depth at each alternatives opening. */
+    private array $listParens = [];
     public function __construct(private readonly string $input, private readonly int $base = 0)
     {
     }
@@ -33,9 +35,11 @@ final class Lexer
             ++$this->i;
             if ($c === '[') {
                 ++$this->brackets;
+                $this->listParens[] = $this->parens;
             }
             if ($c === ']') {
                 --$this->brackets;
+                array_pop($this->listParens);
             }
             if ($c === '(') {
                 ++$this->parens;
@@ -45,7 +49,7 @@ final class Lexer
             }
             return $this->token($c, $c, $start);
         }
-        if ($c === ',' && $this->brackets > 0) {
+        if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1]) {
             ++$this->i;
             return $this->token(',', ',', $start);
         }
@@ -72,7 +76,7 @@ final class Lexer
             if (str_contains('()[]"~^', $c) || preg_match('/\G\s/u', $this->input, $m, 0, $this->i)) {
                 break;
             }
-            if ($c === ',' && $this->brackets > 0 && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) {
+            if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1] && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) {
                 break;
             }
             ++$this->i;
