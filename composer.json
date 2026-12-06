@@ -32,6 +32,7 @@
       "@php tests/unicode.php",
       "@php tests/opcache.php",
       "@php tests/regex.php",
+      "@php tests/regex-expansion.php",
       "@php tests/regex-budget.php",
       "@php tests/optimization.php",
       "@php tests/examples.php",
