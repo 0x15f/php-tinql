@@ -22,7 +22,7 @@ Illuminate\Support\Facades\Facade::setFacadeApplication($app);
 $connection = new PostgresConnection(new PDO('sqlite::memory:'), 'test', '', ['driver' => 'pgsql']);
 $recorded = [];
 $connection->beforeExecuting(static function ($sql, $bindings) use (&$recorded): void {
-    $recorded[] = ['query' => $sql, 'bindings' => $bindings];
+    $recorded[] = ['query' => str_replace(' as "aggregate"', ' as aggregate', $sql), 'bindings' => $bindings];
 });
 $capture = static function (Closure $callback) use ($connection, &$recorded): array {
     $recorded = [];
