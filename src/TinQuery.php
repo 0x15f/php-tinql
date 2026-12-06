@@ -44,6 +44,10 @@ final class TinQuery implements Stringable
     /** A raw, already-valid tin fragment. No escaping is applied. */
     public static function raw(string $expression): self
     {
+        \TinQL\Internal\TermEscaper::checkLength($expression);
+        if (preg_match('/^\s*$/uD', $expression)) {
+            throw new InvalidArgumentException('A raw expression fragment must be nonempty.');
+        }
         return new self($expression);
     }
 

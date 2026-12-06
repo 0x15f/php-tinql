@@ -15,7 +15,7 @@ foreach (json_decode(file_get_contents(__DIR__ . '/corpus.json'), true, flags: J
     $checks += 4;
 }
 $errors = [
-    ['', 'Expected', 0], ['[]', 'EmptyAlternatives', 0], ['""', 'EmptyPhrase', 0],
+    ['[]', 'EmptyAlternatives', 0], ['""', 'EmptyPhrase', 0],
     ['tea^10001', 'BoostOutOfRange', 4], ['tea^1e5', 'BoostOutOfRange', 4], ['tea^ 2', 'Expected', 5], ['tea ^2', 'Expected', 4],
     ['tea~4294967296', 'NumberOutOfRange', 4], ['x THEN/4294967296 y', 'NumberOutOfRange', 7], ['ban* TO cat', 'WildcardInRangeBound', 0],
     ['AT', 'Expected', 2], ['ALL', 'Expected', 3], ['ENCLOSED', 'Expected', 0], ['tea IN bar', 'Expected', 10],

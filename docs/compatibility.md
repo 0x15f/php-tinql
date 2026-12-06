@@ -39,6 +39,15 @@ atoms so writing and reparsing the query preserves that distinction. Empty
 comma pieces are ignored; a comma-only operand still matches no terms.
 These cases are covered by 183 independently authored production comparisons.
 
+### Empty queries
+
+Empty or whitespace-only source is a valid no-match query in production TIN.
+The parser represents it as an alternatives root with no children and prints
+an empty canonical string. It matches no document, emits no spans, and has no
+weights. Explicit empty lists, quoted phrases, and parenthesized expression
+fragments remain syntax errors. The search-text compiler’s blank-to-`*` rule
+is a separate search-box policy; raw mode preserves TIN’s no-match behavior.
+
 ## Regex
 
 The independent regex parser implements the public Rust regex dialect, including scoped flags `i m s R U u x`, named groups, Unicode properties/scripts/ages, simple case folding, shorthand complements, word-boundary variants, hexadecimal escapes, lazy repetition, and class union/intersection/difference/symmetric difference. Captures are accepted but are not exposed by a Boolean text matcher. Matching is anchored around the complete raw pattern, as TIN does.
