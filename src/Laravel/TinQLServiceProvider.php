@@ -27,6 +27,6 @@ final class TinQLServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->publishes([dirname(__DIR__, 2).'/config/tinql.php' => $this->app->configPath('tinql.php')], 'tinql-config');
-        DatabaseMacros::register($this->app);
+        DatabaseMacros::register();
     }
 }

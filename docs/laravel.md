@@ -74,7 +74,8 @@ $articles = Article::query()
 ```
 
 `selectTinScore(as = 'score', ctid = 'ctid')` adds
-`tin.score("ctid") as "score"`. `orderByTinScore(direction = 'desc', ctid = 'ctid')`
+`tin.score("ctid") as "score"`, retaining the default `*` projection when no
+columns were selected. `orderByTinScore(direction = 'desc', ctid = 'ctid')`
 orders by the same score expression. Directions are `asc` or `desc`,
 case-insensitive. Qualify the `ctid` argument for joined or aliased tables:
 

@@ -46,7 +46,7 @@ try {
     same('select "id", tin.score("ctid") as "score" from "articles" where "content" ==> ? order by tin.score("ctid") desc, "id" asc limit 10', $query->toSql());
     same(['beer OR wine'], $query->getBindings());
     $query = $db->table('articles as a')->selectTinScore('relevance', 'a.ctid')->orderByTinScore('asc', 'a.ctid');
-    same('select tin.score("a"."ctid") as "relevance" from "articles" as "a" order by tin.score("a"."ctid") asc', $query->toSql());
+    same('select *, tin.score("a"."ctid") as "relevance" from "articles" as "a" order by tin.score("a"."ctid") asc', $query->toSql());
     fails(fn () => $db->table('articles')->orderByTinScore('desc; drop table articles'), InvalidArgumentException::class);
     fails(fn () => $db->table('articles')->whereTin('content', 'beer', 'and 1=1'), InvalidArgumentException::class);
     fails(fn () => $db->connection('sqlite')->table('articles')->whereTin('content', 'beer'), LogicException::class);
@@ -57,7 +57,7 @@ try {
     };
     $eloquent = $model->newQuery()->whereTin('content', TinQuery::term('beer'))->orWhereTin('title', 'wine')->selectTinScore()->orderByTinScore();
     same(['beer', 'wine'], $eloquent->getBindings());
-    same('select tin.score("ctid") as "score" from "articles" where "content" ==> ? or "title" ==> ? order by tin.score("ctid") desc', $eloquent->toSql());
+    same('select *, tin.score("ctid") as "score" from "articles" where "content" ==> ? or "title" ==> ? order by tin.score("ctid") desc', $eloquent->toSql());
     $grouped = $model->newQuery()->where(fn ($q) => $q->whereTin('content', 'beer')->orWhereTin('content', 'wine'))->where('published', true);
     same('select * from "articles" where ("content" ==> ? or "content" ==> ?) and "published" = ?', $grouped->toSql());
     same(['beer', 'wine', true], $grouped->getBindings());
@@ -72,6 +72,16 @@ try {
     fails(fn () => $db->table('articles')->whereTin('content', 'beer'), InvalidArgumentException::class);
     $app['config']->set('tinql.default_mode', 'terms');
     $app->forgetInstance(TinQueryCompiler::class);
+    $settings = $app['config']->all();
+    $settings['tinql']['default_mode'] = 'phrase';
+    $app->flush();
+    $app = new Application($directory);
+    $app->instance('config', new Repository($settings));
+    $app->registerConfiguredProviders();
+    $app->boot();
+    $db = $app->make('db');
+    same(['"red shoes"', '"blue shoes"'], $db->table('articles')->whereTin('content', 'red shoes')->orWhereTin('content', 'blue shoes')->getBindings(), 'new application without flushing macros');
+
     $existing = static fn () => 'existing';
     Builder::macro('whereTin', $existing);
     (new TinQLServiceProvider($app))->boot();

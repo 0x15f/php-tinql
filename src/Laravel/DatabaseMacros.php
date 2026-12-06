@@ -4,31 +4,31 @@ declare(strict_types=1);
 
 namespace TinQL\Laravel;
 
-use Illuminate\Contracts\Container\Container;
+use Illuminate\Container\Container;
 use Illuminate\Database\Query\Builder;
 use TinQL\{Query, TinQuery, TinQueryCompiler};
 
 /** Bound TIN predicates and score expressions for Query Builder and Eloquent. */
 final class DatabaseMacros
 {
-    public static function register(Container $app): void
+    public static function register(): void
     {
         if (!Builder::hasMacro('whereTin')) {
-            Builder::macro('whereTin', function (string $column, string|TinQuery|Query $query, string $boolean = 'and') use ($app): Builder {
+            Builder::macro('whereTin', function (string $column, string|TinQuery|Query $query, string $boolean = 'and'): Builder {
                 /** @var Builder $this */
                 DatabaseMacros::postgres($this);
                 if (!in_array($boolean, ['and', 'or'], true)) {
                     throw new \InvalidArgumentException('Boolean must be and or or.');
                 }
-                $tin = is_string($query) ? $app->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
+                $tin = is_string($query) ? Container::getInstance()->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
                 return $this->whereRaw($this->getGrammar()->wrap($column).' ==> ?', [$tin], $boolean);
             });
         }
         if (!Builder::hasMacro('orWhereTin')) {
-            Builder::macro('orWhereTin', function (string $column, string|TinQuery|Query $query) use ($app): Builder {
+            Builder::macro('orWhereTin', function (string $column, string|TinQuery|Query $query): Builder {
                 /** @var Builder $this */
                 DatabaseMacros::postgres($this);
-                $tin = is_string($query) ? $app->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
+                $tin = is_string($query) ? Container::getInstance()->make(TinQueryCompiler::class)->compileString($query) : (string) $query;
                 return $this->whereRaw($this->getGrammar()->wrap($column).' ==> ?', [$tin], 'or');
             });
         }
@@ -36,6 +36,9 @@ final class DatabaseMacros
             Builder::macro('selectTinScore', function (string $as = 'score', string $ctid = 'ctid'): Builder {
                 /** @var Builder $this */
                 DatabaseMacros::postgres($this);
+                if ($this->columns === null) {
+                    $this->select('*');
+                }
                 return $this->selectRaw('tin.score('.$this->getGrammar()->wrap($ctid).') as '.$this->getGrammar()->wrap($as));
             });
         }
