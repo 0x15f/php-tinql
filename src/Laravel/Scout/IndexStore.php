@@ -11,11 +11,6 @@ use Illuminate\Database\Query\Grammars\PostgresGrammar;
 final class IndexStore
 {
     private const OWNER = '0x15f/php-tinql:scout:v1';
-    /** @var array<string, true> */
-    private array $verified = [];
-    /** @var ?\WeakReference<\PDO> */
-    private ?\WeakReference $verifiedConnection = null;
-
     public function __construct(public readonly Connection $connection, private readonly string $prefix = 'tinql_', private readonly bool $autoCreate = true)
     {
         if (!$connection->getQueryGrammar() instanceof PostgresGrammar) {
@@ -52,27 +47,24 @@ final class IndexStore
 
     public function ensure(string $name): void
     {
-        $pdo = $this->connection->getPdo();
-        if ($this->verifiedConnection?->get() !== $pdo) {
-            $this->verified = [];
-            $this->verifiedConnection = \WeakReference::create($pdo);
-        }
-        $table = $this->qualified($this->table($name));
-        $cacheKey = $this->connection->getQueryGrammar()->wrapTable($table);
-        if (!isset($this->verified[$cacheKey])) {
-            if (!$this->owned($table)) {
-                if (!$this->autoCreate) {
-                    throw new \LogicException('Create the Scout index before importing when auto_create is disabled.');
-                }
-                $this->create($name);
+        if (!$this->owned($this->table($name))) {
+            if (!$this->autoCreate) {
+                throw new \LogicException('Create the Scout index before importing when auto_create is disabled.');
             }
-            if ($this->connection->transactionLevel() === 0) {
-                if (count($this->verified) >= 128) {
-                    array_shift($this->verified);
-                }
-                $this->verified[$cacheKey] = true;
-            }
+            $this->create($name);
         }
+    }
+
+    public function available(string $name): bool
+    {
+        // Pretend mode compiles SQL without consulting the database catalog.
+        if ($this->connection->pretending() || $this->owned($this->table($name))) {
+            return true;
+        }
+        if (!$this->autoCreate) {
+            throw new \LogicException('Create the Scout index before searching when auto_create is disabled.');
+        }
+        return false;
     }
 
     public function create(string $name): void
@@ -101,7 +93,6 @@ final class IndexStore
                 $this->connection->statement('DROP TABLE '.$this->connection->getQueryGrammar()->wrapTable($table));
             }
         });
-        unset($this->verified[$this->connection->getQueryGrammar()->wrapTable($table)]);
     }
 
     public function clear(string $name): void

@@ -16,6 +16,8 @@ interface SearchableModel
 
     public function searchableAs(): string;
 
+    public function indexableAs(): string;
+
     /** @return array<string, mixed> */
     public function toSearchableArray(): array;
 

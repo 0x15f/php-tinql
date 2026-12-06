@@ -2,7 +2,8 @@
 
 The same package includes an optional Scout 10/11 driver for Laravel 12/13.
 Scout uses dedicated PostgreSQL tables built from `toSearchableArray()`, so
-searchable data can differ from your model’s original columns.
+searchable data can differ from your model’s original columns. Writes use
+`indexableAs()`; reads use `searchableAs()` or `within()`.
 
 ```sh
 composer require 0x15f/php-tinql laravel/scout
@@ -18,7 +19,10 @@ php artisan scout:import "App\Models\Article"
 `TinQLScoutServiceProvider` is discovered separately from the Eloquent provider
 and does nothing when Scout is absent. Standalone PHP users need neither Laravel
 nor Scout. The configured database connection must already have the TIN
-extension. The driver never creates extensions or changes model tables.
+extension. The driver never creates extensions or changes model tables. In
+auto-create mode, a missing index returns empty search results without DDL; with
+`auto_create=false`, provision it first. Index ownership is checked against the
+current database relation on each operation, including long-running workers.
 
 ## Index and search
 
@@ -54,11 +58,14 @@ nothing, while empty `whereNotIn()` adds no restriction.
 
 `get()` and `cursor()` preserve index ranking when hydrating original models.
 Ordinary cursor hydration fetches at most 250 models per batch. A model query
-callback or custom global scope uses one global hydration query so limits,
+callback or custom global scope uses one global hydration query over the current engine hit set, so limits,
 offsets, grouping, and selection keep their native meaning; that path can
 materialize all selected models before yielding. The standard soft-delete scope
 keeps the batched path. The raw index result is materialized in either case, so
-use `take()` or pagination to bound memory use.
+use `take()` or pagination to bound memory use. Scout paginates index hits before
+applying model callbacks and scopes. Model filters or offsets can therefore
+shrink a page without changing its index total, just as with Scout’s other
+external engines. Use Scout’s `where()` methods for paginated search filters.
 
 ```php
 $result = Article::search('beer')->take(20)->raw();
@@ -106,16 +113,15 @@ Publish `config/tinql.php` with `php artisan vendor:publish --tag=tinql-config`:
 ```
 
 Each index uses `scout_key varchar(255)`, `content text`, and `document jsonb`.
-Physical names are prefixed versions of `searchableAs()`; for example `articles`
+Physical names are prefixed versions of the logical index name; for example `articles`
 becomes `tinql_articles`. Logical index names may be schema-qualified and must
 use PostgreSQL identifiers made from letters, digits, and underscores. The
 63-byte physical table limit includes Laravel’s connection-level table prefix.
 `within()` selects another logical index using the same prefix.
 
 Creation is transactional and serialized per physical table. Lifecycle commands
-refuse tables without the driver’s ownership marker. A bounded creation cache
-is invalidated when the PDO connection or resolved namespace changes and never
-remembers creation from an uncommitted outer transaction.
+refuse tables without the driver’s ownership marker. Each operation checks the current relation’s ownership. Workers therefore see
+indexes dropped or recreated by another process.
 
 For migration-managed deployments, set `auto_create` to `false` and create the
 index before importing:

@@ -31,7 +31,7 @@ final class TinEngine extends Engine
         $empty = [];
         foreach ($models as $model) {
             $model = $this->searchable($model);
-            $name = $model->searchableAs();
+            $name = $model->indexableAs();
             $this->modelTable($model, $name);
             $key = $this->key($model);
             $searchable = $model->toSearchableArray();
@@ -76,7 +76,7 @@ final class TinEngine extends Engine
         $groups = [];
         foreach ($models as $model) {
             $model = $this->searchable($model);
-            $name = $model->searchableAs();
+            $name = $model->indexableAs();
             $this->modelTable($model, $name);
             $groups[$name][] = $this->key($model);
         }
@@ -127,6 +127,9 @@ final class TinEngine extends Engine
             if ($result !== null && $result !== $query) {
                 throw new \InvalidArgumentException('Scout callbacks must modify the supplied index query or return it.');
             }
+        }
+        if (!$this->store->available($name)) {
+            return ['hits' => [], 'total' => 0];
         }
         $total = (clone $query)->count();
         $query->select(['scout_key', 'document']);
@@ -274,7 +277,7 @@ final class TinEngine extends Engine
     public function flush($model): void
     {
         $model = $this->searchable($model);
-        $name = $model->searchableAs();
+        $name = $model->indexableAs();
         $this->modelTable($model, $name);
         $this->store->clear($name);
     }

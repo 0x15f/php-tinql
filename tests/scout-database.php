@@ -24,6 +24,13 @@ class TinQLScoutArticle extends Model
         return $this->skipSearch ? [] : ['title' => $this->title, 'body' => $this->body, 'price' => $this->price, 'active' => $this->active, 'tag' => $this->tag, 'nullable' => $this->nullable];
     }
 }
+class TinQLScoutRebuildArticle extends TinQLScoutArticle
+{
+    public function indexableAs(): string
+    {
+        return 'scout_rebuild';
+    }
+}
 class TinQLScoutTokenlessArticle extends TinQLScoutArticle
 {
     public function toSearchableArray(): array
@@ -67,6 +74,25 @@ $connection->beginTransaction();
 try {
     $connection->statement('CREATE TEMP TABLE scout_articles (id bigint PRIMARY KEY, title text, body text, price int, active boolean, tag text, nullable text, deleted_at timestamp)');
     $connection->statement('CREATE TEMP TABLE scout_uuid_articles (id varchar(36) PRIMARY KEY, title text, body text, price int, active boolean, tag text, nullable text, deleted_at timestamp)');
+    same([], TinQLScoutArticle::search('beer')->get()->all(), 'empty import needs no index DDL on search');
+    same(0, TinQLScoutArticle::search('beer')->paginate(20)->total());
+    $unprovisioned = new \TinQL\Laravel\Scout\TinEngine(new IndexStore($connection, 'tinql_', false), new \TinQL\TinQueryCompiler());
+    fails(fn () => $unprovisioned->search(new Builder(new TinQLScoutArticle(), 'beer')), LogicException::class);
+    $rebuild = new TinQLScoutRebuildArticle(['id' => 888, 'title' => 'rebuild', 'body' => 'beer']);
+    $engine->update(new \Illuminate\Database\Eloquent\Collection([$rebuild]));
+    same(1, $connection->table('tinql_scout_rebuild')->count());
+    $engine->delete(new \Illuminate\Database\Eloquent\Collection([$rebuild]));
+    same(0, $connection->table('tinql_scout_rebuild')->count());
+    $engine->update(new \Illuminate\Database\Eloquent\Collection([$rebuild]));
+    $engine->flush($rebuild);
+    same(0, $connection->table('tinql_scout_rebuild')->count());
+    // A second store invalidates the first store's previously observed relation.
+    $storeA = new IndexStore($connection);
+    $storeB = new IndexStore($connection);
+    $storeA->ensure('recreated');
+    $storeB->drop('recreated');
+    $storeA->ensure('recreated');
+    same(0, $connection->table('tinql_recreated')->count());
     $a = TinQLScoutArticle::create(['id' => 42, 'title' => 'One', 'body' => 'craft beer', 'price' => 2, 'active' => true, 'tag' => 'a']);
     $b = TinQLScoutArticle::create(['id' => 7, 'title' => 'Two', 'body' => 'craft local beer', 'price' => 10, 'active' => false, 'tag' => 'b', 'nullable' => 'set']);
     $c = TinQLScoutArticle::create(['id' => 99, 'title' => 'Three', 'body' => 'wine', 'price' => 1, 'active' => true, 'tag' => 'a']);
@@ -158,6 +184,7 @@ try {
     same(1, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->limit(1))->get()->count(), 'model callback limit applies globally');
     same(1, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->limit(1))->cursor()->count());
     same([1250], TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->orderBy('id')->offset(250)->limit(1))->get()->pluck('id')->all());
+    same(0, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->orderBy('id')->offset(250)->limit(1))->paginate(20)->count(), 'native Scout callbacks apply after index pagination');
     same(1, TinQLScoutLimitedArticle::search('batchword')->get()->count(), 'global scope limit applies globally');
     same(1, TinQLScoutLimitedArticle::search('batchword')->cursor()->count());
 
@@ -174,4 +201,20 @@ try {
     $connection->rollBack();
     Model::unsetConnectionResolver();
     $fixture->close();
+}
+
+// Separate committed sessions reproduce a worker observing an external drop.
+$connections = [];
+foreach ([0, 1] as $i) {
+    $connections[$i] = new \Illuminate\Database\PostgresConnection(new PDO($dsn, getenv('TINQL_REFERENCE_USER') ?: 'postgres', getenv('TINQL_REFERENCE_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]), 'postgres');
+}
+$worker = new IndexStore($connections[0]);
+$command = new IndexStore($connections[1]);
+try {
+    $worker->ensure('worker_recreated');
+    $command->drop('worker_recreated');
+    $worker->ensure('worker_recreated');
+    same(0, $connections[0]->table('tinql_worker_recreated')->count(), 'worker recreates an index dropped by another session');
+} finally {
+    $command->drop('worker_recreated');
 }

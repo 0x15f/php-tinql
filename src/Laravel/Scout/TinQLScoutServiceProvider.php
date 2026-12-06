@@ -19,7 +19,7 @@ final class TinQLScoutServiceProvider extends ServiceProvider
         }
         $this->app->register(TinQLServiceProvider::class);
         $this->callAfterResolving(EngineManager::class, static function (EngineManager $manager): void {
-            $manager->extend('tinql', static function (Container $app): TinEngine {
+            $manager->extend('tinql', function (Container $app): TinEngine {
                 $config = $app->make('config');
                 $settings = $config->get('tinql.scout', []);
                 $connection = $app->make('db')->connection($settings['connection'] ?? null);
