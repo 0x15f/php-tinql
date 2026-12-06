@@ -11,4 +11,16 @@ foreach ($fixture['cases'] as $case) {
     same($case['expected'], $query->matches($case['document']), $case['query'].' against '.$case['document']);
     same(true, $query->ast()->equals(TinQL::parse($query->toString())->ast()), 'canonical roundtrip: '.$case['query']);
 }
+$options = new \TinQL\ParserOptions(maxDepth: 1);
+$query = TinQL::parse('red,blue', $options);
+same(true, $query->ast()->equals(TinQL::fromJson(json_encode($query, JSON_THROW_ON_ERROR), $options)->ast()), 'depth-one JSON roundtrip');
+same(true, TinQL::parse('[(red,blue)]', new \TinQL\ParserOptions(maxNodes: 3))->ast()->equals(TinQL::parse('[red blue]')->ast()), 'count retained AST nodes');
+foreach (['OR', 'AND', 'MATCHES', 'OR-blue', 'IN', 'ALL'] as $keyword) {
+    $query = TinQL::parse('ALL OF [(red,'.$keyword.',blue)]');
+    $native = unserialize(serialize($query));
+    $json = TinQL::fromJson(json_encode($query, JSON_THROW_ON_ERROR));
+    same(true, $query->ast()->equals($native->ast()), $keyword.' native AST');
+    same(true, $query->ast()->equals($json->ast()), $keyword.' JSON AST');
+    same($query->matches('red'), $native->matches('red'), $keyword.' native matching');
+}
 echo count($fixture['cases'])." production grouped-comma comparisons and roundtrips passed.\n";

@@ -37,7 +37,7 @@ it retains its literal term meaning: `[(red,blue)^2]` requires the analyzed
 phrase `red blue`. The canonical printer retains parentheses around these
 atoms so writing and reparsing the query preserves that distinction. Empty
 comma pieces are ignored; a comma-only operand still matches no terms.
-These cases are covered by 171 independently authored production comparisons.
+These cases are covered by 183 independently authored production comparisons.
 
 ## Regex
 

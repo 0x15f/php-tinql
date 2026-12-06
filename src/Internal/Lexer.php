@@ -8,6 +8,7 @@ use TinQL\Exception\{ParseException, ErrorKind};
 
 final class Lexer
 {
+    private const KEYWORD_PATTERN = '(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)\b';
     private int $i = 0;
     private int $brackets = 0;
     private int $parens = 0;
@@ -15,6 +16,10 @@ final class Lexer
     private array $listParens = [];
     public function __construct(private readonly string $input, private readonly int $base = 0)
     {
+    }
+    public static function startsWithKeyword(string $text): bool
+    {
+        return (bool) preg_match('/^'.self::KEYWORD_PATTERN.'/u', $text);
     }
     public function next(): Lexeme
     {
@@ -67,7 +72,7 @@ final class Lexer
             }
             throw new ParseException(ErrorKind::Expected, $this->base + $n, 'closing quote');
         }
-        if (preg_match('/\G(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)\b/u', $this->input, $m, 0, $start)) {
+        if (preg_match('/\G'.self::KEYWORD_PATTERN.'/u', $this->input, $m, 0, $start)) {
             $this->i += strlen($m[0]);
             return $this->token($m[0], $m[0], $start);
         }

@@ -259,6 +259,7 @@ final class Parser
             if ($item->kind === Kind::Term && preg_match('/(?<![0-9]),|,(?![0-9])/', $item->data['text'])) {
                 $parts = preg_split('/(?<![0-9]),|,(?![0-9])/', $item->data['text'], -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_OFFSET_CAPTURE);
                 if ($parts !== []) {
+                    --$this->nodes;
                     foreach ($parts as [$text, $offset]) {
                         $items[] = $this->node(Kind::Term, ['text' => $text], offset: $item->offset() + $offset);
                     }

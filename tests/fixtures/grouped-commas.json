@@ -857,6 +857,66 @@
       "query": "AT LEAST 0 OF [(,,,)]",
       "document": "",
       "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red OR blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red OR blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red or blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red or blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red OR-blue blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red OR-blue blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "blue",
+      "expected": false
     }
   ]
 }
