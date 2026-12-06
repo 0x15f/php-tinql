@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0](https://github.com/0x15f/php-tinql/compare/v1.0.1...v1.1.0) (2026-12-06)
+
+
+### Features
+
+* **builder:** add immutable fluent TinQL queries ([#27](https://github.com/0x15f/php-tinql/issues/27)) ([92b08a7](https://github.com/0x15f/php-tinql/commit/92b08a74d375372591ce2d2c5ab0ed68cc30dc7b))
+* **laravel:** add optional Eloquent and query builder integration ([#31](https://github.com/0x15f/php-tinql/issues/31)) ([fca66c5](https://github.com/0x15f/php-tinql/commit/fca66c520d2f89e153536923c889325627756f3d))
+
+
+### Bug Fixes
+
+* **parser:** match TIN grouped comma alternatives ([#33](https://github.com/0x15f/php-tinql/issues/33)) ([82a6274](https://github.com/0x15f/php-tinql/commit/82a627428182920f88254ec7968667c84700e7b2))
+* **printer:** preserve boost precision across PHP settings ([#30](https://github.com/0x15f/php-tinql/issues/30)) ([3a45e15](https://github.com/0x15f/php-tinql/commit/3a45e15376632415eeab636a4fcaf3c7e168375f))
+* **regex:** enforce aggregate matching budgets ([#17](https://github.com/0x15f/php-tinql/issues/17)) ([b92b339](https://github.com/0x15f/php-tinql/commit/b92b33913efbd3e6d3f5c82384afbaf4c7fdf510))
+* **tokenizer:** stream long Unicode token offsets ([#16](https://github.com/0x15f/php-tinql/issues/16)) ([dba9da5](https://github.com/0x15f/php-tinql/commit/dba9da5879eca707efe9a138e51a39d8a4f55932))
+
 ## 1.0.1 — 2026-12-05
 
 - Reuse classification, normalization, and stemming for recurring source pieces with a bounded per-document cache; preserve every occurrence's positions and original offsets (#7).
