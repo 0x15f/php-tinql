@@ -106,3 +106,86 @@ fclose($pipes[2]);
 same(0, proc_close($process), $errors);
 same('precise', $output);
 echo "Fluent builder composition, literal safety, execution, and text compilation passed.\n";
+
+// The standalone parser is the construction oracle, including original-source
+// byte offsets (not just structural equality or runtime Boolean results).
+$offsets = static function (\TinQL\Ast\Node $node) use (&$offsets): array {
+    return [$node->kind->value, $node->offset(), array_map($offsets, $node->children)];
+};
+$checkBuilder = static function (Q $builder) use ($offsets): void {
+    $query = $builder->toQuery();
+    $parsed = TinQL::parse($builder->toTin());
+    same(true, $parsed->ast()->equals($query->ast()), $builder->toTin());
+    same($offsets($parsed->ast()), $offsets($query->ast()), $builder->toTin().' offsets');
+    same($query, $builder->toQuery(), 'cached executable');
+    foreach (['red dress size 10', '漢字 blue red', 'red red dress', 'unrelated'] as $text) {
+        same($parsed->matches($text), $query->matches($text));
+        same(json_encode($parsed->spans($text)), json_encode($query->spans($text)));
+    }
+};
+foreach ([Q::term('red'), Q::phrase('漢字 dress'), Q::wildcard('red*'), Q::matches('[0-9]+'), Q::fuzzy('dress'), Q::anyOf(['red', 'blue']), Q::atLeast(1, ['red', 'blue']), Q::raw('((red OR blue))'), Q::raw('red,blue')] as $leaf) {
+    foreach (['and', 'or', 'andNot', 'encloses', 'notEncloses', 'enclosedBy', 'notEnclosedBy', 'overlapping', 'notOverlapping', 'before', 'after'] as $operation) {
+        $checkBuilder($leaf->$operation(Q::term('dress')));
+    }
+    $checkBuilder($leaf->then(2, Q::matches('[0-9]+'))->near(3, 'dress')->inFirstWords(6)->boost(0.25));
+}
+$shared = Q::phrase('漢字 dress');
+$checkBuilder($shared->and($shared)->or($shared));
+$checkBuilder(Q::term('red')->and('blue) OR (dress'));
+
+$captureBuilderError = static function (callable $operation): array {
+    try {
+        $result = $operation();
+        return ['ok', $result instanceof Q ? $result->toQuery()->ast()->jsonSerialize() : $result->ast()->jsonSerialize()];
+    } catch (\TinQL\Exception\ParseException $error) {
+        return [$error::class, $error->kind->value, $error->offset, $error->detail];
+    } catch (\TinQL\Exception\LimitException $error) {
+        return [$error::class, $error->getMessage()];
+    }
+};
+foreach (['', ' ', 'OR', 'blue OR', '(blue', 'blue]', 'MATCHES [', "\xff", 'a TO ?', 'blue) OR (dress'] as $raw) {
+    $source = '(red) AND ('.$raw.')';
+    $built = $captureBuilderError(static fn () => Q::term('red')->and($raw));
+    $parsed = $captureBuilderError(static fn () => TinQL::parse($source));
+    same(json_encode($parsed), json_encode($built), 'raw construction '.$source);
+}
+foreach ([
+    [static fn () => Q::all()->within(2), '(*) WITHIN 2'],
+    [static fn () => Q::all()->near(2, 'red'), '(*) NEAR/2 (red)'],
+    [static fn () => Q::term('red')->within(-1), '(red) WITHIN -1'],
+    [static fn () => Q::term('red')->inWords(1, 4294967296), '(red) IN WORDS 1 TO 4294967296'],
+    [static fn () => Q::term('red')->then(-1, 'blue OR'), '(red) THEN/-1 (blue OR)'],
+] as [$operation, $source]) {
+    same($captureBuilderError(static fn () => TinQL::parse($source)), $captureBuilderError($operation), $source);
+}
+
+$chain = Q::term('red');
+for ($i = 1; $i < 63; ++$i) {
+    $chain = $chain->and('dress');
+}
+$checkBuilder($chain);
+fails(fn () => $chain->and('dress'), \TinQL\Exception\LimitException::class);
+$right = Q::term('red');
+for ($i = 0; $i < 31; ++$i) {
+    $right = Q::term('dress')->and($right);
+}
+$checkBuilder($right);
+fails(fn () => Q::term('dress')->and($right), \TinQL\Exception\LimitException::class);
+$bigList = Q::anyOf(array_fill(0, 4094, 'red'))->boost(1);
+$checkBuilder($bigList);
+fails(fn () => $bigList->boost(1), \TinQL\Exception\LimitException::class);
+// Minimum parsing creates a transient alternatives node as well as its root.
+$minimum = Q::allOf(array_fill(0, 4093, 'red'))->boost(1);
+$checkBuilder($minimum);
+fails(fn () => $minimum->boost(1), \TinQL\Exception\LimitException::class);
+$long = Q::term(str_repeat('a', 65000));
+for ($i = 0; $i < 53; ++$i) {
+    $long = $long->and('b');
+}
+same(65530, strlen($long->toTin()));
+fails(fn () => $long->and('b'), \TinQL\Exception\LimitException::class);
+// Compilation errors retain their byte offsets after deferred materialization.
+$badFuzzy = Q::term('漢字')->and(Q::fuzzy('lengthy', 1));
+$doc = \TinQL\Document::analyze('lengthy', new \TinQL\TokenizerOptions(maxTokenBytes: 4));
+same($captureBuilderError(static fn () => TinQL::parse($badFuzzy->toTin())->matches($doc)), $captureBuilderError(static fn () => $badFuzzy->toQuery()->matches($doc)));
+echo "AST-backed immutable construction preserves parser bounds, raw contexts and source offsets.\n";
