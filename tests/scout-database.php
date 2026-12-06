@@ -31,6 +31,13 @@ class TinQLScoutTokenlessArticle extends TinQLScoutArticle
         return ['body' => '---'];
     }
 }
+class TinQLScoutLimitedArticle extends TinQLScoutArticle
+{
+    protected static function booted(): void
+    {
+        static::addGlobalScope('one', static fn ($query) => $query->limit(1));
+    }
+}
 class TinQLScoutUuidArticle extends TinQLScoutArticle
 {
     protected $table = 'scout_uuid_articles';
@@ -147,6 +154,12 @@ try {
     same(1, $hydrationQueries, 'first yield hydrates only one bounded batch');
     same(251, $lazy->count());
     same(3, $hydrationQueries, 'full iteration hydrates two batches in rank order');
+
+    same(1, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->limit(1))->get()->count(), 'model callback limit applies globally');
+    same(1, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->limit(1))->cursor()->count());
+    same([1250], TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->orderBy('id')->offset(250)->limit(1))->get()->pluck('id')->all());
+    same(1, TinQLScoutLimitedArticle::search('batchword')->get()->count(), 'global scope limit applies globally');
+    same(1, TinQLScoutLimitedArticle::search('batchword')->cursor()->count());
 
     $store = new IndexStore($connection);
     $connection->beginTransaction();

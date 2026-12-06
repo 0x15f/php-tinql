@@ -44,6 +44,9 @@ final class IndexStore
                 throw new \InvalidArgumentException('Scout identifiers must fit PostgreSQL’s 63-byte limit.');
             }
         }
+        if (strlen($this->connection->getTablePrefix().$parts[$last]) > 63) {
+            throw new \InvalidArgumentException('Scout table names, including the Laravel connection prefix, must fit 63 bytes.');
+        }
         return implode('.', $parts);
     }
 

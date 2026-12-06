@@ -53,9 +53,12 @@ are supported. Null equality includes missing fields. Empty `whereIn()` matches
 nothing, while empty `whereNotIn()` adds no restriction.
 
 `get()` and `cursor()` preserve index ranking when hydrating original models.
-Cursor hydration fetches at most 250 models per batch and retains native Scout
-model callbacks/scopes. The raw search result is still materialized, so use
-`take()` or pagination to bound the number of index hits returned.
+Ordinary cursor hydration fetches at most 250 models per batch. A model query
+callback or custom global scope uses one global hydration query so limits,
+offsets, grouping, and selection keep their native meaning; that path can
+materialize all selected models before yielding. The standard soft-delete scope
+keeps the batched path. The raw index result is materialized in either case, so
+use `take()` or pagination to bound memory use.
 
 ```php
 $result = Article::search('beer')->take(20)->raw();
@@ -105,7 +108,8 @@ Publish `config/tinql.php` with `php artisan vendor:publish --tag=tinql-config`:
 Each index uses `scout_key varchar(255)`, `content text`, and `document jsonb`.
 Physical names are prefixed versions of `searchableAs()`; for example `articles`
 becomes `tinql_articles`. Logical index names may be schema-qualified and must
-use PostgreSQL identifiers made from letters, digits, and underscores.
+use PostgreSQL identifiers made from letters, digits, and underscores. The
+63-byte physical table limit includes Laravel’s connection-level table prefix.
 `within()` selects another logical index using the same prefix.
 
 Creation is transactional and serialized per physical table. Lifecycle commands

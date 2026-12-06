@@ -67,6 +67,11 @@ same(['42', '7'], $engine->mapIds(['hits' => [['key' => '42'], ['key' => '7']]])
 same(8, $engine->getTotalCount(['total' => 8]));
 fails(fn () => $engine->search((new Builder($model, ''))->options(['tin' => 'invalid'])), InvalidArgumentException::class);
 fails(fn () => $engine->search(new Builder($model, str_repeat(' ', 65537))), \TinQL\Exception\LimitException::class);
+$prefixed = new PostgresConnection(null, 'test', 'app_', ['driver' => 'pgsql']);
+$prefixedStore = new IndexStore($prefixed);
+fails(fn () => $prefixedStore->table(str_repeat('x', 55).'A'), InvalidArgumentException::class);
+fails(fn () => $prefixedStore->table(str_repeat('x', 55).'B'), InvalidArgumentException::class);
+same('tinql_'.str_repeat('x', 53), $prefixedStore->table(str_repeat('x', 53)), 'effective table name fits exactly 63 bytes');
 fails(fn () => $engine->paginate(new Builder($model, 'beer'), 0, 1), InvalidArgumentException::class);
 fails(fn () => $engine->paginate(new Builder($model, 'beer'), 50, PHP_INT_MAX), InvalidArgumentException::class);
 fails(fn () => $store->table('articles; DROP TABLE articles'), InvalidArgumentException::class);

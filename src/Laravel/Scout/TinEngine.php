@@ -6,16 +6,21 @@ namespace TinQL\Laravel\Scout;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\{Collection, LazyCollection};
-use Laravel\Scout\{Builder, Searchable};
+use Laravel\Scout\{Builder, Searchable, SearchableScope};
 use Laravel\Scout\Engines\Engine;
 use TinQL\{Query, TinQuery, TinQueryCompiler, TinQueryMode, TinQL};
 use TinQL\Laravel\Scout\Internal\SearchableModel;
 
-/** @phpstan-type ScoutModel Model&SearchableModel */
+/**
+ * @phpstan-type ScoutModel Model&SearchableModel
+ * @phpstan-type SearchResults array{hits: list<array{key: string, document: array<array-key, mixed>, score: float|null}>, total: int}
+ */
 final class TinEngine extends Engine
 {
+    private const HYDRATION_BATCH_SIZE = 250;
     public function __construct(private readonly IndexStore $store, private readonly TinQueryCompiler $compiler, private readonly bool $softDelete = false)
     {
     }
@@ -82,11 +87,13 @@ final class TinEngine extends Engine
         }
     }
 
+    /** @return SearchResults */
     public function search(Builder $builder): array
     {
         return $this->performSearch($builder, $builder->limit);
     }
 
+    /** @return SearchResults */
     public function paginate(Builder $builder, $perPage, $page): array
     {
         $perPage = (int) $perPage;
@@ -97,6 +104,7 @@ final class TinEngine extends Engine
         return $this->performSearch($builder, $perPage, ($page - 1) * $perPage);
     }
 
+    /** @return SearchResults */
     private function performSearch(Builder $builder, ?int $limit, ?int $offset = null): array
     {
         $features = get_object_vars($builder);
@@ -199,22 +207,39 @@ final class TinEngine extends Engine
         }
     }
 
+    /** @param SearchResults $results */
     public function mapIds($results): Collection
     {
         return new Collection(array_column($results['hits'], 'key'));
     }
 
+    /** @param SearchResults $results */
     public function map(Builder $builder, $results, $model)
     {
         return $model->newCollection($this->lazyMap($builder, $results, $model)->all());
     }
 
+    /** @param SearchResults $results */
     public function lazyMap(Builder $builder, $results, $model): LazyCollection
     {
         $model = $this->searchable($model);
         return LazyCollection::make(function () use ($model, $builder, $results): \Generator {
-            for ($offset = 0, $count = count($results['hits']); $offset < $count; $offset += 250) {
-                $chunk = array_column(array_slice($results['hits'], $offset, 250), 'key');
+            if ($results['hits'] === []) {
+                return;
+            }
+            if ($this->globalHydration($model, $builder)) {
+                $ids = array_column($results['hits'], 'key');
+                $positions = array_flip($ids);
+                $models = $model->getScoutModelsByIds($builder, $ids)
+                    ->filter(fn ($item): bool => isset($positions[$this->key($this->searchable($item))]))
+                    ->sortBy(fn ($item): int => $positions[$this->key($this->searchable($item))]);
+                foreach ($models as $item) {
+                    yield $item;
+                }
+                return;
+            }
+            for ($offset = 0, $count = count($results['hits']); $offset < $count; $offset += self::HYDRATION_BATCH_SIZE) {
+                $chunk = array_column(array_slice($results['hits'], $offset, self::HYDRATION_BATCH_SIZE), 'key');
                 $models = $model->getScoutModelsByIds($builder, $chunk)->keyBy(fn ($item): string => $this->key($this->searchable($item)));
                 foreach ($chunk as $id) {
                     if (isset($models[$id])) {
@@ -225,6 +250,22 @@ final class TinEngine extends Engine
         });
     }
 
+    private function globalHydration(Model $model, Builder $builder): bool
+    {
+        if ($builder->queryCallback !== null) {
+            return true;
+        }
+        foreach ($model->getGlobalScopes() as $scope) {
+            $standard = ($scope instanceof SoftDeletingScope && $scope::class === SoftDeletingScope::class)
+                || ($scope instanceof SearchableScope && $scope::class === SearchableScope::class);
+            if (!$standard) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** @param SearchResults $results */
     public function getTotalCount($results): int
     {
         return $results['total'];
