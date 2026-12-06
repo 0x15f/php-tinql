@@ -16,19 +16,19 @@ final class TinQuery implements Stringable
 {
     private ?Query $query = null;
     private readonly Node $root;
-    /** @var array{nodes:int, parserNodes:int, depth:int, syntax:?int, all:bool} */
+    /** @var array{nodes:int, parserNodes:int, astDepth:int, parserDepth:?int, hasMatchAll:bool} */
     private readonly array $stats;
     /** @var list<array{Node, array, int}> Source-relative child layouts, without retaining intermediate builders. */
     private readonly array $placements;
 
-    /** @param ?array{nodes:int, parserNodes:int, depth:int, syntax:?int, all:bool} $stats */
+    /** @param ?array{nodes:int, parserNodes:int, astDepth:int, parserDepth:?int, hasMatchAll:bool} $stats */
     private function __construct(private readonly string $expression, ?Node $root = null, ?array $stats = null, array $placements = [], bool $list = false)
     {
         if ($root === null) {
             $this->query = TinQL::parse($expression);
             $root = $this->query->ast();
             $stats = self::describe($root);
-            $stats['syntax'] = self::syntaxDepth($expression, $root, $list);
+            $stats['parserDepth'] = self::parserDepth($expression, $root, $list);
         }
         $this->root = $root;
         $this->stats = $stats;
@@ -299,28 +299,28 @@ final class TinQuery implements Stringable
             // Preserve the full expression's error precedence and byte offsets.
             return new self($expression);
         }
-        return self::compose($expression, Kind::Binary, $data, [$this, $right], [1, strlen($this->expression) + strlen($operator) + 5], max(($this->stats['syntax'] ?? 64) + 1, ($right->stats['syntax'] ?? 64) + 2));
+        return self::compose($expression, Kind::Binary, $data, [$this, $right], [1, strlen($this->expression) + strlen($operator) + 5], max(($this->stats['parserDepth'] ?? 64) + 1, ($right->stats['parserDepth'] ?? 64) + 2));
     }
 
     /** @param array<string,int|float|string|bool> $data */
     private function unary(Kind $kind, array $data, string $suffix): self
     {
         $expression = '('.$this->expression.')'.$suffix;
-        return self::compose($expression, $kind, $data, [$this], [1], ($this->stats['syntax'] ?? 64) + 1);
+        return self::compose($expression, $kind, $data, [$this], [1], ($this->stats['parserDepth'] ?? 64) + 1);
     }
 
     /** @param array<string,int|float|string|bool> $data @param list<self> $children @param list<int> $offsets */
-    private static function compose(string $expression, Kind $kind, array $data, array $children, array $offsets, int $syntax): self
+    private static function compose(string $expression, Kind $kind, array $data, array $children, array $offsets, int $parserDepth): self
     {
-        $stats = ['nodes' => 1, 'parserNodes' => 1, 'depth' => 1, 'syntax' => $syntax, 'all' => false];
+        $stats = ['nodes' => 1, 'parserNodes' => 1, 'astDepth' => 1, 'parserDepth' => $parserDepth, 'hasMatchAll' => false];
         foreach ($children as $child) {
             $stats['nodes'] += $child->stats['nodes'];
             $stats['parserNodes'] += $child->stats['parserNodes'];
-            $stats['depth'] = max($stats['depth'], $child->stats['depth'] + 1);
-            $stats['all'] = $stats['all'] || $child->stats['all'];
+            $stats['astDepth'] = max($stats['astDepth'], $child->stats['astDepth'] + 1);
+            $stats['hasMatchAll'] = $stats['hasMatchAll'] || $child->stats['hasMatchAll'];
         }
         $span = in_array($kind, [Kind::Position, Kind::Within], true) || ($kind === Kind::Binary && !in_array($data['operator'], ['AND', 'OR', 'AND NOT'], true));
-        if (strlen($expression) > 65536 || $syntax > 64 || $stats['depth'] > 64 || $stats['nodes'] > 4096 || $stats['parserNodes'] > 4096 || !self::validNumbers($data) || ($span && $stats['all'])) {
+        if (strlen($expression) > 65536 || $parserDepth > 64 || $stats['astDepth'] > 64 || $stats['nodes'] > 4096 || $stats['parserNodes'] > 4096 || !self::validNumbers($data) || ($span && $stats['hasMatchAll'])) {
             return new self($expression);
         }
         $placements = [];
@@ -357,18 +357,18 @@ final class TinQuery implements Stringable
         return new Node($node->kind, $node->data, $children, $node->offset() + $offset);
     }
 
-    /** @return array{nodes:int, parserNodes:int, depth:int, syntax:?int, all:bool} */
+    /** @return array{nodes:int, parserNodes:int, astDepth:int, parserDepth:?int, hasMatchAll:bool} */
     private static function describe(Node $root): array
     {
         if ($root->children === []) {
-            return ['nodes' => 1, 'parserNodes' => 1, 'depth' => 1, 'syntax' => null, 'all' => $root->kind === Kind::MatchAll];
+            return ['nodes' => 1, 'parserNodes' => 1, 'astDepth' => 1, 'parserDepth' => null, 'hasMatchAll' => $root->kind === Kind::MatchAll];
         }
-        $stats = ['nodes' => 0, 'parserNodes' => 0, 'depth' => 0, 'syntax' => null, 'all' => false];
+        $stats = ['nodes' => 0, 'parserNodes' => 0, 'astDepth' => 0, 'parserDepth' => null, 'hasMatchAll' => false];
         $walk = static function (Node $node, int $depth) use (&$walk, &$stats): void {
             ++$stats['nodes'];
             $stats['parserNodes'] += $node->kind === Kind::Minimum ? 2 : 1;
-            $stats['depth'] = max($stats['depth'], $depth);
-            $stats['all'] = $stats['all'] || $node->kind === Kind::MatchAll;
+            $stats['astDepth'] = max($stats['astDepth'], $depth);
+            $stats['hasMatchAll'] = $stats['hasMatchAll'] || $node->kind === Kind::MatchAll;
             foreach ($node->children as $child) {
                 $walk($child, $depth + 1);
             }
@@ -394,7 +394,7 @@ final class TinQuery implements Stringable
     }
 
     /** Unknown raw layouts keep the original parser path rather than guessing. */
-    private static function syntaxDepth(string $expression, Node $root, bool $list): ?int
+    private static function parserDepth(string $expression, Node $root, bool $list): ?int
     {
         $text = trim($expression);
         if (in_array($root->kind, [Kind::Term, Kind::Wildcard], true) && $text === $root->data['text']) {
