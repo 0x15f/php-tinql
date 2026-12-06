@@ -122,5 +122,6 @@ jobs:
       - run: composer install --prefer-dist --no-interaction --no-progress
       - name: Enable extension in disposable reference service
         run: php -r '$p = new PDO(getenv("TINQL_REFERENCE_DSN"), getenv("TINQL_REFERENCE_USER"), getenv("TINQL_REFERENCE_PASSWORD")); $p->exec("CREATE EXTENSION IF NOT EXISTS tin");'
+      - run: php tests/laravel-database.php
       - run: composer tokenizer-reference
       - run: composer differential

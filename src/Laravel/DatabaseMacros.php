@@ -37,7 +37,11 @@ final class DatabaseMacros
                 /** @var Builder $this */
                 DatabaseMacros::postgres($this);
                 if ($this->columns === null) {
-                    $this->select('*');
+                    if (!is_string($this->from) || $this->from === '') {
+                        throw new \LogicException('Select columns explicitly before scoring a subquery source.');
+                    }
+                    $source = preg_split('/\s+as\s+/i', $this->from);
+                    $this->select($source[count($source) - 1].'.*');
                 }
                 return $this->selectRaw('tin.score('.$this->getGrammar()->wrap($ctid).') as '.$this->getGrammar()->wrap($as));
             });

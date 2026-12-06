@@ -74,8 +74,9 @@ $articles = Article::query()
 ```
 
 `selectTinScore(as = 'score', ctid = 'ctid')` adds
-`tin.score("ctid") as "score"`, retaining the default `*` projection when no
-columns were selected. `orderByTinScore(direction = 'desc', ctid = 'ctid')`
+`tin.score("ctid") as "score"`, retaining the source table’s fields when no columns were selected (for
+example, `"articles".*`). This avoids duplicate model IDs from joined tables.
+For a subquery source, select its columns explicitly before adding a score. `orderByTinScore(direction = 'desc', ctid = 'ctid')`
 orders by the same score expression. Directions are `asc` or `desc`,
 case-insensitive. Qualify the `ctid` argument for joined or aliased tables:
 

@@ -46,7 +46,11 @@ try {
     same('select "id", tin.score("ctid") as "score" from "articles" where "content" ==> ? order by tin.score("ctid") desc, "id" asc limit 10', $query->toSql());
     same(['beer OR wine'], $query->getBindings());
     $query = $db->table('articles as a')->selectTinScore('relevance', 'a.ctid')->orderByTinScore('asc', 'a.ctid');
-    same('select *, tin.score("a"."ctid") as "relevance" from "articles" as "a" order by tin.score("a"."ctid") asc', $query->toSql());
+    same('select "a".*, tin.score("a"."ctid") as "relevance" from "articles" as "a" order by tin.score("a"."ctid") asc', $query->toSql());
+    $joined = $db->table('articles as a')->join('authors as u', 'u.id', '=', 'a.author_id')->selectTinScore(ctid: 'u.ctid');
+    same('select "a".*, tin.score("u"."ctid") as "score" from "articles" as "a" inner join "authors" as "u" on "u"."id" = "a"."author_id"', $joined->toSql(), 'projection comes from source, not scoring table');
+    fails(fn () => $db->query()->fromSub($db->table('articles'), 'a')->selectTinScore(), LogicException::class);
+    same('select "a".*, tin.score("ctid") as "score" from (select * from "articles") as "a"', $db->query()->fromSub($db->table('articles'), 'a')->select('a.*')->selectTinScore()->toSql());
     fails(fn () => $db->table('articles')->orderByTinScore('desc; drop table articles'), InvalidArgumentException::class);
     fails(fn () => $db->table('articles')->whereTin('content', 'beer', 'and 1=1'), InvalidArgumentException::class);
     fails(fn () => $db->connection('sqlite')->table('articles')->whereTin('content', 'beer'), LogicException::class);
@@ -57,7 +61,7 @@ try {
     };
     $eloquent = $model->newQuery()->whereTin('content', TinQuery::term('beer'))->orWhereTin('title', 'wine')->selectTinScore()->orderByTinScore();
     same(['beer', 'wine'], $eloquent->getBindings());
-    same('select *, tin.score("ctid") as "score" from "articles" where "content" ==> ? or "title" ==> ? order by tin.score("ctid") desc', $eloquent->toSql());
+    same('select "articles".*, tin.score("ctid") as "score" from "articles" where "content" ==> ? or "title" ==> ? order by tin.score("ctid") desc', $eloquent->toSql());
     $grouped = $model->newQuery()->where(fn ($q) => $q->whereTin('content', 'beer')->orWhereTin('content', 'wine'))->where('published', true);
     same('select * from "articles" where ("content" ==> ? or "content" ==> ?) and "published" = ?', $grouped->toSql());
     same(['beer', 'wine', true], $grouped->getBindings());
