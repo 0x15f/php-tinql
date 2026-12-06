@@ -96,7 +96,7 @@ final readonly class NativePlan
             return null;
         }
         $body = self::boolean($root);
-        return $body === null ? null : self::create(['\\A(?=\\x00[\\x01-\\x40]\\x00)'.$body], $root->streamIdentity());
+        return $body === null ? null : self::create(['\\A(?=\x00\x00[\\x01-\\x40]\x00)'.$body], $root->streamIdentity());
     }
 
     private static function bounded(Node $node, int &$nodes, int &$work): bool
@@ -180,6 +180,9 @@ final readonly class NativePlan
         }
         $body = substr($pattern, strlen('#(*LIMIT_MATCH=100000)(*LIMIT_DEPTH=1000)'), -3);
         $body = preg_replace('/\[(?:\\\\x\{[0-9a-f]+\}(?:-\\\\x\{[0-9a-f]+\})?)+\]/i', 'A', $body);
+        if ($body === null) {
+            return false;
+        }
         $body = str_replace(['(?:', ')', '\\A', '\\z'], '', $body);
         return $body !== '' && strspn($body, 'A+*?') === strlen($body) && substr_count($body, '+') + substr_count($body, '*') + substr_count($body, '?') <= 1;
     }
@@ -201,7 +204,7 @@ final readonly class NativePlan
         if ($width < 1 || $hi < $lo || ($operation === self::PHRASE && count($atoms) > $width) || ($operation >= self::THEN && $width < 2)) {
             return ['(?!)'];
         }
-        $header = '\x00[\x{'.dechex($lo + 1).'}-\x{'.dechex($hi + 1).'}]\x00';
+        $header = '\x00\x00[\x{'.dechex($lo + 1).'}-\x{'.dechex($hi + 1).'}]\x00';
         $parts = [];
         foreach ($atoms as [$type, $value]) {
             if ($type === self::TERM) {
@@ -216,7 +219,7 @@ final readonly class NativePlan
                     return [];
                 }
                 $body = substr($value, strlen('#(*LIMIT_MATCH=100000)(*LIMIT_DEPTH=1000)'), -3);
-                $body = str_replace(['\A', '\z', '~'], ['(?<=\x00[\x01-\x40]\x00)', '(?=\x00)', '\\~'], $body);
+                $body = str_replace(['\A', '\z', '~'], ['(?<=\x00\x00[\x01-\x40]\x00)', '(?=\x00)', '\\~'], $body);
             }
             $parts[] = $header.'(?:'.$body.')(?=\x00)';
         }
@@ -230,7 +233,7 @@ final readonly class NativePlan
 
     private static function nativePairs(array $parts, int $gap, bool $reverse): array
     {
-        $middle = '(?:\x00[\x01-\x40]\x00[^\x00]+){0,'.$gap.'}?';
+        $middle = '(?:\x00\x00[\x01-\x40]\x00[^\x00]+){0,'.$gap.'}?';
         $patterns = [$parts[0].$middle.$parts[1]];
         if ($reverse) {
             $patterns[] = $parts[1].$middle.$parts[0];

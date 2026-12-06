@@ -38,8 +38,9 @@ final readonly class Document
                     $starts = $ends = [];
                     break;
                 }
+                // NUL-NUL only starts a header; terms contain no NUL.
                 $starts[strlen($stream)] = $i;
-                $stream .= "\0".chr($i + 1)."\0".$token->term;
+                $stream .= "\0\0".chr($i + 1)."\0".$token->term;
                 $ends[strlen($stream)] = $i;
             }
         } else {

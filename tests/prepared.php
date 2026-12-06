@@ -37,6 +37,18 @@ foreach ($rules as $rule) {
         ++$count;
     }
 }
+// Header delimiters must not be confused with single-byte token contents.
+foreach ([2, 48, 64] as $size) {
+    $doc = Document::analyze(str_repeat('1 ', $size));
+    foreach (['0', '[0 missing]', '0 IN FIRST 64 WORDS', 'MATCHES \\x{2}', 'MATCHES [0-9]+ THEN/1 0', '0 NEAR/2 1'] as $rule) {
+        $q = TinQL::parse($rule);
+        $plan = $q->prepare();
+        same(false, $plan->matches($doc), 'single-byte header membership');
+        same(false, $plan->matcher()($doc), 'single-byte header callable');
+        same([], $plan->spans($doc), 'single-byte header spans');
+        same(false, preg_match($plan->toPcre(), $doc->toPcreSubject()) === 1, 'single-byte header export');
+    }
+}
 foreach ([new TokenizerOptions(), new TokenizerOptions(stemmer: 'en'), new TokenizerOptions(tokenizer: 'whitespace'), new TokenizerOptions(caseFold: false, accentFold: false)] as $options) {
     foreach (['Café cafe CAFÉ running runs 😊', 'a a a b b b', '', '---', 'a 10 b 20', str_repeat('a ', 65)] as $text) {
         foreach (['"a a"', 'a NEAR/4 b', '[cafe running]', 'MATCHES [a-z]+', 'MATCHES [0-9]+'] as $rule) {
@@ -67,6 +79,17 @@ fails(fn () => TinQL::parse('a')->prepare()->matches($custom), InvalidArgumentEx
 fails(fn () => TinQL::parse('a')->prepare()->matcher()($custom), InvalidArgumentException::class);
 fails(fn () => TinQL::parse('[a b]')->matches('b', new EvaluationOptions(maxOperations: 1)), \TinQL\Exception\LimitException::class);
 fails(fn () => TinQL::parse('a')->spans('a a', new EvaluationOptions(maxSpans: 1)), \TinQL\Exception\LimitException::class);
+if (function_exists('proc_open')) {
+    foreach (['0', '1'] as $jit) {
+        $process = proc_open([PHP_BINARY, '-d', 'pcre.backtrack_limit=128', '-d', 'pcre.jit='.$jit, __DIR__.'/fixtures/prepared-host-limits.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $output = stream_get_contents($pipes[1]);
+        $error = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        same(0, proc_close($process), 'low-host fallback JIT='.$jit.': '.$error);
+        same(['matches' => true, 'spans' => 1, 'callable' => true], json_decode($output, true, flags: JSON_THROW_ON_ERROR));
+    }
+}
 $cache = tempnam(sys_get_temp_dir(), 'tinql-compiled-');
 try {
     $prepared = TinQL::parse('a THEN/1 MATCHES [0-9]+')->prepare();
