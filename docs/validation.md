@@ -17,13 +17,25 @@ The v1 candidate was checked locally on December 5, 2026 with PHP 8.4.7, then su
 | Build quality | Strict Composer validation/audit, PHPStan level 5, PSR-12 formatting, source/resource syntax checks, source-archive consumer smoke test |
 | Generated resources | Checksum-pinned Snowball regeneration; Unicode data/fixture regeneration; locked Rust oracle fixture regeneration |
 
-The hosted snapshots contain only authored literal inputs and metadata. No production application tables were queried. The committed [reference report](reference-report.json) records the latest disposable matching comparison; hosted expected results are versioned under `tests/fixtures/`.
+The hosted snapshots contain only authored literal inputs and metadata. No production application tables were queried. The committed [reference report](reference-report.json) records the original disposable matching baseline; hosted expected results are versioned under `tests/fixtures/`.
 
 ## 1.0.1 follow-up
 
 The performance and parity changes are tracked in issues #3–#6 and #9, merged through separate PRs #7, #8, #10–#12. All six integrated CI jobs passed on main. Added checks cover 90 repeated-piece tokenizer configurations, dense span ordering and exact resource boundaries, 56 production position-gap cases, and nine optional-cache selection modes. Unicode JSON/PHP twins regenerate from the same pinned official inputs and compare exactly.
 
 The [intensive profiling report](https://github.com/0x15f/php-tinql/blob/main/benchmarks/README.md) retains fourteen warm samples per workload, fresh request/process measurements, memory, cold-cache costs, and complete public-output checksums. Its 23,526-operation comparison includes 5,478 limit exceptions. These comparisons establish unchanged behavior for the performance patches; the position-gap correction has its own versioned production fixtures.
+
+## Whole-package review follow-up
+
+The review added JSON/native-cache boundary cases, bounded custom-token fuzzy
+matching, incremental regex expansion limits, production grouped-comma and
+empty-query behavior, and optional Laravel/Scout checks. The live disposable
+corpus now contains 2797 matching cases with no disagreements; 183 new grouped
+comma cases were captured independently from hosted TIN 1.0.6. PHP 8.2–8.5 and
+Laravel 12/13 run in CI. Scout 10/11 and Laravel-without-Scout consumer checks
+cover the optional driver separately, including real database indexing and
+model hydration. Historical profiling and baseline counts above remain useful
+records of the original releases.
 
 ## Documentation coverage ledger
 

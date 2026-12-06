@@ -251,7 +251,7 @@ final class Parser
         while (true) {
             $this->skip($flags);
             $c = $this->peek();
-            if ($c === '' || !ctype_digit($c)) {
+            if ($c === '' || !str_contains('0123456789', $c)) {
                 break;
             }
             $digits .= $c;
@@ -385,7 +385,8 @@ final class Parser
                 $name = $this->peek();
                 if ($name === '') {
                     $this->fail('Unicode property name');
-                } ++$this->i;
+                }
+                ++$this->i;
             }
             try {
                 $set = $this->fold(Unicode::property($name), $flags);
@@ -464,7 +465,7 @@ final class Parser
                 }
             }
             $trimmed = ltrim($hex, '0');
-            if ($hex === '' || !ctype_xdigit($hex) || strlen($trimmed) > 6) {
+            if ($hex === '' || strspn($hex, '0123456789abcdefABCDEF') !== strlen($hex) || strlen($trimmed) > 6) {
                 $this->fail('Unicode hexadecimal scalar');
             }
             $point = (int) hexdec($hex);
@@ -476,7 +477,7 @@ final class Parser
         $controls = ['a' => 7, 'f' => 12, 't' => 9, 'n' => 10, 'r' => 13, 'v' => 11];
         if (isset($controls[$c])) {
             $point = $controls[$c];
-        } elseif (ord($c) < 128 && !ctype_alnum($c)) {
+        } elseif (ord($c) < 128 && !str_contains('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ', $c)) {
             $point = ord($c);
         } else {
             $this->fail('documented regex escape (backreferences and octal are disabled)');

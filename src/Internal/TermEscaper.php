@@ -21,7 +21,7 @@ final class TermEscaper
             throw new \InvalidArgumentException('A literal term must be nonempty UTF-8.');
         }
         // Quoting also protects whitespace, keyword prefixes, and list separators.
-        if (preg_match('/^[\p{L}\p{N}]+$/uD', $text) && !preg_match('/^(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)$/D', $text)) {
+        if (preg_match('/^[\p{L}\p{N}]+$/uD', $text) && !Lexer::startsWithKeyword($text)) {
             return $text;
         }
         return self::phrase($text);

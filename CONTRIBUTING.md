@@ -23,8 +23,6 @@ composer differential
 
 Generated Unicode and Snowball files must be reproducible with the scripts in `scripts/`. The Unicode generator requires the official 16.0.0 UCD.zip; the Snowball generator verifies and downloads its own pinned inputs. Python 3.12+ and a C compiler are needed. Rust 1.85+ is used to rebuild the standalone regex oracle with `cargo build --release --locked --manifest-path tools/regex-oracle/Cargo.toml`.
 
-Release tags use `vMAJOR.MINOR.PATCH`. Update the changelog and `.github/RELEASE_NOTES.md`, merge to main, and wait for CI. Pushing a tag reruns all CI jobs before creating a release with a source ZIP and SHA-256 checksum. A failed verification cannot publish the release. Existing published assets are left unchanged on reruns.
-
 ## Commits and local hooks
 
 Install Composer dependencies, then run `npm ci` with Node.js 24+ to install the development-only tooling and activate Husky. The pre-commit hook lints staged PHP, formats supported staged files with Prettier, then runs PHPStan, Pint in check mode, and the PHP tests. The commit-msg hook enforces Conventional Commits through commitlint. CI also checks PR titles, because the squash commit becomes the release input.

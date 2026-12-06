@@ -16,7 +16,8 @@ final readonly class Document
         $dictionary = [];
         foreach ($tokens as $token) {
             $dictionary[$token->term][] = $token;
-        } $this->dictionary = $dictionary;
+        }
+        $this->dictionary = $dictionary;
     }
     public static function analyze(string $text, TokenizerOptions $options = new TokenizerOptions()): self
     {

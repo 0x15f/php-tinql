@@ -23,4 +23,9 @@ foreach (['OR', 'AND', 'MATCHES', 'OR-blue', 'IN', 'ALL'] as $keyword) {
     same(true, $query->ast()->equals($json->ast()), $keyword.' JSON AST');
     same($query->matches('red'), $native->matches('red'), $keyword.' native matching');
 }
+foreach (['[(,1)]' => '[1]', '[(1,)]' => '[1]', '[(1,,2)]' => '[1 2]', '[(,1,2,)]' => '[1,2]'] as $source => $canonical) {
+    same(true, TinQL::parse($source)->ast()->equals(TinQL::parse($canonical)->ast()), $source);
+}
+same(['1' => 1.0], TinQL::parse('[(,1)]')->weights(new \TinQL\TokenizerOptions(tokenizer: 'whitespace')));
+same([',1' => 1.0], \TinQL\TinQuery::anyOf([\TinQL\TinQuery::raw(',1')])->toQuery()->weights(new \TinQL\TokenizerOptions(tokenizer: 'whitespace')));
 echo count($fixture['cases'])." production grouped-comma comparisons and roundtrips passed.\n";

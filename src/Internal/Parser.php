@@ -93,7 +93,8 @@ final class Parser
                     if (!$percent) {
                         if ($mode === 'MIDDLE') {
                             $this->fail('percentage for MIDDLE');
-                        } $this->word('WORDS');
+                        }
+                        $this->word('WORDS');
                     }
                     $data = ['mode' => $mode, 'value' => $value, 'percent' => $percent];
                 }
@@ -256,8 +257,8 @@ final class Parser
                 $this->fail('closing ]');
             }
             $item = $this->expression(1, false);
-            if ($item->kind === Kind::Term && preg_match('/(?<![0-9]),|,(?![0-9])/', $item->data['text'])) {
-                $parts = preg_split('/(?<![0-9]),|,(?![0-9])/', $item->data['text'], -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_OFFSET_CAPTURE);
+            if ($item->kind === Kind::Term && Lexer::hasListComma($item->data['text'])) {
+                $parts = Lexer::splitListTerm($item->data['text']);
                 if ($parts !== []) {
                     --$this->nodes;
                     foreach ($parts as [$text, $offset]) {
@@ -302,10 +303,12 @@ final class Parser
             if ($c === '\\') {
                 if ($literal === '') {
                     $literalStart = $i;
-                } ++$i;
+                }
+                ++$i;
                 if ($i >= $n) {
                     $this->fail('escaped phrase character');
-                } $literal .= $s[$i++];
+                }
+                $literal .= $s[$i++];
                 continue;
             }
             if (preg_match('/\G\s+/u', $s, $m, 0, $i)) {
@@ -327,11 +330,14 @@ final class Parser
                 while ($i < $n && $depth > 0) {
                     if ($s[$i] === '[') {
                         ++$depth;
-                    } if ($s[$i] === ']') {
+                    }
+                    if ($s[$i] === ']') {
                         --$depth;
-                    } if ($s[$i] === '"' || ($s[$i] === '\\' && ($s[$i + 1] ?? '') === '"')) {
+                    }
+                    if ($s[$i] === '"' || ($s[$i] === '\\' && ($s[$i + 1] ?? '') === '"')) {
                         throw new ParseException(ErrorKind::Expected, $t->start + 1 + $i, 'no quoted phrase inside phrase alternatives');
-                    } ++$i;
+                    }
+                    ++$i;
                 }
                 if ($depth) {
                     throw new ParseException(ErrorKind::Expected, $t->start + 1 + $i, 'closing ]');
@@ -395,13 +401,15 @@ final class Parser
     {
         if ($this->current->type !== $type) {
             $this->fail($type);
-        } return $this->advance();
+        }
+        return $this->advance();
     }
     private function word(string $word): void
     {
         if ($this->current->value !== $word) {
             $this->fail($word);
-        } $this->advance();
+        }
+        $this->advance();
     }
     private function number(): int
     {

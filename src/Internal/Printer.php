@@ -33,7 +33,7 @@ final class Printer
         if ($inList && in_array($n->kind, [Kind::Term, Kind::Wildcard, Kind::Fuzzy, Kind::Range], true)) {
             foreach (['text', 'lower', 'upper'] as $key) {
                 $value = $d[$key] ?? null;
-                if (is_string($value) && preg_match('/(?<![0-9]),|,(?![0-9])/', $value)) {
+                if (is_string($value) && Lexer::hasListComma($value)) {
                     $s = '('.$s.')';
                     break;
                 }
