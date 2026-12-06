@@ -52,6 +52,8 @@ foreach (['red,blue', Q::raw('red,blue'), Q::raw('red,blue OR green')] as $opera
         same(false, $list->toQuery()->matches('red'));
     }
 }
+same(true, Q::anyOf(['"[1,000 2,000] units"', 'bulk'])->toQuery()->matches('1,000 units'));
+same(false, Q::anyOf(['"[1,000 2,000] units"', 'bulk'])->toQuery()->matches('3,000 units'));
 same(true, Q::anyOf([Q::raw('[red,blue]')])->toQuery()->matches('red'));
 same(['beer' => 0.0], Q::term('beer')->boost(-0.0)->toQuery()->weights());
 fails(fn () => Q::anyOf([Q::raw('red,blue~1')]), InvalidArgumentException::class);
