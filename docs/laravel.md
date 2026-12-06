@@ -90,7 +90,7 @@ DB::table('articles as a')
 
 Scoring runs in PostgreSQL, using TIN’s index and query context. The in-process
 PHP matcher does not calculate corpus scores. See PlanetScale’s
-[scoring documentation](https://planetscale.com/docs/postgres/extensions/tin#scoring)
+[scoring documentation](https://planetscale.com/docs/postgres/search/scoring)
 for database setup and ranking behavior.
 
 ## Configuration
