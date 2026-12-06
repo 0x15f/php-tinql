@@ -100,6 +100,30 @@ $document = Document::fromTokens([
 
 Custom terms must already be normalized. Supply the matching `TokenizerOptions` so queries are analyzed consistently. Positions must strictly increase; original start and end offsets must be nondecreasing. `positionCount` may include discarded trailing positions.
 
+## Build queries in PHP
+
+`TinQuery` is an immutable fluent builder. Call `toTin()` for a query string or
+`toQuery()` to run it in process:
+
+```php
+use TinQL\TinQuery;
+
+$query = TinQuery::term('security')
+    ->near(5, TinQuery::anyOf([
+        TinQuery::term('threat'),
+        TinQuery::term('risk'),
+    ]))
+    ->inFirstWords(200);
+
+$query->toQuery()->matches('A security threat was reported.'); // true
+```
+
+Use `term()` or `phrase()` for user input. String operands passed to combinators
+such as `and()` or `anyOf()` are **raw TinQL**, as in the original Laravel builder;
+`raw()` makes that choice explicit. Every generated expression is parsed before
+it is returned. See the [builder guide](docs/query-builder.md) for the full API,
+search-text compilation, and migration details.
+
 ## AST, serialization, and weights
 
 AST nodes expose `kind`, scalar `data`, and immutable `children`. `offset()` gives a source byte offset; `equals()` compares structure without source formatting.

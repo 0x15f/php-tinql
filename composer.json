@@ -35,7 +35,8 @@
       "@php tests/regex-budget.php",
       "@php tests/optimization.php",
       "@php tests/examples.php",
-      "@php tests/positions.php"
+      "@php tests/positions.php",
+      "@php tests/builder.php"
     ],
     "fuzz": "@php tests/fuzz.php",
     "differential": "@php tests/differential.php",
