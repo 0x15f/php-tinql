@@ -118,13 +118,13 @@ guarantees. JSON reports retain p95, environment and matching checksums.
 
 | 300 rules, corrected numeric patterns |   v1.2.0 | Compiled implementation |
 | ------------------------------------- | -------: | ----------------------: |
-| `matches()`                           | 1.114 ms |                0.164 ms |
-| `spans()`                             | 2.091 ms |                0.460 ms |
-| Checked compiled callable             |        — |                0.082 ms |
-| Exported PCRE                         |        — |                0.032 ms |
+| `matches()`                           | 1.114 ms |                0.180 ms |
+| `spans()`                             | 2.091 ms |                0.492 ms |
+| Checked compiled callable             |        — |                0.097 ms |
+| Exported PCRE                         |        — |                0.034 ms |
 | Hand-written PCRE baseline            | 0.028 ms |                0.028 ms |
 
-On this fixture, automatic matching is about seven times faster. Exported PCRE
+On this fixture, automatic matching is about six times faster. Exported PCRE
 is close to the hand-written PCRE baseline; constructing Span objects and
 checking general query contracts still costs more than a bare native call.
 All matching checksums agree.

@@ -67,6 +67,17 @@ fails(fn () => TinQL::parse('a')->prepare()->matches($custom), InvalidArgumentEx
 fails(fn () => TinQL::parse('a')->prepare()->matcher()($custom), InvalidArgumentException::class);
 fails(fn () => TinQL::parse('[a b]')->matches('b', new EvaluationOptions(maxOperations: 1)), \TinQL\Exception\LimitException::class);
 fails(fn () => TinQL::parse('a')->spans('a a', new EvaluationOptions(maxSpans: 1)), \TinQL\Exception\LimitException::class);
+$cache = tempnam(sys_get_temp_dir(), 'tinql-compiled-');
+try {
+    $prepared = TinQL::parse('a THEN/1 MATCHES [0-9]+')->prepare();
+    file_put_contents($cache, '<?php return '.var_export([$prepared->toPcre()], true).';');
+    $patterns = require $cache;
+    $doc = Document::analyze('a 10');
+    same(true, preg_match($patterns[0], $doc->toPcreSubject()) === 1, 'build-time PHP pattern array');
+    same(true, unserialize(serialize([$prepared]))[0]->matches($doc), 'build-time prepared rule set');
+} finally {
+    unlink($cache);
+}
 $previous = ini_get('pcre.backtrack_limit');
 $depth = ini_get('pcre.recursion_limit');
 try {
