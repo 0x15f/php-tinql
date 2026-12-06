@@ -8,11 +8,12 @@ use TinQL\Ast\{Kind, Node};
 
 final class Printer
 {
-    public function print(Node $n, int $parent = 0): string
+    public function print(Node $n, int $parent = 0, bool $inList = false): string
     {
         $d = $n->data;
         $c = $n->children;
         $p = $this->precedence($n);
+        $childInList = $inList && $p >= $parent;
         $s = match ($n->kind) {
             Kind::Term, Kind::Wildcard => $d['text'],
             Kind::Literal => $this->literal($d['text']),
@@ -21,14 +22,26 @@ final class Printer
             Kind::Regex => 'MATCHES ' . $d['pattern'],
             Kind::Fuzzy => $d['text'] . '~' . ($d['prefix'] === 1 ? '' : $d['prefix'] . ':') . $d['distance'],
             Kind::Range => $d['lower'] . ' TO ' . $d['upper'],
-            Kind::Alternatives => '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x), $c)) . ']',
-            Kind::Minimum => ($d['mode'] === 'ALL' ? 'ALL OF ' : 'AT LEAST ' . $d['value'] . ($d['mode'] === 'PERCENT' ? '%' : '') . ' OF ') . '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x), $c)) . ']',
+            Kind::Alternatives => '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x, 0, true), $c)) . ']',
+            Kind::Minimum => ($d['mode'] === 'ALL' ? 'ALL OF ' : 'AT LEAST ' . $d['value'] . ($d['mode'] === 'PERCENT' ? '%' : '') . ' OF ') . '[' . implode(' ', array_map(fn (Node $x): string => $this->print($x, 0, true), $c)) . ']',
             Kind::Phrase => '"' . implode(' ', array_map(fn (Node $x): string => $this->print($x), $c)) . '"' . ($d['slop'] ? '~' . $d['slop'] : ''),
-            Kind::Boost => ($c[0]->kind === Kind::Regex ? '(' . $this->print($c[0]) . ')' : $this->print($c[0], $p + 1)) . '^' . $this->float($d['factor']),
-            Kind::Within => $this->print($c[0], $p + 1) . ' WITHIN ' . $d['width'],
-            Kind::Position => $this->print($c[0], $p + 1) . ' IN ' . $d['mode'] . ' ' . ($d['mode'] === 'WORDS' ? $d['start'] . ' TO ' . $d['end'] : $d['value'] . ($d['percent'] ? '%' : ' WORDS')),
-            Kind::Binary => $this->print($c[0], $p) . ' ' . $d['operator'] . (isset($d['distance']) ? '/' . $d['distance'] : '') . ' ' . $this->print($c[1], $p + 1),
+            Kind::Boost => ($c[0]->kind === Kind::Regex ? '(' . $this->print($c[0]) . ')' : $this->print($c[0], $p + 1, $childInList)) . '^' . $this->float($d['factor']),
+            Kind::Within => $this->print($c[0], $p + 1, $childInList) . ' WITHIN ' . $d['width'],
+            Kind::Position => $this->print($c[0], $p + 1, $childInList) . ' IN ' . $d['mode'] . ' ' . ($d['mode'] === 'WORDS' ? $d['start'] . ' TO ' . $d['end'] : $d['value'] . ($d['percent'] ? '%' : ' WORDS')),
+            Kind::Binary => $this->print($c[0], $p, $childInList) . ' ' . $d['operator'] . (isset($d['distance']) ? '/' . $d['distance'] : '') . ' ' . $this->print($c[1], $p + 1, $childInList),
         };
+        if ($inList && in_array($n->kind, [Kind::Term, Kind::Wildcard, Kind::Fuzzy, Kind::Range], true)) {
+            foreach (['text', 'lower', 'upper'] as $key) {
+                $value = $d[$key] ?? null;
+                if (is_string($value) && preg_match('/(?<![0-9]),|,(?![0-9])/', $value)) {
+                    $s = '('.$s.')';
+                    break;
+                }
+            }
+        }
+        if ($inList && $n->kind === Kind::Term && Lexer::startsWithKeyword($d['text'])) {
+            $s = '(,'.$d['text'].')';
+        }
         return $p < $parent ? '(' . $s . ')' : $s;
     }
     private function precedence(Node $n): int

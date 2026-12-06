@@ -8,11 +8,18 @@ use TinQL\Exception\{ParseException, ErrorKind};
 
 final class Lexer
 {
+    private const KEYWORD_PATTERN = '(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)\b';
     private int $i = 0;
     private int $brackets = 0;
     private int $parens = 0;
+    /** @var list<int> Parenthesis depth at each alternatives opening. */
+    private array $listParens = [];
     public function __construct(private readonly string $input, private readonly int $base = 0)
     {
+    }
+    public static function startsWithKeyword(string $text): bool
+    {
+        return (bool) preg_match('/^'.self::KEYWORD_PATTERN.'/u', $text);
     }
     public function next(): Lexeme
     {
@@ -33,9 +40,11 @@ final class Lexer
             ++$this->i;
             if ($c === '[') {
                 ++$this->brackets;
+                $this->listParens[] = $this->parens;
             }
             if ($c === ']') {
                 --$this->brackets;
+                array_pop($this->listParens);
             }
             if ($c === '(') {
                 ++$this->parens;
@@ -45,7 +54,7 @@ final class Lexer
             }
             return $this->token($c, $c, $start);
         }
-        if ($c === ',' && $this->brackets > 0) {
+        if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1]) {
             ++$this->i;
             return $this->token(',', ',', $start);
         }
@@ -63,7 +72,7 @@ final class Lexer
             }
             throw new ParseException(ErrorKind::Expected, $this->base + $n, 'closing quote');
         }
-        if (preg_match('/\G(?:AND|OR|NOT|THEN|NEAR|ENCLOSES|ENCLOSED|OVERLAPPING|BEFORE|AFTER|TO|IN|WITHIN|CONTAINS|MATCHES|AT|ALL)\b/u', $this->input, $m, 0, $start)) {
+        if (preg_match('/\G'.self::KEYWORD_PATTERN.'/u', $this->input, $m, 0, $start)) {
             $this->i += strlen($m[0]);
             return $this->token($m[0], $m[0], $start);
         }
@@ -72,7 +81,7 @@ final class Lexer
             if (str_contains('()[]"~^', $c) || preg_match('/\G\s/u', $this->input, $m, 0, $this->i)) {
                 break;
             }
-            if ($c === ',' && $this->brackets > 0 && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) {
+            if ($c === ',' && $this->brackets > 0 && $this->parens === $this->listParens[count($this->listParens) - 1] && !(ctype_digit($this->input[$this->i - 1] ?? '') && ctype_digit($this->input[$this->i + 1] ?? ''))) {
                 break;
             }
             ++$this->i;

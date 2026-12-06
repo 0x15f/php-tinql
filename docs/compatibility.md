@@ -26,6 +26,19 @@ Other observed details matter when composing operators:
 
 These observations describe the checked server version. They are not assertions about server implementation internals. See the versioned fixtures under `tests/fixtures/` and `tests/reference/tin-1.0.6-disagreements.json` for the actual inputs and results.
 
+### Commas inside grouped alternatives
+
+Production TIN1.0.6 treats a bare comma-bearing term in an alternatives list as
+separate alternatives, including when parentheses surround that term:
+`[(red,blue)]` behaves like `[red blue]`. The same applies to quorum lists.
+A comma between two ASCII digits stays part of the term, as in `1,000`.
+When the comma-bearing term is part of a larger expression or carries a boost,
+it retains its literal term meaning: `[(red,blue)^2]` requires the analyzed
+phrase `red blue`. The canonical printer retains parentheses around these
+atoms so writing and reparsing the query preserves that distinction. Empty
+comma pieces are ignored; a comma-only operand still matches no terms.
+These cases are covered by 183 independently authored production comparisons.
+
 ## Regex
 
 The independent regex parser implements the public Rust regex dialect, including scoped flags `i m s R U u x`, named groups, Unicode properties/scripts/ages, simple case folding, shorthand complements, word-boundary variants, hexadecimal escapes, lazy repetition, and class union/intersection/difference/symmetric difference. Captures are accepted but are not exposed by a Boolean text matcher. Matching is anchored around the complete raw pattern, as TIN does.

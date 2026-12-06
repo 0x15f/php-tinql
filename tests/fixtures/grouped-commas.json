@@ -1,0 +1,922 @@
+{
+  "checkedAt": "2026-12-05",
+  "serverVersion": "1.0.6",
+  "method": "Independently authored literal-only production TIN queries; no application tables.",
+  "cases": [
+    {
+      "query": "[(red,blue)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,blue)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 2 OF [(red,blue)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) OR green]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue)^2]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[([red,blue])]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[((red,blue))]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(1,000,red)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue~1)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,blue) AND green]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "(red,blue)",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "(red,blue)",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "(red,blue)",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[red,blue]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[red,blue]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[red,blue]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[red,blue]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "red blue green",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "redxblue",
+      "expected": true
+    },
+    {
+      "query": "[(red*,blue)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,,blue)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(red,)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[(red,)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(red,)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(red,)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(red,)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(red,)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(red,)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[(red,)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(red,)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(,red)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "[(,red)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(,red)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "[(,red)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "[(,red)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(,red)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "[(,red)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "[(,red)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(,red)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "red blue green",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "[(,,,)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "red blue green",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "green",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "red blae",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "1,000 red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "redxblue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(,,,)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "red",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "blue",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "red blue",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "red blue green",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "green",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "red blae",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "1,000 red",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "redxblue",
+      "expected": true
+    },
+    {
+      "query": "AT LEAST 0 OF [(,,,)]",
+      "document": "",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red OR blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red OR blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red or blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red or blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "red OR-blue blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "red OR-blue blue",
+      "expected": true
+    },
+    {
+      "query": "ALL OF [(red,OR,blue)]",
+      "document": "blue",
+      "expected": false
+    },
+    {
+      "query": "ALL OF [(red,OR-blue,blue)]",
+      "document": "blue",
+      "expected": false
+    }
+  ]
+}

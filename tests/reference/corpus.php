@@ -43,4 +43,8 @@ for ($i = 0; $i < 2000; ++$i) {
     }
     $corpus[] = ['query' => $query, 'text' => trim($text)];
 }
+$grouped = json_decode(file_get_contents(dirname(__DIR__).'/fixtures/grouped-commas.json'), true, flags: JSON_THROW_ON_ERROR);
+foreach ($grouped['cases'] as $case) {
+    $corpus[] = ['query' => $case['query'], 'text' => $case['document']];
+}
 return $corpus;
