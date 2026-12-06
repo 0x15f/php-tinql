@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.0](https://github.com/0x15f/php-tinql/compare/v1.2.0...v1.3.0) (2026-12-06)
+
+
+### Features
+
+* **performance:** compile reusable native PCRE query plans ([#49](https://github.com/0x15f/php-tinql/issues/49)) ([ef56e52](https://github.com/0x15f/php-tinql/commit/ef56e520be9603a543951f49f5b654461130be6a))
+
+
+### Performance Improvements
+
+* **builder:** reuse validated immutable AST compositions ([#50](https://github.com/0x15f/php-tinql/issues/50)) ([237abfa](https://github.com/0x15f/php-tinql/commit/237abfa9f304894018f9b8aa778f69bcc571fbb2))
+
 ## [1.2.0](https://github.com/0x15f/php-tinql/compare/v1.1.0...v1.2.0) (2026-12-06)
 
 
