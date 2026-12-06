@@ -93,8 +93,8 @@ reject invalid UTF-8. Unknown mode names are rejected.
 
 These classes use namespace `TinQL` instead of
 `JakeCasto\LaravelPlanetscaleTin\Query`. The fluent method names and raw-string
-operand convention are preserved. SQL macros, model traits, and Scout hooks
-remain the responsibility of those integrations.
+operand convention are preserved. The optional [Laravel integration](laravel.md) supplies Query Builder and
+Eloquent macros. Scout model traits and hooks remain in their integration.
 
 The core builder additionally validates syntax during construction, groups list
 items, protects whitespace and list separators in literal terms, and preserves

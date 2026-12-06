@@ -29,3 +29,7 @@ See [THIRD_PARTY_NOTICES](../THIRD_PARTY_NOTICES.md) for retained licenses. This
 ## Fluent query API
 
 `TinQuery`, `TinQueryCompiler`, and `TinQueryMode` adapt the author’s existing MIT-licensed Laravel integration API. The core version has no Laravel dependency, validates generated syntax with this package’s parser, and fixes literal escaping and boost precision. Its license notice is retained in `THIRD_PARTY_NOTICES.md`. This API work uses no Lead source.
+
+## Optional Laravel integration
+
+The provider and database helpers follow the author’s existing MIT-licensed Laravel TinQL integration API, with bound parameters, Laravel grammar quoting, a fixed TIN operator, and no required framework runtime dependencies. Auto-discovery follows the optional-provider pattern in `0x15f/php-liquid`; its implementation was written here without copying that package’s source.
