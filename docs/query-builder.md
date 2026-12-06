@@ -3,7 +3,10 @@
 `TinQL\TinQuery` is an immutable expression. Start with a leaf, compose it, then
 use `toTin()` (or cast to string) for database queries, or `toQuery()` for this
 package’s matcher. Each operation preserves its operands and validates the
-result with the same bounded parser used by `TinQL::parse()`.
+result against the same syntax and limits as `TinQL::parse()`. Validated
+operands compose immutable AST nodes instead of reparsing the growing string.
+Raw or context-sensitive syntax keeps the parser path. `toQuery()` materializes
+original source offsets once and caches the executable query.
 
 ```php
 use TinQL\TinQuery as Q;

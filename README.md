@@ -120,7 +120,7 @@ $query->toQuery()->matches('A security threat was reported.'); // true
 
 Use `term()` or `phrase()` for user input. String operands passed to combinators
 such as `and()` or `anyOf()` are **raw TinQL**, as in the original Laravel builder;
-`raw()` makes that choice explicit. Every generated expression is parsed before
+`raw()` makes that choice explicit. Every generated expression is validated before
 it is returned. See the [builder guide](docs/query-builder.md) for the full API,
 search-text compilation, and migration details.
 

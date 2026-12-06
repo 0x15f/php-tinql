@@ -1,0 +1,378 @@
+{
+  "php": "8.4.7",
+  "platform": "Darwin arm64",
+  "opcache_cli": "1",
+  "rounds": 7,
+  "cases": {
+    "raw_4": {
+      "construction_median_us": 70.875,
+      "first_toQuery_median_us": 0.417,
+      "construction_samples_us": [
+        67.792,
+        67.792,
+        68.041,
+        70.875,
+        72.959,
+        74.083,
+        76.208
+      ],
+      "first_toQuery_samples_us": [
+        0.333,
+        0.333,
+        0.375,
+        0.417,
+        0.417,
+        0.459,
+        0.625
+      ],
+      "checksum": "545330974c5f54e32fa428ee0d456f61e6b291440112f98f675796fd69b7739e"
+    },
+    "shared_4": {
+      "construction_median_us": 68.125,
+      "first_toQuery_median_us": 0.334,
+      "construction_samples_us": [
+        67.75,
+        67.958,
+        68.041,
+        68.125,
+        68.125,
+        68.167,
+        68.292
+      ],
+      "first_toQuery_samples_us": [
+        0.333,
+        0.333,
+        0.333,
+        0.334,
+        0.375,
+        0.375,
+        0.416
+      ],
+      "checksum": "545330974c5f54e32fa428ee0d456f61e6b291440112f98f675796fd69b7739e"
+    },
+    "new_leaf_4": {
+      "construction_median_us": 82.417,
+      "first_toQuery_median_us": 0.375,
+      "construction_samples_us": [
+        81.291,
+        81.333,
+        82.25,
+        82.417,
+        82.875,
+        82.958,
+        83.458
+      ],
+      "first_toQuery_samples_us": [
+        0.333,
+        0.333,
+        0.334,
+        0.375,
+        0.375,
+        0.375,
+        0.375
+      ],
+      "checksum": "545330974c5f54e32fa428ee0d456f61e6b291440112f98f675796fd69b7739e"
+    },
+    "raw_8": {
+      "construction_median_us": 254.291,
+      "first_toQuery_median_us": 0.791,
+      "construction_samples_us": [
+        252.25,
+        253.166,
+        254,
+        254.291,
+        254.959,
+        255.75,
+        256.959
+      ],
+      "first_toQuery_samples_us": [
+        0.583,
+        0.583,
+        0.709,
+        0.791,
+        0.792,
+        0.792,
+        0.833
+      ],
+      "checksum": "98af34e146d4bda992e5286e588d96ed74c049c9d01dc05127437fb46b0e4464"
+    },
+    "shared_8": {
+      "construction_median_us": 254.042,
+      "first_toQuery_median_us": 0.792,
+      "construction_samples_us": [
+        252.916,
+        253.125,
+        253.292,
+        254.042,
+        254.083,
+        255.667,
+        257.042
+      ],
+      "first_toQuery_samples_us": [
+        0.583,
+        0.625,
+        0.791,
+        0.792,
+        0.833,
+        0.833,
+        0.833
+      ],
+      "checksum": "98af34e146d4bda992e5286e588d96ed74c049c9d01dc05127437fb46b0e4464"
+    },
+    "new_leaf_8": {
+      "construction_median_us": 286.459,
+      "first_toQuery_median_us": 0.833,
+      "construction_samples_us": [
+        283.541,
+        283.833,
+        284.708,
+        286.459,
+        287.958,
+        288.041,
+        288.834
+      ],
+      "first_toQuery_samples_us": [
+        0.625,
+        0.625,
+        0.833,
+        0.833,
+        0.834,
+        0.834,
+        0.875
+      ],
+      "checksum": "98af34e146d4bda992e5286e588d96ed74c049c9d01dc05127437fb46b0e4464"
+    },
+    "raw_16": {
+      "construction_median_us": 994.292,
+      "first_toQuery_median_us": 1.417,
+      "construction_samples_us": [
+        990.25,
+        993.333,
+        994.083,
+        994.292,
+        995.333,
+        996.125,
+        1000.667
+      ],
+      "first_toQuery_samples_us": [
+        1.375,
+        1.375,
+        1.375,
+        1.417,
+        1.417,
+        1.417,
+        1.458
+      ],
+      "checksum": "b9d346e4f2d54be71a739502240936a3993efc1520a2d118c68ddc960bcd5e7f"
+    },
+    "shared_16": {
+      "construction_median_us": 993.75,
+      "first_toQuery_median_us": 1.458,
+      "construction_samples_us": [
+        991.167,
+        992.041,
+        992.875,
+        993.75,
+        995.083,
+        1000.25,
+        1005.042
+      ],
+      "first_toQuery_samples_us": [
+        1.333,
+        1.375,
+        1.417,
+        1.458,
+        1.459,
+        1.5,
+        1.5
+      ],
+      "checksum": "b9d346e4f2d54be71a739502240936a3993efc1520a2d118c68ddc960bcd5e7f"
+    },
+    "new_leaf_16": {
+      "construction_median_us": 1063.958,
+      "first_toQuery_median_us": 1.417,
+      "construction_samples_us": [
+        1060.25,
+        1061.041,
+        1061.5,
+        1063.958,
+        1068.708,
+        1069.084,
+        1069.834
+      ],
+      "first_toQuery_samples_us": [
+        1.416,
+        1.417,
+        1.417,
+        1.417,
+        1.5,
+        1.541,
+        1.584
+      ],
+      "checksum": "b9d346e4f2d54be71a739502240936a3993efc1520a2d118c68ddc960bcd5e7f"
+    },
+    "raw_32": {
+      "construction_median_us": 3972.084,
+      "first_toQuery_median_us": 3.042,
+      "construction_samples_us": [
+        3930.583,
+        3938.833,
+        3960.291,
+        3972.084,
+        3997.041,
+        4011.708,
+        4193.208
+      ],
+      "first_toQuery_samples_us": [
+        2.958,
+        2.958,
+        3.042,
+        3.042,
+        3.083,
+        3.084,
+        3.125
+      ],
+      "checksum": "ec85b6ccb95f91cc5ebcda7e8f77340e686476bc7532179488c819d778bd225e"
+    },
+    "shared_32": {
+      "construction_median_us": 4068.583,
+      "first_toQuery_median_us": 3.708,
+      "construction_samples_us": [
+        3951.167,
+        3953.625,
+        3976.333,
+        4068.583,
+        4087.25,
+        4183.25,
+        4237.792
+      ],
+      "first_toQuery_samples_us": [
+        3.041,
+        3.042,
+        3.166,
+        3.708,
+        4.791,
+        5.875,
+        6.958
+      ],
+      "checksum": "ec85b6ccb95f91cc5ebcda7e8f77340e686476bc7532179488c819d778bd225e"
+    },
+    "new_leaf_32": {
+      "construction_median_us": 4388.875,
+      "first_toQuery_median_us": 3.75,
+      "construction_samples_us": [
+        4211.958,
+        4228.958,
+        4319.292,
+        4388.875,
+        4400.375,
+        4444.792,
+        5550.625
+      ],
+      "first_toQuery_samples_us": [
+        3.167,
+        3.291,
+        3.375,
+        3.75,
+        5.917,
+        6.042,
+        6.75
+      ],
+      "checksum": "ec85b6ccb95f91cc5ebcda7e8f77340e686476bc7532179488c819d778bd225e"
+    },
+    "raw_63": {
+      "construction_median_us": 15991.166,
+      "first_toQuery_median_us": 6.459,
+      "construction_samples_us": [
+        15133.291,
+        15140.25,
+        15275.792,
+        15991.166,
+        16013.084,
+        16054.625,
+        16128.417
+      ],
+      "first_toQuery_samples_us": [
+        6.083,
+        6.125,
+        6.458,
+        6.459,
+        6.5,
+        7,
+        7.458
+      ],
+      "checksum": "3bca823680f98e68ca12365fb441859bdfa2f1e1452ca477f7db8c32419adc9f"
+    },
+    "shared_63": {
+      "construction_median_us": 15821.708,
+      "first_toQuery_median_us": 7.084,
+      "construction_samples_us": [
+        15160.292,
+        15199.041,
+        15341.042,
+        15821.708,
+        16033.917,
+        16097.375,
+        16166.458
+      ],
+      "first_toQuery_samples_us": [
+        6.208,
+        6.583,
+        6.959,
+        7.084,
+        7.125,
+        7.541,
+        9.083
+      ],
+      "checksum": "3bca823680f98e68ca12365fb441859bdfa2f1e1452ca477f7db8c32419adc9f"
+    },
+    "new_leaf_63": {
+      "construction_median_us": 16507.166,
+      "first_toQuery_median_us": 15.667,
+      "construction_samples_us": [
+        15446.375,
+        15451.875,
+        16486.458,
+        16507.166,
+        16672.875,
+        16741.833,
+        17406.458
+      ],
+      "first_toQuery_samples_us": [
+        6.125,
+        6.125,
+        6.208,
+        15.667,
+        16.709,
+        22.375,
+        23.125
+      ],
+      "checksum": "3bca823680f98e68ca12365fb441859bdfa2f1e1452ca477f7db8c32419adc9f"
+    },
+    "rules300": {
+      "construction_median_us": 6744.833,
+      "first_toQuery_median_us": 12.625,
+      "construction_samples_us": [
+        5985.333,
+        6449.875,
+        6547.292,
+        6744.833,
+        7080.667,
+        7292.041,
+        7520.625
+      ],
+      "first_toQuery_samples_us": [
+        10.291,
+        10.917,
+        11.292,
+        12.625,
+        12.625,
+        13.125,
+        13.375
+      ],
+      "checksum": "986293ccd44ece1ad5006156d90acf544d81b2203af586d4e34f6ce6276f05a3"
+    }
+  },
+  "peak_memory_bytes": 6291456,
+  "revision": "v1.2.0/7da8ee1"
+}
