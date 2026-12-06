@@ -36,14 +36,15 @@
       "@php tests/optimization.php",
       "@php tests/examples.php",
       "@php tests/positions.php",
-      "@php tests/builder.php"
+      "@php tests/builder.php",
+      "@php tests/laravel.php"
     ],
     "fuzz": "@php tests/fuzz.php",
     "differential": "@php tests/differential.php",
     "lint": "find src tests resources/snowball resources/unicode benchmarks -name \"*.php\" -print0 | xargs -0 -n1 php -l",
     "tokenizer-reference": "@php tests/tokenizer-reference.php",
     "benchmark": "@php benchmarks/run.php",
-    "analyse": "phpstan analyse --no-progress",
+    "analyse": "phpstan analyse --no-progress --memory-limit=512M",
     "format": "pint",
     "format:check": "pint --test",
     "verify": [
@@ -62,6 +63,7 @@
     "allow-plugins": {}
   },
   "require-dev": {
+    "laravel/framework": "^12.0 || ^13.0",
     "laravel/pint": "^1.24",
     "phpstan/phpstan": "^2.1"
   },
@@ -98,5 +100,17 @@
       "/release-please-config.json",
       "/.release-please-manifest.json"
     ]
+  },
+  "suggest": {
+    "illuminate/database": "Optional Laravel Query Builder and Eloquent integration (^12.0 || ^13.0).",
+    "illuminate/support": "Optional Laravel auto-discovered service provider (^12.0 || ^13.0).",
+    "illuminate/config": "Optional Laravel integration configuration (^12.0 || ^13.0)."
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "TinQL\\Laravel\\TinQLServiceProvider"
+      ]
+    }
   }
 }
