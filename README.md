@@ -34,6 +34,19 @@ $query->toString();         // canonical TinQL
 
 Both matching methods also accept a string. For many rules, analyze the document once and reuse it. Keep parsed queries in memory: each caches compiled plans for up to 16 tokenizer configurations. `matches()` short-circuits document Boolean operations and avoids producing spans where possible. `spans()` computes minimal matching intervals.
 
+For a rule set on a request path, prepare it ahead of time:
+
+```php
+$prepared = $query->prepare($document->options);
+$match = $prepared->matcher();
+$matched = $match($document);
+```
+
+`prepare()` lowers the query once for a tokenizer configuration. Common short
+rules compile to native PCRE; other rules keep the full evaluator. Prepared
+objects can be stored in trusted application caches without reparsing. For a
+PCRE-only hot loop, see [compiled rules and build-time caches](docs/performance.md).
+
 ## Query language
 
 | Feature                 | Examples                                                                       |

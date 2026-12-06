@@ -13,9 +13,20 @@ final class Budget
     private array $regex = [];
     private int $regexBytes = 0;
     private int $regexVariants = 0;
+    private ?int $regexCeiling = null;
 
     public function __construct(private int $remaining)
     {
+    }
+
+    /** Snapshot host settings once for this evaluation, never across queries. */
+    public function regexCeiling(): int
+    {
+        if ($this->regexCeiling === null) {
+            $setting = ini_get('pcre.backtrack_limit');
+            $this->regexCeiling = is_string($setting) ? max(1, min(100000, @ini_parse_quantity($setting))) : 100000;
+        }
+        return $this->regexCeiling;
     }
 
     public function charge(int $operations = 1): void

@@ -44,7 +44,8 @@
       "@php tests/serialization.php",
       "@php tests/empty-query.php",
       "@php tests/scout.php",
-      "@php tests/scout-provider.php"
+      "@php tests/scout-provider.php",
+      "@php tests/prepared.php"
     ],
     "fuzz": "@php tests/fuzz.php",
     "differential": "@php tests/differential.php",
@@ -60,7 +61,8 @@
       "@analyse",
       "@format:check",
       "@lint"
-    ]
+    ],
+    "benchmark:rules": "@php benchmarks/rules.php"
   },
   "config": {
     "sort-packages": true,
