@@ -45,6 +45,35 @@ jobs:
           php -d opcache.enable_cli=1 -d opcache.max_file_size=1 tests/opcache.php json
           php -d opcache.enable_cli=1 -d opcache.file_update_protection=86400 tests/opcache.php json
       - run: bash scripts/package-smoke.sh
+  laravel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.2'
+            laravel: '12'
+          - php: '8.3'
+            laravel: '13'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring
+          coverage: none
+          tools: composer:v2
+      - name: Install Laravel version
+        env:
+          LARAVEL_VERSION: ${{ matrix.laravel }}
+          PHP_VERSION: ${{ matrix.php }}
+        run: |
+          composer config platform.php "$PHP_VERSION.0"
+          composer require --dev "laravel/framework:^$LARAVEL_VERSION.0" --with-all-dependencies --no-interaction --prefer-dist
+      - run: composer audit
+      - run: php tests/laravel.php
+      - run: composer analyse
   generated:
     runs-on: ubuntu-latest
     steps:

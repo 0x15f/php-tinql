@@ -124,6 +124,24 @@ such as `and()` or `anyOf()` are **raw TinQL**, as in the original Laravel build
 it is returned. See the [builder guide](docs/query-builder.md) for the full API,
 search-text compilation, and migration details.
 
+## Laravel and Eloquent
+
+Laravel 12 and 13 discover the optional service provider automatically:
+
+```php
+Article::query()
+    ->whereTin('content', $searchText)
+    ->selectTinScore()
+    ->orderByTinScore()
+    ->limit(20)
+    ->get();
+```
+
+Plain text is escaped and bound as a SQL parameter. These methods use your
+PostgreSQL connection with the TIN extension; standalone PHP users do not need
+Laravel. See the [Laravel guide](docs/laravel.md) for Eloquent, Query Builder,
+configuration, and migration examples.
+
 ## AST, serialization, and weights
 
 AST nodes expose `kind`, scalar `data`, and immutable `children`. `offset()` gives a source byte offset; `equals()` compares structure without source formatting.
