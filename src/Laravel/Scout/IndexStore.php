@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TinQL\Laravel\Scout;
 
 use Illuminate\Database\Connection;
+use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Query\Grammars\PostgresGrammar;
 
 /** Dedicated Scout tables. Index creation/deletion never targets model tables. */
@@ -47,7 +48,7 @@ final class IndexStore
 
     public function ensure(string $name): void
     {
-        if (!$this->owned($this->table($name))) {
+        if (!$this->owned($this->table($name), false)) {
             if (!$this->autoCreate) {
                 throw new \LogicException('Create the Scout index before importing when auto_create is disabled.');
             }
@@ -58,7 +59,7 @@ final class IndexStore
     public function available(string $name): bool
     {
         // Pretend mode compiles SQL without consulting the database catalog.
-        if ($this->connection->pretending() || $this->owned($this->table($name))) {
+        if ($this->connection->pretending() || $this->owned($this->table($name), true)) {
             return true;
         }
         if (!$this->autoCreate) {
@@ -106,33 +107,33 @@ final class IndexStore
         });
     }
 
-    private function qualified(string $table): string
+    private function qualified(string $table): Expression
     {
         if (str_contains($table, '.')) {
-            return $table;
+            return new Expression($this->connection->getQueryGrammar()->wrapTable($table));
         }
         $quoted = $this->connection->getQueryGrammar()->wrapTable($table);
-        $schema = $this->connection->selectOne('SELECT COALESCE((SELECT n.nspname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.oid = to_regclass(CAST(? AS text))), current_schema()) AS name', [$quoted])->name;
-        if (!is_string($schema) || strlen($schema) > 63 || !preg_match('/^[a-zA-Z_][a-zA-Z0-9_]*$/D', $schema)) {
+        $schema = $this->connection->selectOne('SELECT COALESCE((SELECT n.nspname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.oid = to_regclass(CAST(? AS text))), current_schema()) AS name', [$quoted], false)->name;
+        if (!is_string($schema) || strlen($schema) > 63 || $schema === '') {
             throw new \LogicException('The Scout connection needs a writable PostgreSQL search_path.');
         }
-        return $schema.'.'.$table;
+        return new Expression('"'.str_replace('"', '""', $schema).'".'.$quoted);
     }
 
-    private function owned(string $table): bool
+    private function owned(string|Expression $table, bool $useReadPdo = false): bool
     {
         $quoted = $this->connection->getQueryGrammar()->wrapTable($table);
-        $row = $this->connection->selectOne("SELECT to_regclass(CAST(? AS text))::text AS relation, obj_description(to_regclass(CAST(? AS text)), 'pg_class') AS owner", [$quoted, $quoted]);
+        $row = $this->connection->selectOne("SELECT to_regclass(CAST(? AS text))::text AS relation, obj_description(to_regclass(CAST(? AS text)), 'pg_class') AS owner", [$quoted, $quoted], $useReadPdo);
         if ($row->relation === null) {
             return false;
         }
         if ($row->owner !== self::OWNER) {
-            throw new \LogicException('Refusing to manage a table not created by the TinQL Scout driver: '.$table);
+            throw new \LogicException('Refusing to manage a table not created by the TinQL Scout driver: '.$quoted);
         }
         return true;
     }
 
-    private function lock(string $table): void
+    private function lock(string|Expression $table): void
     {
         $key = (int) hexdec(substr(hash('sha256', $this->connection->getQueryGrammar()->wrapTable($table)), 0, 8));
         if ($key > 2147483647) {

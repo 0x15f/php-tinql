@@ -93,6 +93,13 @@ try {
     $storeB->drop('recreated');
     $storeA->ensure('recreated');
     same(0, $connection->table('tinql_recreated')->count());
+    $connection->statement('CREATE SCHEMA "tinql.tenant-test"');
+    $connection->statement('SET LOCAL search_path TO "tinql.tenant-test", public');
+    $quotedStore = new IndexStore($connection);
+    $quotedStore->ensure('quoted_schema');
+    $quotedStore->clear('quoted_schema');
+    $quotedStore->drop('quoted_schema');
+    $connection->statement('SET LOCAL search_path TO public');
     $a = TinQLScoutArticle::create(['id' => 42, 'title' => 'One', 'body' => 'craft beer', 'price' => 2, 'active' => true, 'tag' => 'a']);
     $b = TinQLScoutArticle::create(['id' => 7, 'title' => 'Two', 'body' => 'craft local beer', 'price' => 10, 'active' => false, 'tag' => 'b', 'nullable' => 'set']);
     $c = TinQLScoutArticle::create(['id' => 99, 'title' => 'Three', 'body' => 'wine', 'price' => 1, 'active' => true, 'tag' => 'a']);
@@ -185,6 +192,7 @@ try {
     same(1, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->limit(1))->cursor()->count());
     same([1250], TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->orderBy('id')->offset(250)->limit(1))->get()->pluck('id')->all());
     same(0, TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->orderBy('id')->offset(250)->limit(1))->paginate(20)->count(), 'native Scout callbacks apply after index pagination');
+    fails(fn () => TinQLScoutArticle::search('batchword')->query(static fn ($query) => $query->select('title'))->get(), InvalidArgumentException::class);
     same(1, TinQLScoutLimitedArticle::search('batchword')->get()->count(), 'global scope limit applies globally');
     same(1, TinQLScoutLimitedArticle::search('batchword')->cursor()->count());
 
@@ -208,13 +216,16 @@ $connections = [];
 foreach ([0, 1] as $i) {
     $connections[$i] = new \Illuminate\Database\PostgresConnection(new PDO($dsn, getenv('TINQL_REFERENCE_USER') ?: 'postgres', getenv('TINQL_REFERENCE_PASSWORD') ?: '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]), 'postgres');
 }
+$connections[0]->setReadPdo(static function (): PDO {
+    throw new RuntimeException('Mutation reached the read replica');
+});
 $worker = new IndexStore($connections[0]);
 $command = new IndexStore($connections[1]);
 try {
     $worker->ensure('worker_recreated');
     $command->drop('worker_recreated');
     $worker->ensure('worker_recreated');
-    same(0, $connections[0]->table('tinql_worker_recreated')->count(), 'worker recreates an index dropped by another session');
+    same(0, $connections[0]->table('tinql_worker_recreated')->useWritePdo()->count(), 'worker recreates an index dropped by another session');
 } finally {
     $command->drop('worker_recreated');
 }

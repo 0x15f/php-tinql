@@ -78,6 +78,21 @@ text searches return all indexed documents, including tokenless documents;
 explicit TinQL `*` keeps TIN’s nonempty-document semantics. Semantic/vector and
 hybrid searches are rejected rather than silently converted to lexical search.
 
+## Model keys and callbacks
+
+Scout keys must remain identical when a model is saved and reloaded. Keep the
+Scout key column in any `query()` projection. For a native PostgreSQL UUID
+column, normalize uppercase input before indexing, for example by returning
+`strtolower((string) $this->getAttribute($this->getScoutKeyName()))` from
+`getScoutKey()`. Do this only for known UUID columns; text keys are case-sensitive.
+
+Scout’s callback pagination count can load every matching ID before querying
+the model table. String IDs use one PostgreSQL parameter each, so a very large
+hit set can exceed PostgreSQL’s parameter limit even with a small page size.
+Use Scout metadata filters, or an explicit `take()` bound, for these searches.
+The same limit applies to the single hydration query used by custom callbacks
+and global scopes. Ordinary hydration remains bounded to 250 IDs per query.
+
 ## Query syntax
 
 Plain search text uses the shared `tinql.default_mode` (`terms` by default).
