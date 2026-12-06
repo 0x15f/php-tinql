@@ -11,6 +11,8 @@ final class Parser
 {
     private int $i = 0;
     private int $depth = 0;
+    private int $expandedBytes = 0;
+    private const MAX_EXPANDED_BYTES = 200000;
     private array $names = [];
     private const FLAGS = ['i' => false, 'm' => false, 's' => false, 'R' => false, 'U' => false, 'u' => true, 'x' => false];
 
@@ -50,6 +52,7 @@ final class Parser
             }
             if ($c === '|') {
                 ++$this->i;
+                $this->reserve($branches === [] ? 5 : 1);
                 $branches[] = implode('', $atoms);
                 $atoms = [];
                 $canRepeat = false;
@@ -60,23 +63,41 @@ final class Parser
                     $this->fail('an expression before a repetition');
                 }
                 $repeat = $this->repeat($flags);
+                $this->reserve(4 + strlen($repeat));
                 $last = array_pop($atoms);
                 $atoms[] = '(?:' . $last . ')' . $repeat;
                 continue;
             }
+            $before = $this->expandedBytes;
             $atom = $this->atom($flags);
             $canRepeat = $atom !== null;
             if ($atom !== null) {
+                // Nested groups have already admitted their emitted body.
+                $this->reserve(strlen($atom) - ($this->expandedBytes - $before));
                 $atoms[] = $atom;
             }
         }
         $branches[] = implode('', $atoms);
         --$this->depth;
         $out = count($branches) === 1 ? $branches[0] : '(?:' . implode('|', $branches) . ')';
-        if (strlen($out) > 200000) {
+        if (strlen($out) > self::MAX_EXPANDED_BYTES) {
             throw new LimitException('Expanded regex byte limit exceeded.');
         }
         return $out;
+    }
+
+    private function reserve(int $bytes): void
+    {
+        if ($bytes < 0 || $bytes > self::MAX_EXPANDED_BYTES - $this->expandedBytes) {
+            throw new LimitException('Expanded regex byte limit exceeded.');
+        }
+        $this->expandedBytes += $bytes;
+    }
+
+    private function groupBody(array &$flags): string
+    {
+        $this->reserve(4);
+        return '(?:' . $this->expression($flags, true) . ')';
     }
 
     private function atom(array &$flags): ?string
@@ -122,12 +143,12 @@ final class Parser
         ++$this->i;
         $inside = $flags;
         if ($this->peek() !== '?') {
-            return '(?:' . $this->expression($inside, true) . ')';
+            return $this->groupBody($inside);
         }
         ++$this->i;
         if ($this->peek() === ':') {
             ++$this->i;
-            return '(?:' . $this->expression($inside, true) . ')';
+            return $this->groupBody($inside);
         }
         if ($this->starts('P<') || $this->peek() === '<') {
             $this->i += $this->starts('P<') ? 2 : 1;
@@ -153,7 +174,7 @@ final class Parser
             }
             $this->names[$name] = true;
             $this->i = $end + 1;
-            return '(?:' . $this->expression($inside, true) . ')';
+            return $this->groupBody($inside);
         }
         $seen = [];
         $enable = true;
@@ -187,7 +208,7 @@ final class Parser
             $this->fail('closing flag group');
         }
         ++$this->i;
-        return '(?:' . $this->expression($inside, true) . ')';
+        return $this->groupBody($inside);
     }
 
     private function repeat(array $flags): string
