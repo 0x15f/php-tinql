@@ -118,10 +118,10 @@ guarantees. JSON reports retain p95, environment and matching checksums.
 
 | 300 rules, corrected numeric patterns |   v1.2.0 | Compiled implementation |
 | ------------------------------------- | -------: | ----------------------: |
-| `matches()`                           | 1.114 ms |                0.180 ms |
-| `spans()`                             | 2.091 ms |                0.492 ms |
-| Checked compiled callable             |        — |                0.097 ms |
-| Exported PCRE                         |        — |                0.034 ms |
+| `matches()`                           | 1.114 ms |                0.171 ms |
+| `spans()`                             | 2.091 ms |                0.498 ms |
+| Checked compiled callable             |        — |                0.093 ms |
+| Exported PCRE                         |        — |                0.033 ms |
 | Hand-written PCRE baseline            | 0.028 ms |                0.028 ms |
 
 On this fixture, automatic matching is about six times faster. Exported PCRE
