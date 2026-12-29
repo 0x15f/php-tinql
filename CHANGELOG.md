@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/0x15f/php-tinql/compare/v1.3.0...v1.4.0) (2026-12-29)
+
+
+### Features
+
+* add compact prepared query sets for selective matching ([#60](https://github.com/0x15f/php-tinql/issues/60)) ([30eb3df](https://github.com/0x15f/php-tinql/commit/30eb3df987c08128da5a2a4c5311f368ac9577cb))
+
 ## [1.3.0](https://github.com/0x15f/php-tinql/compare/v1.2.0...v1.3.0) (2026-12-06)
 
 
