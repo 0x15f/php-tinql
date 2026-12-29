@@ -47,6 +47,10 @@ rules compile to native PCRE; other rules keep the full evaluator. Prepared
 objects can be stored in trusted application caches without reparsing. For a
 PCRE-only hot loop, see [compiled rules and build-time caches](docs/performance.md).
 
+For large rule sets where few rules apply to each document,
+[`PreparedQuerySet`](docs/performance.md#compact-prepared-query-sets) indexes
+terms and loads only candidate plans into memory during matching.
+
 ## Query language
 
 | Feature                 | Examples                                                                       |

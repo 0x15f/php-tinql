@@ -55,7 +55,56 @@ Rebuild these caches when deploying a different package version or tokenizer
 configuration. Native PHP caches are trusted application data; use the validated
 source/JSON query formats at external input boundaries.
 
-### Export PCRE for the inner loop
+## Compact prepared query sets
+
+Use `PreparedQuerySet` when you have many rules and only a few are likely
+to match each document. Build the set once. Supplying queries through a
+generator lets PHP release each parsed query as the build progresses.
+
+```php
+use TinQL\{Document, PreparedQuerySet, TinQL};
+
+$rules = ['"green apple"', 'red THEN/1 dress', 'MATCHES ^[0-9]+$'];
+$queries = static function () use ($rules): Generator {
+    foreach ($rules as $rule) {
+        yield TinQL::parse($rule);
+    }
+};
+$set = new PreparedQuerySet($queries());
+
+$document = Document::analyze('red summer dress');
+$hits = [];
+foreach ($set->candidates($document) as $id => $plan) {
+    if ($plan->matches($document)) {
+        $hits[] = $id;
+    }
+}
+// $hits === [1]
+```
+
+IDs are zero-based input positions. Input keys are ignored and duplicate
+rules keep separate positions. Pass the same tokenizer options to the set
+and the document. The index uses normalized terms from the compiled query.
+A phrase requires all its terms, so the index can choose one. An OR needs
+coverage of every branch. Rules without a safe term filter, such as a
+standalone regex, are always candidates.
+
+Call `matches()` or `spans()` on each candidate with the same document.
+Iteration restores plans in input order. Collecting the plans into an
+array defeats the memory benefit. Skipped plans incur no evaluation work
+and cannot raise an evaluation limit error.
+
+Each plan is serialized separately and compressed when zlib is available.
+Cache sets only in trusted application storage. Rebuild after changing
+queries, tokenizer settings or package version. A compressed cache also
+requires zlib on the reader.
+
+Building and restoring plans costs time. If most plans qualify on every
+document, an array of prepared queries will usually be faster. Run
+`php benchmarks/prepared-set.php` to compare retained PHP memory after
+cache restore, build time, candidate count and lookup time.
+
+## Export PCRE for the inner loop
 
 For supported rules, `PreparedQuery::toPcre()` returns the compiled PCRE string.
 `Document::toPcreSubject()` returns its opaque binary subject, or `null` when the

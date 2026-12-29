@@ -45,7 +45,8 @@
       "@php tests/empty-query.php",
       "@php tests/scout.php",
       "@php tests/scout-provider.php",
-      "@php tests/prepared.php"
+      "@php tests/prepared.php",
+      "@php tests/prepared-set.php"
     ],
     "fuzz": "@php tests/fuzz.php",
     "differential": "@php tests/differential.php",
